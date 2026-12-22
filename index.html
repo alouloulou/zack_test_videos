@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Bank Vault Oxygen Trap — 3D Short</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: #0d1117;
+      color: #e6edf3;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      gap: 16px;
+    }
+    h1 { font-size: 1.25rem; font-weight: 700; text-align: center; }
+    p { font-size: 0.9rem; color: #8b949e; text-align: center; max-width: 440px; }
+    .player-wrap {
+      width: 100%;
+      max-width: 420px;
+      aspect-ratio: 9 / 16;
+      background: #000;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+      border: 1px solid #30363d;
+    }
+    video { width: 100%; height: 100%; display: block; object-fit: contain; }
+    .links { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+    a {
+      color: #58a6ff;
+      text-decoration: none;
+      font-size: 0.85rem;
+      padding: 8px 14px;
+      border: 1px solid #30363d;
+      border-radius: 8px;
+      background: #161b22;
+    }
+    a:hover { background: #21262d; }
+  </style>
+</head>
+<body>
+  <h1>The Bank Vault Oxygen Trap</h1>
+  <p>42.7 s · 1080×1920 · 30 fps · Three.js + Remotion (`zack-inspired-3d-film-pipeline` v1.0)</p>
+  <div class="player-wrap">
+    <video controls playsinline preload="metadata" src="./bank-vault-oxygen-trap-web.mp4"></video>
+  </div>
+  <div class="links">
+    <a href="./bank-vault-oxygen-trap-web.mp4" download>Download Web 1080p (22 MB)</a>
+    <a href="./bank-vault-oxygen-trap-full.mp4" download>Download Full Master (53 MB)</a>
+    <a href="https://github.com/alouloulou/zack_test_videos">GitHub Repo</a>
+  </div>
+</body>
+</html>
