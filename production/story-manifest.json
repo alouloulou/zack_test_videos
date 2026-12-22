@@ -1,0 +1,538 @@
+{
+  "schemaVersion": "1.0",
+  "project": {
+    "title": "The Bank Vault Oxygen Trap",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920,
+    "durationFrames": 1281,
+    "styleIntent": "Tactile, moody underground bank vault short with independent cut-based coverage, close mechanical inserts, warm industrial tungsten lighting, molten torch sparks, grounded PBR materials, and bold lower-center narration captions."
+  },
+  "narration": {
+    "source": "Kokoro ONNX am_michael 1.15x (-14 LUFS)",
+    "audioFile": "public/assets/vault_vo.wav",
+    "transcript": "A thief sneaks inside a sealed bank vault carrying an oxy-acetylene blowtorch. Without noticing, the heavy steel door swings shut behind him and locks tight. Trapped inside, he ignites the torch and tries to cut straight through the solid steel lock. But an oxy-acetylene flame burns through oxygen at a terrifying speed inside a sealed room. Every second the flame stays lit, oxygen plunges while toxic carbon monoxide fills the vault. Within minutes, his knees buckle and he drops the roaring torch onto the concrete floor. He collapses unconscious against the steel deposit boxes, completely out of air. Hours later, the morning guard spins the heavy wheel, opens the vault, and finds him knocked out cold."
+  },
+  "characters": [
+    {
+      "id": "burglar",
+      "name": "Vault Burglar",
+      "dnaFile": "production/characters/burglar.json",
+      "assetFile": "public/assets/smuggler_leather.glb",
+      "role": "Safecracker attempting to cut out of the sealed bank vault"
+    },
+    {
+      "id": "guard",
+      "name": "Morning Bank Security Guard",
+      "dnaFile": "production/characters/guard.json",
+      "assetFile": "public/assets/officer_shirt.glb",
+      "role": "Security guard unlocking the vault in the morning"
+    }
+  ],
+  "locations": [
+    {
+      "id": "vault-chamber",
+      "name": "Underground Sealed Bank Vault Chamber",
+      "continuityNotes": [
+        "80 recessed brushed-steel safe deposit boxes cover the back wall at Z = -3.2.",
+        "Wall-mounted Digital O2/CO Safety Monitor stays fixed on left wall at X = -2.55, Y = 1.62, Z = -1.15.",
+        "SimReady file cabinet, fire extinguisher, toolbox, wrench, and v1.0 armored case remain fixed landmarks."
+      ]
+    },
+    {
+      "id": "bank-corridor",
+      "name": "Bank Vault Entry Corridor",
+      "continuityNotes": [
+        "Adjacent bank hallway outside Z = 0.0 bulkhead with glass office partition and morning daylight."
+      ]
+    }
+  ],
+  "props": [
+    {
+      "id": "vault-door",
+      "name": "14-Inch Circular Steel Bank Vault Door",
+      "stateNotes": [
+        "Starts partially ajar (0.95 rad) in Beat 1",
+        "Swings shut and extends 8 radial steel locking bolts in Beat 2",
+        "Remains sealed while inner lock receives molten cut notch in Beats 3-7",
+        "Wheel spins, bolts retract, and door swings wide open (1.32 rad) in Beat 8"
+      ]
+    },
+    {
+      "id": "blowtorch",
+      "name": "Oxy-Acetylene Blowtorch and Twin Gas Cylinders",
+      "stateNotes": [
+        "Carried into vault in Beat 1",
+        "Ignited roaring flame + molten sparks in Beats 3-5",
+        "Dropped onto concrete floor and extinguishes in Beat 6",
+        "Lies extinguished on floor beside unconscious burglar in Beats 7-8"
+      ]
+    },
+    {
+      "id": "o2-monitor",
+      "name": "Wall-Mounted Digital O2 and CO Safety Monitor",
+      "stateNotes": [
+        "Reads 20.9% O2 / 0 ppm CO initially",
+        "Plunges continuously during torch burn down to 8.9% O2 / 1850 ppm CO with flashing red alarm"
+      ]
+    },
+    {
+      "id": "equipment-case",
+      "name": "Armored Equipment Case and SimReady Toolbox",
+      "stateNotes": [
+        "Stays on steel prep table on right vault wall throughout the film"
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "b01_vault_break_in",
+      "startFrame": 0,
+      "endFrame": 140,
+      "narration": "A thief sneaks inside a sealed bank vault carrying an oxy-acetylene blowtorch.",
+      "visibleAction": "Thief steps stealthily through the ajar circular steel vault door into the dimly lit vault holding a brass blowtorch.",
+      "characterIds": ["burglar"],
+      "propIds": ["vault-door", "blowtorch", "equipment-case"],
+      "locationId": "vault-chamber",
+      "emotionalIntent": "Stealthy tension"
+    },
+    {
+      "id": "b02_door_swings_shut",
+      "startFrame": 141,
+      "endFrame": 273,
+      "narration": "Without noticing, the heavy steel door swings shut behind him and locks tight.",
+      "visibleAction": "Heavy circular steel vault door swings closed behind him and 8 thick radial steel bolts slam locked into the bulkhead.",
+      "characterIds": ["burglar"],
+      "propIds": ["vault-door"],
+      "locationId": "vault-chamber",
+      "emotionalIntent": "Sudden entrapment"
+    },
+    {
+      "id": "b03_lights_torch",
+      "startFrame": 274,
+      "endFrame": 428,
+      "narration": "Trapped inside, he ignites the torch and tries to cut straight through the solid steel lock.",
+      "visibleAction": "Burglar turns around, ignites the roaring oxy-acetylene flame, and braces both hands to cut into the central steel lock.",
+      "characterIds": ["burglar"],
+      "propIds": ["vault-door", "blowtorch"],
+      "locationId": "vault-chamber",
+      "emotionalIntent": "Desperate determination"
+    },
+    {
+      "id": "b04_flame_eats_oxygen",
+      "startFrame": 429,
+      "endFrame": 600,
+      "narration": "But an oxy-acetylene flame burns through oxygen at a terrifying speed inside a sealed room.",
+      "visibleAction": "Molten orange sparks fly off the glowing cut notch while high-angle coverage reveals the airtight sealed chamber.",
+      "characterIds": ["burglar"],
+      "propIds": ["vault-door", "blowtorch"],
+      "locationId": "vault-chamber",
+      "emotionalIntent": "Escalating scientific danger"
+    },
+    {
+      "id": "b05_invisible_trap",
+      "startFrame": 601,
+      "endFrame": 782,
+      "narration": "Every second the flame stays lit, oxygen plunges while toxic carbon monoxide fills the vault.",
+      "visibleAction": "Wall oxygen monitor plunges past 12% as CO spikes and red warning light flashes while dim haze fills the room.",
+      "characterIds": ["burglar"],
+      "propIds": ["o2-monitor", "blowtorch"],
+      "locationId": "vault-chamber",
+      "emotionalIntent": "Claustrophobic dread"
+    },
+    {
+      "id": "b06_dizziness_drop",
+      "startFrame": 783,
+      "endFrame": 933,
+      "narration": "Within minutes, his knees buckle and he drops the roaring torch onto the concrete floor.",
+      "visibleAction": "Burglar sways gasping for air, drops the blowtorch onto the concrete floor, and the flame sputters out.",
+      "characterIds": ["burglar"],
+      "propIds": ["blowtorch"],
+      "locationId": "vault-chamber",
+      "emotionalIntent": "Hypoxic panic and loss of control"
+    },
+    {
+      "id": "b07_collapses_unconscious",
+      "startFrame": 934,
+      "endFrame": 1084,
+      "narration": "He collapses unconscious against the steel deposit boxes, completely out of air.",
+      "visibleAction": "Burglar slumps unconscious against the back wall of steel safe deposit boxes beside the extinguished torch.",
+      "characterIds": ["burglar"],
+      "propIds": ["blowtorch", "equipment-case"],
+      "locationId": "vault-chamber",
+      "emotionalIntent": "Stark stillness"
+    },
+    {
+      "id": "b08_guard_opens_vault",
+      "startFrame": 1085,
+      "endFrame": 1280,
+      "narration": "Hours later, the morning guard spins the heavy wheel, opens the vault, and finds him knocked out cold.",
+      "visibleAction": "Morning security guard spins the chrome vault wheel, retracts the bolts, swings the heavy door open, and illuminates the unconscious burglar.",
+      "characterIds": ["guard", "burglar"],
+      "propIds": ["vault-door", "blowtorch"],
+      "locationId": "bank-corridor",
+      "emotionalIntent": "Morning discovery and ironic payoff"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot-01-vault-establish",
+      "sceneId": "bank-corridor",
+      "startFrame": 0,
+      "endFrame": 69,
+      "subjectIds": ["vault-door", "burglar"],
+      "actionBeatIds": ["b01_vault_break_in"],
+      "shotSize": "wide",
+      "angle": "low",
+      "move": "push-in",
+      "camera": {
+        "position": [-1.22, 1.24, 3.68],
+        "target": [0.02, 1.16, -0.35],
+        "fov": 45,
+        "easing": "smooth",
+        "pushDistance": 0.34,
+        "focusDistance": 3.5
+      },
+      "transitionIn": "cut",
+      "notes": "Low establishing look through the ajar circular steel vault door into the dim chamber."
+    },
+    {
+      "id": "shot-02-thief-enters",
+      "sceneId": "vault-chamber",
+      "startFrame": 70,
+      "endFrame": 140,
+      "subjectIds": ["burglar", "blowtorch"],
+      "actionBeatIds": ["b01_vault_break_in"],
+      "shotSize": "medium",
+      "angle": "eye",
+      "move": "locked",
+      "camera": {
+        "position": [-1.12, 1.38, -2.38],
+        "target": [0.05, 1.16, -0.25],
+        "fov": 40,
+        "focusDistance": 2.4
+      },
+      "transitionIn": "cut",
+      "notes": "Burglar steps across the heavy threshold holding the brass blowtorch."
+    },
+    {
+      "id": "shot-03-door-swing-shut",
+      "sceneId": "bank-corridor",
+      "startFrame": 141,
+      "endFrame": 212,
+      "subjectIds": ["vault-door"],
+      "actionBeatIds": ["b02_door_swings_shut"],
+      "shotSize": "medium-close",
+      "angle": "eye",
+      "move": "locked",
+      "camera": {
+        "position": [-1.52, 1.28, 1.95],
+        "target": [0.18, 1.16, 0.12],
+        "fov": 38,
+        "focusDistance": 2.3
+      },
+      "transitionIn": "cut",
+      "notes": "Heavy circular steel vault door swings smoothly shut into the steel frame."
+    },
+    {
+      "id": "shot-04-bolts-lock-insert",
+      "sceneId": "vault-chamber",
+      "startFrame": 213,
+      "endFrame": 273,
+      "subjectIds": ["vault-door"],
+      "actionBeatIds": ["b02_door_swings_shut"],
+      "shotSize": "insert",
+      "angle": "eye",
+      "move": "push-in",
+      "camera": {
+        "position": [-0.58, 1.12, -1.08],
+        "target": [0.0, 1.12, -0.18],
+        "fov": 32,
+        "easing": "smooth",
+        "pushDistance": 0.16,
+        "focusDistance": 0.95
+      },
+      "transitionIn": "cut",
+      "notes": "Tight mechanical insert of radial steel bolts slamming into the vault frame."
+    },
+    {
+      "id": "shot-05-thief-trapped-react",
+      "sceneId": "vault-chamber",
+      "startFrame": 274,
+      "endFrame": 324,
+      "subjectIds": ["burglar", "blowtorch"],
+      "actionBeatIds": ["b03_lights_torch"],
+      "shotSize": "medium-close",
+      "angle": "eye",
+      "move": "locked",
+      "camera": {
+        "position": [0.68, 1.48, -2.35],
+        "target": [-0.08, 1.38, -1.05],
+        "fov": 38,
+        "focusDistance": 1.6
+      },
+      "transitionIn": "cut",
+      "notes": "Burglar faces the sealed steel door and raises his oxy-acetylene torch."
+    },
+    {
+      "id": "shot-06-torch-ignite-insert",
+      "sceneId": "vault-chamber",
+      "startFrame": 325,
+      "endFrame": 374,
+      "subjectIds": ["blowtorch", "vault-door"],
+      "actionBeatIds": ["b03_lights_torch"],
+      "shotSize": "insert",
+      "angle": "low",
+      "move": "locked",
+      "camera": {
+        "position": [0.58, 1.08, -0.96],
+        "target": [-0.02, 1.12, -0.35],
+        "fov": 30,
+        "focusDistance": 0.85
+      },
+      "transitionIn": "cut",
+      "notes": "Tight insert as the brass blowtorch ignites into a roaring blue-orange flame jet."
+    },
+    {
+      "id": "shot-07-cutting-lock-medium",
+      "sceneId": "vault-chamber",
+      "startFrame": 375,
+      "endFrame": 428,
+      "subjectIds": ["burglar", "blowtorch", "vault-door"],
+      "actionBeatIds": ["b03_lights_torch"],
+      "shotSize": "medium",
+      "angle": "low",
+      "move": "locked",
+      "camera": {
+        "position": [1.74, 1.12, -2.14],
+        "target": [-0.05, 1.16, -0.58],
+        "fov": 45,
+        "focusDistance": 2.3
+      },
+      "transitionIn": "cut",
+      "notes": "Three-quarter medium shot of burglar bracing both hands cutting the steel lock amid flying sparks."
+    },
+    {
+      "id": "shot-08-molten-sparks-macro",
+      "sceneId": "vault-chamber",
+      "startFrame": 429,
+      "endFrame": 512,
+      "subjectIds": ["blowtorch", "vault-door"],
+      "actionBeatIds": ["b04_flame_eats_oxygen"],
+      "shotSize": "extreme-close-up",
+      "angle": "eye",
+      "move": "push-in",
+      "camera": {
+        "position": [0.64, 1.14, -0.84],
+        "target": [0.0, 1.12, -0.18],
+        "fov": 30,
+        "easing": "smooth",
+        "pushDistance": 0.14,
+        "focusDistance": 0.85
+      },
+      "transitionIn": "cut",
+      "notes": "Extreme close-up on the glowing orange molten notch and showering sparks."
+    },
+    {
+      "id": "shot-09-sealed-room-high",
+      "sceneId": "vault-chamber",
+      "startFrame": 513,
+      "endFrame": 600,
+      "subjectIds": ["burglar", "vault-door", "blowtorch"],
+      "actionBeatIds": ["b04_flame_eats_oxygen"],
+      "shotSize": "wide",
+      "angle": "high",
+      "move": "arc",
+      "camera": {
+        "position": [2.05, 2.58, -2.62],
+        "target": [-0.15, 0.96, -0.55],
+        "fov": 46,
+        "orbitRadians": 0.14,
+        "orbitDirection": "left",
+        "easing": "smooth",
+        "focusDistance": 3.4
+      },
+      "transitionIn": "cut",
+      "notes": "High-angle corner view emphasizing the completely sealed airtight steel chamber."
+    },
+    {
+      "id": "shot-10-o2-meter-drop",
+      "sceneId": "vault-chamber",
+      "startFrame": 601,
+      "endFrame": 692,
+      "subjectIds": ["o2-monitor"],
+      "actionBeatIds": ["b05_invisible_trap"],
+      "shotSize": "insert",
+      "angle": "eye",
+      "move": "push-in",
+      "camera": {
+        "position": [-1.02, 1.62, -1.42],
+        "target": [-2.54, 1.62, -1.42],
+        "fov": 38,
+        "easing": "smooth",
+        "pushDistance": 0.16,
+        "focusDistance": 1.4
+      },
+      "transitionIn": "cut",
+      "notes": "Wall digital O2/CO gauge drops visibly past 12% while red warning LED flashes."
+    },
+    {
+      "id": "shot-11-haze-vault-wide",
+      "sceneId": "vault-chamber",
+      "startFrame": 693,
+      "endFrame": 782,
+      "subjectIds": ["burglar", "blowtorch"],
+      "actionBeatIds": ["b05_invisible_trap"],
+      "shotSize": "medium-wide",
+      "angle": "low",
+      "move": "locked",
+      "camera": {
+        "position": [-1.52, 0.88, -2.58],
+        "target": [0.05, 1.15, -0.72],
+        "fov": 42,
+        "focusDistance": 2.5
+      },
+      "transitionIn": "cut",
+      "notes": "Burglar sways beside the twin oxy-acetylene cylinders as dim haze fills the room."
+    },
+    {
+      "id": "shot-12-thief-dizzy-mcu",
+      "sceneId": "vault-chamber",
+      "startFrame": 783,
+      "endFrame": 858,
+      "subjectIds": ["burglar"],
+      "actionBeatIds": ["b06_dizziness_drop"],
+      "shotSize": "medium-close",
+      "angle": "eye",
+      "move": "handheld",
+      "camera": {
+        "position": [-0.06, 1.4, -0.26],
+        "target": [-0.1, 1.32, -1.32],
+        "fov": 42,
+        "handheldAmplitude": 0.007,
+        "focusDistance": 1.05
+      },
+      "transitionIn": "cut",
+      "notes": "Frontal reaction MCU showing squinting eyes, open-mouth gasping, and hypoxic sway."
+    },
+    {
+      "id": "shot-13-torch-drop-floor",
+      "sceneId": "vault-chamber",
+      "startFrame": 859,
+      "endFrame": 933,
+      "subjectIds": ["blowtorch"],
+      "actionBeatIds": ["b06_dizziness_drop"],
+      "shotSize": "insert",
+      "angle": "ground",
+      "move": "locked",
+      "camera": {
+        "position": [0.88, 0.28, -0.34],
+        "target": [0.22, 0.08, -0.92],
+        "fov": 36,
+        "focusDistance": 0.9
+      },
+      "transitionIn": "cut",
+      "notes": "Ground-level insert as the blowtorch drops onto concrete and its flame sputters out."
+    },
+    {
+      "id": "shot-14-collapse-medium",
+      "sceneId": "vault-chamber",
+      "startFrame": 934,
+      "endFrame": 1014,
+      "subjectIds": ["burglar", "blowtorch"],
+      "actionBeatIds": ["b07_collapses_unconscious"],
+      "shotSize": "medium-wide",
+      "angle": "low",
+      "move": "locked",
+      "camera": {
+        "position": [1.35, 0.72, -1.12],
+        "target": [-0.28, 0.62, -2.55],
+        "fov": 44,
+        "focusDistance": 2.2
+      },
+      "transitionIn": "cut",
+      "notes": "Burglar slumps down unconscious against the wall of steel safe deposit boxes."
+    },
+    {
+      "id": "shot-15-unconscious-still",
+      "sceneId": "vault-chamber",
+      "startFrame": 1015,
+      "endFrame": 1084,
+      "subjectIds": ["burglar", "blowtorch", "equipment-case"],
+      "actionBeatIds": ["b07_collapses_unconscious"],
+      "shotSize": "medium-close",
+      "angle": "ground",
+      "move": "pull-out",
+      "camera": {
+        "position": [0.72, 0.44, -1.38],
+        "target": [-0.28, 0.48, -2.62],
+        "fov": 42,
+        "easing": "smooth",
+        "pushDistance": 0.24,
+        "focusDistance": 1.6
+      },
+      "transitionIn": "cut",
+      "notes": "Stark low pull-out showing him motionless beside the extinguished torch."
+    },
+    {
+      "id": "shot-16-guard-wheel-insert",
+      "sceneId": "bank-corridor",
+      "startFrame": 1085,
+      "endFrame": 1168,
+      "subjectIds": ["guard", "vault-door"],
+      "actionBeatIds": ["b08_guard_opens_vault"],
+      "shotSize": "close-up",
+      "angle": "eye",
+      "move": "locked",
+      "camera": {
+        "position": [-0.95, 1.24, 1.52],
+        "target": [0.02, 1.16, 0.24],
+        "fov": 36,
+        "focusDistance": 1.6
+      },
+      "transitionIn": "dissolve",
+      "transitionFrames": 6,
+      "notes": "Morning guard grips and spins the gleaming chrome 6-spoke vault handwheel."
+    },
+    {
+      "id": "shot-17-door-swings-open",
+      "sceneId": "bank-corridor",
+      "startFrame": 1169,
+      "endFrame": 1220,
+      "subjectIds": ["guard", "vault-door"],
+      "actionBeatIds": ["b08_guard_opens_vault"],
+      "shotSize": "medium-wide",
+      "angle": "low",
+      "move": "locked",
+      "camera": {
+        "position": [-1.52, 1.15, 2.85],
+        "target": [0.08, 1.16, -0.15],
+        "fov": 42,
+        "focusDistance": 3.2
+      },
+      "transitionIn": "cut",
+      "notes": "Massive steel vault door swings wide open as morning light floods the threshold."
+    },
+    {
+      "id": "shot-18-guard-ots-discovery",
+      "sceneId": "bank-corridor",
+      "startFrame": 1221,
+      "endFrame": 1280,
+      "subjectIds": ["guard", "burglar", "blowtorch"],
+      "actionBeatIds": ["b08_guard_opens_vault"],
+      "shotSize": "over-shoulder",
+      "angle": "eye",
+      "move": "push-in",
+      "camera": {
+        "position": [-0.08, 1.48, 1.32],
+        "target": [-0.24, 0.68, -2.58],
+        "fov": 44,
+        "easing": "smooth",
+        "pushDistance": 0.24,
+        "focusDistance": 3.8
+      },
+      "transitionIn": "cut",
+      "notes": "Over-the-shoulder reveal past the guard's shoulder and flashlight onto the unconscious burglar."
+    }
+  ]
+}
