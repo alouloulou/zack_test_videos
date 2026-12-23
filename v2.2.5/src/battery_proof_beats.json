@@ -1,0 +1,58 @@
+{
+  "title": "The Lithium Battery Puncture \u2014 Bounded Proof",
+  "fps": 30,
+  "durationFrames": 240,
+  "durationSec": 8.0,
+  "pickupFrame": 102,
+  "punctureFrame": 156,
+  "captions": [
+    {
+      "text": "NEVER PRY A",
+      "startFrame": 4,
+      "endFrame": 23,
+      "beatId": "beat-01-approach"
+    },
+    {
+      "text": "SWOLLEN LITHIUM BATTERY",
+      "startFrame": 24,
+      "endFrame": 64,
+      "beatId": "beat-01-approach"
+    },
+    {
+      "text": "WITH METAL.",
+      "startFrame": 65,
+      "endFrame": 83,
+      "beatId": "beat-01-approach"
+    },
+    {
+      "text": "ONE TINY PUNCTURE",
+      "startFrame": 98,
+      "endFrame": 123,
+      "beatId": "beat-02-reach-contact"
+    },
+    {
+      "text": "SHORTS THE INNER",
+      "startFrame": 124,
+      "endFrame": 149,
+      "beatId": "beat-02-reach-contact"
+    },
+    {
+      "text": "LAYERS,",
+      "startFrame": 150,
+      "endFrame": 160,
+      "beatId": "beat-02-reach-contact"
+    },
+    {
+      "text": "TRIGGERING INSTANT THERMAL",
+      "startFrame": 164,
+      "endFrame": 204,
+      "beatId": "beat-04-shock-reaction"
+    },
+    {
+      "text": "RUNAWAY.",
+      "startFrame": 205,
+      "endFrame": 217,
+      "beatId": "beat-04-shock-reaction"
+    }
+  ]
+}

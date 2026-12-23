@@ -1,0 +1,248 @@
+{
+  "version": "2.2.5",
+  "purpose": "Unpacked source, runtime, config, and binary asset handoff for v2.2.6 upgrade",
+  "totalFiles": 60,
+  "totalBytes": 47702246,
+  "files": [
+    {
+      "path": "v2.2.5/assets/cast/cast-catalog.json",
+      "sizeBytes": 2201
+    },
+    {
+      "path": "v2.2.5/assets/cast/female_casual_caucasian.glb",
+      "sizeBytes": 1031344
+    },
+    {
+      "path": "v2.2.5/assets/cast/female_exec_asian.glb",
+      "sizeBytes": 936924
+    },
+    {
+      "path": "v2.2.5/assets/cast/female_sport_african.glb",
+      "sizeBytes": 1178896
+    },
+    {
+      "path": "v2.2.5/assets/cast/kid_boy_casual.glb",
+      "sizeBytes": 921684
+    },
+    {
+      "path": "v2.2.5/assets/cast/male_casual_african.glb",
+      "sizeBytes": 1298908
+    },
+    {
+      "path": "v2.2.5/assets/cast/male_elder_mentor.glb",
+      "sizeBytes": 1078224
+    },
+    {
+      "path": "v2.2.5/assets/cast/male_exec_suit.glb",
+      "sizeBytes": 864600
+    },
+    {
+      "path": "v2.2.5/assets/cast/male_worker_asian.glb",
+      "sizeBytes": 1011648
+    },
+    {
+      "path": "v2.2.5/assets/hdri/interior_warm_1k.hdr",
+      "sizeBytes": 1648130
+    },
+    {
+      "path": "v2.2.5/assets/hdri/outdoor_puresky_1k.hdr",
+      "sizeBytes": 1435119
+    },
+    {
+      "path": "v2.2.5/assets/hdri/studio_daylight_1k.hdr",
+      "sizeBytes": 1508872
+    },
+    {
+      "path": "v2.2.5/assets/mocap/mocap-catalog.json",
+      "sizeBytes": 5633
+    },
+    {
+      "path": "v2.2.5/assets/mocap/zack_mocap_pack.glb",
+      "sizeBytes": 1776100
+    },
+    {
+      "path": "v2.2.5/contact-sheets/contact-sheet-001-009.jpg",
+      "sizeBytes": 269976
+    },
+    {
+      "path": "v2.2.5/contact-sheets/contact-sheet-010-012.jpg",
+      "sizeBytes": 85147
+    },
+    {
+      "path": "v2.2.5/contact-sheets/dense-contact-sheet-p1.jpg",
+      "sizeBytes": 666382
+    },
+    {
+      "path": "v2.2.5/contact-sheets/dense-contact-sheet-p2.jpg",
+      "sizeBytes": 692197
+    },
+    {
+      "path": "v2.2.5/diagnostic-stills/f020_est.png",
+      "sizeBytes": 1530056
+    },
+    {
+      "path": "v2.2.5/diagnostic-stills/f082_reach.png",
+      "sizeBytes": 1821407
+    },
+    {
+      "path": "v2.2.5/diagnostic-stills/f108_grip.png",
+      "sizeBytes": 1810230
+    },
+    {
+      "path": "v2.2.5/diagnostic-stills/f148_approach.png",
+      "sizeBytes": 2049589
+    },
+    {
+      "path": "v2.2.5/diagnostic-stills/f156_puncture.png",
+      "sizeBytes": 2058794
+    },
+    {
+      "path": "v2.2.5/diagnostic-stills/f178_shock.png",
+      "sizeBytes": 2101663
+    },
+    {
+      "path": "v2.2.5/diagnostic-stills/f224_context.png",
+      "sizeBytes": 1611306
+    },
+    {
+      "path": "v2.2.5/examples/lithium-battery-proof/gen_battery_audio.py",
+      "sizeBytes": 4668
+    },
+    {
+      "path": "v2.2.5/lithium-battery-proof-v225.mp4",
+      "sizeBytes": 6421579
+    },
+    {
+      "path": "v2.2.5/logs/changed_files_v225.txt",
+      "sizeBytes": 124
+    },
+    {
+      "path": "v2.2.5/logs/code_diffs_v225.patch",
+      "sizeBytes": 35196
+    },
+    {
+      "path": "v2.2.5/logs/diagnostic_stills_initial.log",
+      "sizeBytes": 19570
+    },
+    {
+      "path": "v2.2.5/logs/python_validators.log",
+      "sizeBytes": 2943
+    },
+    {
+      "path": "v2.2.5/logs/render_v225_telemetry.log",
+      "sizeBytes": 59750
+    },
+    {
+      "path": "v2.2.5/logs/tsc_final.log",
+      "sizeBytes": 1455
+    },
+    {
+      "path": "v2.2.5/logs/tsc_initial.log",
+      "sizeBytes": 2120
+    },
+    {
+      "path": "v2.2.5/logs/tsc_post_narrow_fix.log",
+      "sizeBytes": 1455
+    },
+    {
+      "path": "v2.2.5/logs/video_qa_v225.log",
+      "sizeBytes": 1292
+    },
+    {
+      "path": "v2.2.5/package.json",
+      "sizeBytes": 629
+    },
+    {
+      "path": "v2.2.5/qa/qa-report-v2.2.5.json",
+      "sizeBytes": 13531
+    },
+    {
+      "path": "v2.2.5/skill-package/TRY_THIS_PROMPT_V2.2.5.md",
+      "sizeBytes": 5662
+    },
+    {
+      "path": "v2.2.5/skill-package/VALIDATION_REPORT_V2.2.5.md",
+      "sizeBytes": 4287
+    },
+    {
+      "path": "v2.2.5/skill-package/zack-cinema-master-v2.2.5.zip",
+      "sizeBytes": 11403930
+    },
+    {
+      "path": "v2.2.5/src/battery_proof_beats.json",
+      "sizeBytes": 1299
+    },
+    {
+      "path": "v2.2.5/src/batteryLabWorld.ts",
+      "sizeBytes": 28049
+    },
+    {
+      "path": "v2.2.5/src/LithiumBatteryProofV22.tsx",
+      "sizeBytes": 54171
+    },
+    {
+      "path": "v2.2.5/src/runtime_v225/video1ParityHelpers.ts",
+      "sizeBytes": 1356
+    },
+    {
+      "path": "v2.2.5/src/runtime_v225/zackActionDirector.ts",
+      "sizeBytes": 20261
+    },
+    {
+      "path": "v2.2.5/src/runtime_v225/zackCameraDirector.ts",
+      "sizeBytes": 15878
+    },
+    {
+      "path": "v2.2.5/src/runtime_v225/zackCharacterProductionGate.ts",
+      "sizeBytes": 3950
+    },
+    {
+      "path": "v2.2.5/src/runtime_v225/zackCharacterStudio.ts",
+      "sizeBytes": 20391
+    },
+    {
+      "path": "v2.2.5/src/runtime_v225/zackCinematicFraming.ts",
+      "sizeBytes": 7733
+    },
+    {
+      "path": "v2.2.5/src/runtime_v225/zackCompositionGate.ts",
+      "sizeBytes": 10380
+    },
+    {
+      "path": "v2.2.5/src/runtime_v225/zackDiegeticFX.ts",
+      "sizeBytes": 11304
+    },
+    {
+      "path": "v2.2.5/src/runtime_v225/zackHDRILighting.ts",
+      "sizeBytes": 6371
+    },
+    {
+      "path": "v2.2.5/src/runtime_v225/zackMocapEngine.ts",
+      "sizeBytes": 49005
+    },
+    {
+      "path": "v2.2.5/src/runtime_v225/zackPhysicsGate.ts",
+      "sizeBytes": 17705
+    },
+    {
+      "path": "v2.2.5/src/runtime_v225/zackProceduralAssetForge.ts",
+      "sizeBytes": 13330
+    },
+    {
+      "path": "v2.2.5/src/runtime_v225/zackPropContact.ts",
+      "sizeBytes": 14102
+    },
+    {
+      "path": "v2.2.5/src/runtime_v225/zackSimReadyLoader.ts",
+      "sizeBytes": 4458
+    },
+    {
+      "path": "v2.2.5/src/zackMocapEngine.ts",
+      "sizeBytes": 49005
+    },
+    {
+      "path": "v2.2.5/tsconfig.json",
+      "sizeBytes": 277
+    }
+  ]
+}
