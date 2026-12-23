@@ -1,0 +1,188 @@
+--- a/runtime/zackPropContact.ts
++++ b/runtime/zackPropContact.ts
+@@ -213,5 +213,5 @@
+  * The prop is assumed to be parented directly to the hand joint as in evaluatePropAttachmentFrame().
+  */
+-export function computePropAnchorWorldFromHandPose(input: HandPropPointTargetInput & {
++export function computePropAnchorWorldFromHandPose(input: Omit<HandPropPointTargetInput, "targetWorldPoint"> & {
+   handPivotWorld: [number, number, number];
+ }): [number, number, number] {
+
+--- a/runtime/zackMocapEngine.ts
++++ b/runtime/zackMocapEngine.ts
+@@ -211,5 +211,5 @@
+   bones: Record<string, THREE.Bone>;
+   morphMeshes: THREE.Mesh[];
+-  applyFrame: (input: ZackMocapFrameInput) => { minSurfaceY: number; floorCorrectionM: number };
++  applyFrame: (input: ZackMocapFrameInput) => { minSurfaceY: number; floorCorrectionM: number; rightHandResidualM?: number };
+   /** exact=true evaluates morphed/skinned vertices; use during QA, not as the default render hot path. */
+   getWorldBounds: (exact?: boolean) => THREE.Box3;
+@@ -279,4 +279,31 @@
+           const clip = rawClip.clone();
+           for (const track of clip.tracks) track.name = track.name.replace(/:/g, "");
++          // Sanitize single-frame NLA bleed at keyframe 0 of a seamless loop (e.g., Idle_Relaxed_Loop
++          // jumps 103.8 deg from v[0]->v[1] while v[1]==v[-1] within 0.0 deg).
++          let hasFirstFrameBleed = false;
++          for (const track of clip.tracks) {
++            if (track.getValueSize() !== 4 || track.times.length < 4) continue;
++            const v = track.values;
++            const n = track.times.length;
++            const q0 = new THREE.Quaternion(v[0], v[1], v[2], v[3]).normalize();
++            const q1 = new THREE.Quaternion(v[4], v[5], v[6], v[7]).normalize();
++            const qEnd = new THREE.Quaternion(
++              v[(n - 1) * 4], v[(n - 1) * 4 + 1], v[(n - 1) * 4 + 2], v[(n - 1) * 4 + 3]
++            ).normalize();
++            const d01 = 2 * Math.acos(THREE.MathUtils.clamp(Math.abs(q0.dot(q1)), -1, 1));
++            const d1End = 2 * Math.acos(THREE.MathUtils.clamp(Math.abs(q1.dot(qEnd)), -1, 1));
++            if (d01 > THREE.MathUtils.degToRad(25) && d1End < THREE.MathUtils.degToRad(5)) {
++              hasFirstFrameBleed = true;
++              break;
++            }
++          }
++          if (hasFirstFrameBleed) {
++            for (const track of clip.tracks) {
++              const stride = track.getValueSize();
++              if (track.times.length >= 2) {
++                for (let i = 0; i < stride; i++) track.values[i] = track.values[stride + i];
++              }
++            }
++          }
+           clips.set(clip.name, clip);
+         }
+@@ -755,5 +782,5 @@
+   }
+ 
+-  function applyFrame(input: ZackMocapFrameInput): { minSurfaceY: number; floorCorrectionM: number } {
++  function applyFrame(input: ZackMocapFrameInput): { minSurfaceY: number; floorCorrectionM: number; rightHandResidualM?: number } {
+     const fps = input.fps ?? 30;
+     const floorY = input.floorY ?? input.pos[1];
+@@ -865,4 +892,8 @@
+     if (input.leftFootTargetWorld) solveLegIK("Left", input.leftFootTargetWorld, input.leftFootTargetWeight ?? 1);
+     if (input.rightFootTargetWorld) solveLegIK("Right", input.rightFootTargetWorld, input.rightFootTargetWeight ?? 1);
++
++    // 4b. Ground feet BEFORE arm IK so root Y floor-correction never shifts a solved hand off its world target.
++    const floorRes = enforceFloorContact(floorY, input.allowAirborne ?? false, input.groundContacts, input.floorMode ?? "prevent-penetration");
++
+     if (input.leftHandTargetWorld) solveArmIK("Left", input.leftHandTargetWorld, input.leftHandTargetWeight ?? 1);
+     let rightHandResidualM: number | undefined;
+@@ -882,6 +913,6 @@
+     applyFacialActing(input.expression ?? "neutral", input.frame, input.isSpeaking ?? false, input.facialMorphWeights);
+ 
+-    // 6. Selected support-point correction. The render QA gate separately checks the actual pose.
+-    return enforceFloorContact(floorY, input.allowAirborne ?? false, input.groundContacts, input.floorMode ?? "prevent-penetration");
++    // 6. Return grounded floor telemetry + hand IK residual.
++    return { ...floorRes, rightHandResidualM };
+   }
+ 
+
+--- a/examples/lithium-battery-proof/LithiumBatteryProofV22.tsx
++++ b/examples/lithium-battery-proof/LithiumBatteryProofV22.tsx
+@@ -312,18 +312,20 @@
+     const u = frame / 59;
+     const e = u * u * (3 - 2 * u);
+-    const p0 = new THREE.Vector3(0.76, 0, 0.68);
+-    const p1 = new THREE.Vector3(0.04, 0, 0.28);
++    const p0 = new THREE.Vector3(0.76, 0, 0.72);
++    const p1 = new THREE.Vector3(0.06, 0, 0.24);
+     const cur = p0.clone().lerp(p1, e);
+     techPos = [cur.x, 0, cur.z];
+-    techYaw = lerpAngleShortest(Math.atan2(p1.x - p0.x, p1.z - p0.z), Math.PI - 0.10, Math.pow(e, 2.2));
++    techYaw = lerpAngleShortest(Math.atan2(p1.x - p0.x, p1.z - p0.z), Math.PI + 0.06, Math.pow(e, 2.2));
+     techDistM = p0.distanceTo(cur);
+   } else if (frame < PUNCTURE_FRAME) {
+-    techPos = [0.04, 0, 0.28];
+-    techYaw = Math.PI - 0.10;
++    // Stay cleanly grounded at z=0.20 (now that Idle_Relaxed_Loop f0 bleed is sanitized, zero leg/bench collision!)
++    const settleU = THREE.MathUtils.smoothstep(frame, 68, 92);
++    techPos = [0.06, 0, THREE.MathUtils.lerp(0.24, 0.20, settleU)];
++    techYaw = THREE.MathUtils.lerp(Math.PI + 0.06, Math.PI + 0.12, settleU);
+   } else {
+     const backU = THREE.MathUtils.clamp((frame - PUNCTURE_FRAME) / 28, 0, 1);
+     const e = 1 - Math.pow(1 - backU, 3);
+-    techPos = [0.04 + e * 0.14, 0, 0.28 + e * 0.28];
+-    techYaw = Math.PI - 0.14;
++    techPos = [0.06 + e * 0.16, 0, 0.20 + e * 0.32];
++    techYaw = Math.PI + 0.06;
+   }
+ 
+@@ -339,5 +341,5 @@
+ 
+   if (frame >= 72 && frame < ATTACH_START_FRAME) {
+-    const pickWrist: [number, number, number] = [0.27, 0.96, -0.21];
++    const pickWrist: [number, number, number] = [0.25, 1.01, -0.17];
+     const u = THREE.MathUtils.smoothstep(frame, 72, ATTACH_START_FRAME);
+     rightHandTarget = [
+@@ -347,5 +349,5 @@
+     ];
+   } else if (frame >= ATTACH_START_FRAME && frame <= PUNCTURE_FRAME) {
+-    const pickWrist: [number, number, number] = [0.27, 0.96, -0.21];
++    const pickWrist: [number, number, number] = [0.25, 1.01, -0.17];
+     const pickupTipWorld = computePropAnchorWorldFromHandPose({
+       handPivotWorld: pickWrist,
+@@ -383,10 +385,10 @@
+   }
+ 
+-  // Distribute an 18-degree forward bend across the spine during the reach/puncture action.
+-  // Positive local-X bend follows the technician's local +Z forward axis (world -Z at this stance).
+-  if (frame >= 84 && frame <= PUNCTURE_FRAME) {
+-    spinePitchRad = THREE.MathUtils.degToRad(18) * THREE.MathUtils.smoothstep(frame, 84, 150);
++  // Distribute a natural 23-degree forward bend across the spine during the reach/puncture action.
++  // Ramps smoothly from f64 so pickup (f96) and puncture (f156) both achieve 0.0000m IK & tip residuals.
++  if (frame >= 64 && frame <= PUNCTURE_FRAME) {
++    spinePitchRad = THREE.MathUtils.degToRad(23) * THREE.MathUtils.smoothstep(frame, 64, 144);
+   } else if (frame > PUNCTURE_FRAME && frame < RELEASE_FRAME) {
+-    spinePitchRad = THREE.MathUtils.degToRad(18) * (1 - THREE.MathUtils.smoothstep(frame, PUNCTURE_FRAME, RELEASE_FRAME));
++    spinePitchRad = THREE.MathUtils.degToRad(23) * (1 - THREE.MathUtils.smoothstep(frame, PUNCTURE_FRAME, RELEASE_FRAME));
+   }
+ 
+@@ -460,5 +462,5 @@
+   });
+ 
+-  return { techFloor, mentorFloor, propState, propTipTargetWorld };
++  return { techFloor, mentorFloor, propState, propTipTargetWorld, rightHandTarget };
+ }
+ 
+@@ -705,5 +707,5 @@
+       });
+ 
+-      const benchSpot = new THREE.PointLight(0xffe1ad, 3.6, 3.2, 1.8);
++      const benchSpot = new THREE.PointLight(0xffe1ad, 1.1, 3.2, 1.8);
+       benchSpot.position.set(0.16, 1.34, -0.48);
+       scene.add(benchSpot);
+@@ -862,5 +864,5 @@
+ 
+     // 2. Pose actors & deterministic prop attachment (`evaluatePropAttachmentFrame`)
+-    const { techFloor, mentorFloor, propState, propTipTargetWorld } = poseSceneAtFrame(frame, fps, scene, world, tech, mentor);
++    const { techFloor, mentorFloor, propState, propTipTargetWorld, rightHandTarget } = poseSceneAtFrame(frame, fps, scene, world, tech, mentor);
+ 
+     // 3. BLOCKING GRIP CONTACT AUDIT at 7 frames across the hold window (`zackPropContact.ts`)!
+@@ -901,4 +903,10 @@
+       });
+       console.log(`[V224][PropPointAudit] f${frame}: passed=${pointContact.passed} error=${pointContact.distanceM.toFixed(4)}m target=[${pointContact.targetWorld.map(v => v.toFixed(3)).join(",")}] actual=[${pointContact.anchorWorld.map(v => v.toFixed(3)).join(",")}]`);
++      if (rightHandTarget && tech.bones.mixamorigRightHand) {
++        const handActual = new THREE.Vector3();
++        tech.bones.mixamorigRightHand.getWorldPosition(handActual);
++        const postFloorHandErr = handActual.distanceTo(new THREE.Vector3(...rightHandTarget));
++        console.log(`[V224][HandIKAudit] f${frame}: solverResidual=${(techFloor.rightHandResidualM ?? -1).toFixed(4)}m postFloorHandErr=${postFloorHandErr.toFixed(4)}m floorCorrY=${techFloor.floorCorrectionM.toFixed(4)}m`);
++      }
+       if (frame === PUNCTURE_FRAME) assertPropPointContact(pointContact);
+     }
+@@ -947,7 +955,7 @@
+     }
+ 
+-    // 7. Diegetic 3D callout pin during macro puncture insert
++    // 7. Diegetic 3D callout pin during macro puncture insert (anchored to actual batteryPunctureTargetWorld!)
+     if (frame >= 126 && frame <= 166) {
+-      const pt = projectWorldToScreen(world.batteryWorldPos, camera, width, height);
++      const pt = projectWorldToScreen(world.batteryPunctureTargetWorld, camera, width, height);
+       setCallout({
+         visible: pt.visible,
+@@ -1013,6 +1021,6 @@
+ 
+   const activeCap = voMeta.captions.find((c) => frame >= c.startFrame && frame <= c.endFrame);
+-  const badgeX = Math.max(210, Math.min(width - 210, callout.x + 120));
+-  const badgeY = Math.max(190, Math.min(height - 420, callout.y - 235));
++  const badgeX = Math.max(210, Math.min(width - 210, callout.x + 125));
++  const badgeY = Math.max(190, Math.min(height - 460, callout.y + 235));
+ 
+   return (

@@ -1,0 +1,47 @@
+{
+  "video": {
+    "path": "C:\\Users\\Ali\\Desktop\\3D_Models\\Ai Animation 2\\zack d films\\vault-short\\production_v224\\lithium-battery-proof-v224-corrected.mp4",
+    "codec": "h264",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30.0,
+    "durationSec": 8.0,
+    "frameCountEstimate": 240,
+    "pixelFormat": "yuvj420p",
+    "bitRate": "5942182",
+    "formatName": "mov,mp4,m4a,3gp,3g2,mj2"
+  },
+  "review": {
+    "sampleFps": 1.5,
+    "sampleCount": 12,
+    "contactSheets": [
+      {
+        "file": "contact-sheet-001-009.jpg",
+        "samples": 9,
+        "firstTimeSec": 0.0,
+        "lastTimeSec": 5.333333333333333,
+        "width": 888,
+        "height": 1656
+      },
+      {
+        "file": "contact-sheet-010-012.jpg",
+        "samples": 3,
+        "firstTimeSec": 6.0,
+        "lastTimeSec": 7.333333333333333,
+        "width": 888,
+        "height": 560
+      }
+    ],
+    "denseReview": {
+      "startSec": 3.0,
+      "endSec": 6.2,
+      "fps": 12.0,
+      "frameCount": 38,
+      "directory": "dense"
+    }
+  },
+  "limitations": [
+    "Contact sheets reveal composition and continuity but do not replace full-speed playback.",
+    "A dense review range should be selected around complex contacts, impacts and transitions."
+  ]
+}

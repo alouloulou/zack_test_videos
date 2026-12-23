@@ -1,0 +1,171 @@
+{
+  "schemaVersion": "1.0",
+  "projectTitle": "The Lithium Battery Puncture — v2.2.4 Task-Contact Bounded Proof",
+  "skillVersion": "zack-cinema-master-v2.2.4 (tested + TS2345 fix + floor-before-arm-IK fix + Idle_Relaxed_Loop first-frame NLA-bleed sanitizer)",
+  "renderBudget": {
+    "diagnosticStillsRendered": 5,
+    "proofRendersCompleted": 1,
+    "correctionRendersCompleted": 1,
+    "status": "STOPPED_FOR_USER_REVIEW"
+  },
+  "renders": {
+    "initialProof": "production_v224/lithium-battery-proof-v224.mp4",
+    "correctedProof": "production_v224/lithium-battery-proof-v224-corrected.mp4",
+    "diagnosticStills": [
+      "production_v224/qa/diagnostic_stills/f020_est.png",
+      "production_v224/qa/diagnostic_stills/f108_reach_grip.png",
+      "production_v224/qa/diagnostic_stills/f156_puncture.png",
+      "production_v224/qa/diagnostic_stills/f178_shock.png",
+      "production_v224/qa/diagnostic_stills/f224_context.png"
+    ],
+    "overviewContactSheets": [
+      "production_v224/qa/video_qa_corrected/contact-sheets/contact-sheet-001-009.jpg",
+      "production_v224/qa/video_qa_corrected/contact-sheets/contact-sheet-010-012.jpg"
+    ],
+    "denseContactSheets": [
+      "production_v224/qa/video_qa_corrected/contact-sheets/dense-contact-sheet-p1.jpg",
+      "production_v224/qa/video_qa_corrected/contact-sheets/dense-contact-sheet-p2.jpg"
+    ],
+    "denseFramesDir": "production_v224/qa/video_qa_corrected/dense",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationFrames": 240,
+    "durationSec": 8.0,
+    "audioTrack": "public/assets/battery_proof_mix.wav"
+  },
+  "semanticTypeScript": {
+    "initialCheck": "FAIL (1 v2.2.4 error: src/LithiumBatteryProofV22.tsx(350,63) TS2345 — computePropAnchorWorldFromHandPose() required unused targetWorldPoint from HandPropPointTargetInput)",
+    "afterFix": "PASS (0 errors across all 12 runtime_v223 modules, LithiumBatteryProofV22.tsx, and batteryLabWorld.ts after typing input as Omit<HandPropPointTargetInput, 'targetWorldPoint'> & { handPivotWorld })",
+    "unrelatedLegacyRepoFiles": "src/lib/remotion/CameraRig.tsx and src/lib/remotion/ThreeSceneExample.tsx reference uninstalled @react-three/fiber / @remotion/three (not used by v2.2.4 scene)",
+    "logs": [
+      "production_v224/logs/tsc_full.log",
+      "production_v224/logs/tsc_post_fix.log",
+      "production_v224/logs/tsc_final.log"
+    ]
+  },
+  "packageValidators": {
+    "validate_suite.py": "PASS",
+    "validate_runtime_extensions.py": "PASS",
+    "validate_motion_catalog_sync.py": "PASS (27 clips synchronized)",
+    "audit_character_pack.py": "PASS (8 GLBs, 52 shared joints, 21 expression morphs)",
+    "validate_story_manifest.py": "PASS (2 beats, 2 shots, 240 frames @ 30 fps)",
+    "validate_steam_regression.py": "PASS",
+    "validate_prop_contact_math.py": "PASS (250 inverse-transform cases, max error 2.483e-16m, 7 source contracts)",
+    "blocking_per_frame_physics_gate": "PASS across all 240 frames (0 errors)",
+    "logs": [
+      "production_v224/logs/python_validators.log",
+      "production_v224/logs/python_validators_post_update.log"
+    ]
+  },
+  "mocapRetargetingDecision": {
+    "status": "DIRECT_BINDING_PRESERVED",
+    "retargetEnabled": false,
+    "compareCharacterRigs": {
+      "tech_repair": { "compatible": true, "maxBindPositionDeltaM": 0.0702, "maxBindOrientationDeltaDeg": 14.81 },
+      "shop_mentor": { "compatible": true, "maxBindPositionDeltaM": 0.0590, "maxBindOrientationDeltaDeg": 9.13 }
+    },
+    "note": "Kept validated direct-binding path per TRY_THIS_PROMPT_V2.2.4.md; added deterministic first-frame NLA-bleed sanitizer in loadMocapPackWithRig() after dense QA caught a 103.8 deg single-frame head-drop/raised-fist glitch at f135 (t=0 of Idle_Relaxed_Loop while v[1]..v[-1] closes to 0.0 deg)."
+  },
+  "handIkResiduals": {
+    "blockingFrame": 156,
+    "blockingLimitM": 0.008,
+    "spinePitchMaxDeg": 23,
+    "floorBeforeArmIkFix": "Moved enforceFloorContact() after leg IK and before arm IK in zackMocapEngine.ts so floorCorrY (-0.0585m) never shifts a solved hand off its world target.",
+    "initialProofSamples": [
+      { "frame": 96,  "solverResidualM": 0.0246, "postFloorHandErrM": 0.0246, "floorCorrYM": -0.0585 },
+      { "frame": 120, "solverResidualM": 0.0000, "postFloorHandErrM": 0.0000, "floorCorrYM": -0.0584 },
+      { "frame": 138, "solverResidualM": 0.0000, "postFloorHandErrM": 0.0000, "floorCorrYM": -0.0584 },
+      { "frame": 150, "solverResidualM": 0.0000, "postFloorHandErrM": 0.0000, "floorCorrYM": -0.0584 },
+      { "frame": 156, "solverResidualM": 0.0000, "postFloorHandErrM": 0.0000, "floorCorrYM": -0.0585 }
+    ],
+    "correctedProofSamples": [
+      { "frame": 96,  "solverResidualM": 0.0000, "postFloorHandErrM": 0.0000, "floorCorrYM": -0.0585 },
+      { "frame": 120, "solverResidualM": 0.0000, "postFloorHandErrM": 0.0000, "floorCorrYM": -0.0584 },
+      { "frame": 138, "solverResidualM": 0.0000, "postFloorHandErrM": 0.0000, "floorCorrYM": -0.0584 },
+      { "frame": 150, "solverResidualM": 0.0000, "postFloorHandErrM": 0.0000, "floorCorrYM": -0.0584 },
+      { "frame": 156, "solverResidualM": 0.0000, "postFloorHandErrM": 0.0000, "floorCorrYM": -0.0585 }
+    ]
+  },
+  "gripContactAudits": {
+    "attachStartFrame": 96,
+    "releaseFrame": 167,
+    "handBone": "mixamorigRightHand",
+    "palmAnchorLocal": [0.024, 0.088, 0.018],
+    "spudgerGripAnchorLocal": [0.02, 0.0, 0.0],
+    "blockingAssertion": "assertGripContact() PASS on all 7 sampled hold frames",
+    "samples": [
+      { "frame": 96,  "passed": true, "positionErrorM": 0.0000, "angularErrorDeg": 0.00 },
+      { "frame": 108, "passed": true, "positionErrorM": 0.0000, "angularErrorDeg": 0.00 },
+      { "frame": 122, "passed": true, "positionErrorM": 0.0000, "angularErrorDeg": 0.00 },
+      { "frame": 138, "passed": true, "positionErrorM": 0.0000, "angularErrorDeg": 0.00 },
+      { "frame": 150, "passed": true, "positionErrorM": 0.0000, "angularErrorDeg": 0.00 },
+      { "frame": 156, "passed": true, "positionErrorM": 0.0000, "angularErrorDeg": 0.00 },
+      { "frame": 165, "passed": true, "positionErrorM": 0.0000, "angularErrorDeg": 0.00 }
+    ]
+  },
+  "propPointTaskContactAudits": {
+    "propAnchor": "spudger_tip_anchor",
+    "propAnchorLocal": [-0.129, 0.0, 0.0],
+    "punctureTargetSource": "world.batteryPunctureTargetWorld (from visible punctureGlow locator world position)",
+    "batteryPunctureTargetWorld": [0.030, 0.898, -0.326],
+    "blockingFrame": 156,
+    "blockingLimitM": 0.008,
+    "blockingAssertion": "assertPropPointContact() PASS at f156 (0.0000m <= 0.0080m)",
+    "initialProofSamples": [
+      { "frame": 96,  "passed": false, "distanceM": 0.0246, "targetWorld": [0.109, 0.865, -0.304], "actualWorld": [0.108, 0.884, -0.288] },
+      { "frame": 120, "passed": true,  "distanceM": 0.0000, "targetWorld": [0.081, 0.877, -0.312], "actualWorld": [0.081, 0.877, -0.312] },
+      { "frame": 138, "passed": true,  "distanceM": 0.0000, "targetWorld": [0.047, 0.891, -0.321], "actualWorld": [0.047, 0.891, -0.321] },
+      { "frame": 150, "passed": true,  "distanceM": 0.0000, "targetWorld": [0.032, 0.897, -0.326], "actualWorld": [0.032, 0.897, -0.326] },
+      { "frame": 156, "passed": true,  "distanceM": 0.0000, "targetWorld": [0.030, 0.898, -0.326], "actualWorld": [0.030, 0.898, -0.326] }
+    ],
+    "correctedProofSamples": [
+      { "frame": 96,  "passed": true, "distanceM": 0.0000, "targetWorld": [0.089, 0.875, -0.284], "actualWorld": [0.089, 0.875, -0.284] },
+      { "frame": 120, "passed": true, "distanceM": 0.0000, "targetWorld": [0.068, 0.883, -0.299], "actualWorld": [0.068, 0.883, -0.299] },
+      { "frame": 138, "passed": true, "distanceM": 0.0000, "targetWorld": [0.043, 0.893, -0.317], "actualWorld": [0.043, 0.893, -0.317] },
+      { "frame": 150, "passed": true, "distanceM": 0.0000, "targetWorld": [0.032, 0.897, -0.325], "actualWorld": [0.032, 0.897, -0.325] },
+      { "frame": 156, "passed": true, "distanceM": 0.0000, "targetWorld": [0.030, 0.898, -0.326], "actualWorld": [0.030, 0.898, -0.326] }
+    ]
+  },
+  "portraitFrameAudits": {
+    "safeMargin": 0.08,
+    "samples": [
+      { "frame": 20,  "shotId": "shot-01-bench-establish",  "insideSafeFrame": true, "offendingCorners": 0, "overflow": { "l": 0, "r": 0, "b": 0, "t": 0 } },
+      { "frame": 82,  "shotId": "shot-02-reach-spudger",    "insideSafeFrame": true, "offendingCorners": 0, "overflow": { "l": 0, "r": 0, "b": 0, "t": 0 } },
+      { "frame": 108, "shotId": "shot-02-reach-spudger",    "insideSafeFrame": true, "offendingCorners": 0, "overflow": { "l": 0, "r": 0, "b": 0, "t": 0 } },
+      { "frame": 148, "shotId": "shot-03-puncture-insert",  "insideSafeFrame": true, "offendingCorners": 0, "overflow": { "l": 0, "r": 0, "b": 0, "t": 0 } },
+      { "frame": 156, "shotId": "shot-03-puncture-insert",  "insideSafeFrame": true, "offendingCorners": 0, "overflow": { "l": 0, "r": 0, "b": 0, "t": 0 } },
+      { "frame": 178, "shotId": "shot-04-shock-reaction",   "insideSafeFrame": true, "offendingCorners": 0, "overflow": { "l": 0, "r": 0, "b": 0, "t": 0 } },
+      { "frame": 224, "shotId": "shot-05-workshop-context", "insideSafeFrame": true, "offendingCorners": 0, "overflow": { "l": 0, "r": 0, "b": 0, "t": 0 } }
+    ]
+  },
+  "characters": [
+    { "id": "tech_repair", "asset": "assets/cast/male_casual_african.glb", "physicalLookdevEnabled": true, "humanoitVariantExported": false },
+    { "id": "shop_mentor", "asset": "assets/cast/male_elder_mentor.glb",   "physicalLookdevEnabled": true, "humanoitVariantExported": false }
+  ],
+  "visualReviewSummary": {
+    "playbackWatched": true,
+    "denseSheetsInspected": true,
+    "p1DefectsFoundInInitialProofAndFixedInCorrection": [
+      "f135 (4.50s, dense #19) single-frame head-drop and raised-left-arm pop caused by a 103.8 deg NLA-bleed outlier at keyframe 0 of Idle_Relaxed_Loop -> fixed deterministically in zackMocapEngine.ts loadMocapPackWithRig() and verified gone in corrected dense-contact-sheet-p1.jpg #19.",
+      "f96 pickup PropPointAudit shortfall (0.0246m > 0.018m) -> resolved to 0.0000m across all 5 QA frames (f96, f120, f138, f150, f156) via earlier smooth spine-pitch onset (f64..144, 23 deg) and calibrated pickWrist [0.25, 1.01, -0.17]."
+    ],
+    "openFindingsForExternalReview": [
+      {
+        "severity": "P2",
+        "shotId": "shot-03-puncture-insert",
+        "detail": "The top of Devon's right hand in Shot 3 still catches a moderately bright specular highlight from the overhead key light + gooseneck bench lamp compared to his shadowed left hand."
+      },
+      {
+        "severity": "P2",
+        "shotId": "shot-02-reach-spudger, shot-05-workshop-context",
+        "detail": "Devon's shoe soles sink ~1-2cm into the concrete floor tile under stick-support floor calibration (floorCorrY=-0.0585m), unchanged from v2.2.3."
+      },
+      {
+        "severity": "NOTE",
+        "shotId": "all",
+        "detail": "Physical lookdev is a shader-response pass only on the 8 audited base GLBs (humanoitVariantExported: false; not photoreal); thermal smoke is a deterministic sprite approximation."
+      }
+    ]
+  }
+}
