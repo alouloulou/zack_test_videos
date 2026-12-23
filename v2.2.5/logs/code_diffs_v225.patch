@@ -1,0 +1,716 @@
+--- a/src/runtime_v225/zackMocapEngine.ts
++++ b/src/runtime_v225/zackMocapEngine.ts
+@@ -373,22 +373,88 @@
+   }
+ 
+-  // Measure calibrated resting ankle/toe sole offsets directly on this specific character mesh!
++  // Measure calibrated sole-bottom locators directly from the actual shoe mesh vertices in each
++  // foot/toe bone's rest local frame (capturing BOTH heel-bottom and toe-tip so foot pitch never
++  // sinks the shoe sole past the 5 mm surface-contact tolerance).
+   root.updateMatrixWorld(true);
+   let restShoeMinY = 0;
+   let foundShoe = false;
++  const restLocalV = new THREE.Vector3();
++  const restWorldV = new THREE.Vector3();
++  const boneSoleOffsets: Record<string, Array<[number, number, number]>> = {
++    mixamorigLeftFoot: [],
++    mixamorigRightFoot: [],
++    mixamorigLeftToeBase: [],
++    mixamorigRightToeBase: [],
++  };
++  const restShoeVerts: THREE.Vector3[] = [];
+   clone.traverse((obj) => {
+-    if ((obj as THREE.Mesh).isMesh && /(shoe|boot|sneaker)/i.test(obj.name)) {
+-      const box = new THREE.Box3().setFromObject(obj);
+-      if (!box.isEmpty()) {
+-        restShoeMinY = foundShoe ? Math.min(restShoeMinY, box.min.y) : box.min.y;
+-        foundShoe = true;
++    const mesh = obj as THREE.Mesh;
++    if (mesh.isMesh && mesh.geometry && /(shoe|boot|sneaker)/i.test(mesh.name)) {
++      const posAttr = mesh.geometry.getAttribute("position");
++      if (posAttr) {
++        for (let i = 0; i < posAttr.count; i++) {
++          mesh.getVertexPosition(i, restLocalV);
++          restWorldV.copy(restLocalV).applyMatrix4(mesh.matrixWorld);
++          restShoeVerts.push(restWorldV.clone());
++          restShoeMinY = foundShoe ? Math.min(restShoeMinY, restWorldV.y) : restWorldV.y;
++          foundShoe = true;
++        }
+       }
+     }
+   });
+   const tmpV = new THREE.Vector3();
++  const tmpQ = new THREE.Quaternion();
+   const footRestY = bones.mixamorigLeftFoot ? (bones.mixamorigLeftFoot.getWorldPosition(tmpV), tmpV.y) : 0.08 * heightScale;
+   const toeRestY = bones.mixamorigLeftToeBase ? (bones.mixamorigLeftToeBase.getWorldPosition(tmpV), tmpV.y) : 0.03 * heightScale;
+-  const footSoleClearance = Math.max(0.04 * heightScale, Math.min(0.14 * heightScale, footRestY - restShoeMinY));
+-  const toeSoleClearance = Math.max(0.015 * heightScale, Math.min(0.08 * heightScale, toeRestY - restShoeMinY));
++  const footSoleClearance = Math.max(0.04 * heightScale, Math.min(0.16 * heightScale, footRestY - restShoeMinY));
++  const toeSoleClearance = Math.max(0.015 * heightScale, Math.min(0.10 * heightScale, toeRestY - restShoeMinY));
++
++  const addFootLocators = (side: "Left" | "Right") => {
++    const footName = `mixamorig${side}Foot`;
++    const toeName = `mixamorig${side}ToeBase`;
++    const footBone = bones[footName];
++    const toeBone = bones[toeName];
++    if (!footBone) return;
++    const fPos = new THREE.Vector3();
++    const fInv = footBone.matrixWorld.clone().invert();
++    footBone.getWorldPosition(fPos);
++    // Select shoe vertices belonging to this side (nearest to this foot bone horizontally) and near the sole bottom
++    const soleBandY = restShoeMinY + 0.018 * heightScale;
++    const sideSoleVerts = restShoeVerts.filter(
++      (v) => v.y <= soleBandY && Math.hypot(v.x - fPos.x, v.z - fPos.z) < 0.28 * heightScale && (side === "Left" ? v.x >= -0.01 : v.x <= 0.01)
++    );
++    if (sideSoleVerts.length > 0) {
++      let minZVert = sideSoleVerts[0];
++      let maxZVert = sideSoleVerts[0];
++      let minYVert = sideSoleVerts[0];
++      for (const v of sideSoleVerts) {
++        if (v.z < minZVert.z) minZVert = v;
++        if (v.z > maxZVert.z) maxZVert = v;
++        if (v.y < minYVert.y) minYVert = v;
++      }
++      // Heel & mid-sole bound to Foot bone; front toe-sole bound to ToeBase bone (or Foot if no ToeBase)
++      const heelLocal = minZVert.clone().applyMatrix4(fInv);
++      const midLocal = minYVert.clone().applyMatrix4(fInv);
++      boneSoleOffsets[footName].push([heelLocal.x, heelLocal.y, heelLocal.z], [midLocal.x, midLocal.y, midLocal.z]);
++      if (toeBone) {
++        const tInv = toeBone.matrixWorld.clone().invert();
++        const toeLocal = maxZVert.clone().applyMatrix4(tInv);
++        boneSoleOffsets[toeName].push([toeLocal.x, toeLocal.y, toeLocal.z]);
++      } else {
++        const toeOnFoot = maxZVert.clone().applyMatrix4(fInv);
++        boneSoleOffsets[footName].push([toeOnFoot.x, toeOnFoot.y, toeOnFoot.z]);
++      }
++    } else {
++      footBone.getWorldQuaternion(tmpQ);
++      const localDown = new THREE.Vector3(0, -footSoleClearance, 0).applyQuaternion(tmpQ.clone().invert());
++      boneSoleOffsets[footName].push([localDown.x, localDown.y, localDown.z]);
++    }
++  };
++  addFootLocators("Left");
++  addFootLocators("Right");
++  const defaultSoleContacts: ZackGroundContact[] = [];
++  for (const [boneName, offsets] of Object.entries(boneSoleOffsets)) {
++    for (const localOffset of offsets) defaultSoleContacts.push({ bone: boneName, localOffset });
++  }
+   const kneeClearance = 0.065 * heightScale;
+ 
+@@ -709,22 +775,19 @@
+   ): { minSurfaceY: number; floorCorrectionM: number } {
+     root.updateMatrixWorld(true);
+-    const contacts: ZackGroundContact[] = customContacts?.length ? customContacts : [
+-      { bone: "mixamorigLeftFoot", localOffset: [0, -footSoleClearance, 0] },
+-      { bone: "mixamorigRightFoot", localOffset: [0, -footSoleClearance, 0] },
+-      { bone: "mixamorigLeftToeBase", localOffset: [0, -toeSoleClearance, 0] },
+-      { bone: "mixamorigRightToeBase", localOffset: [0, -toeSoleClearance, 0] },
+-    ];
++    const contacts: ZackGroundContact[] = customContacts?.length ? customContacts : defaultSoleContacts;
+ 
+     let minSurfaceY = Infinity;
+-    const worldPos = new THREE.Vector3();
+-    const worldOffset = new THREE.Vector3();
+-    const worldQ = new THREE.Quaternion();
+-    for (const contact of contacts) {
+-      const bone = bones[contact.bone.replace(/:/g, "")];
+-      if (!bone) continue;
+-      bone.getWorldPosition(worldPos);
+-      bone.getWorldQuaternion(worldQ);
+-      worldOffset.set(...(contact.localOffset ?? [0, 0, 0])).applyQuaternion(worldQ);
+-      minSurfaceY = Math.min(minSurfaceY, worldPos.y + worldOffset.y);
++    const exactSoleY = !customContacts?.length && floorMode === "stick-support" ? getWorldSoleMinY() : null;
++    if (exactSoleY !== null && Number.isFinite(exactSoleY)) {
++      // Exact deformed footwear surface contact: prevents any bone-proxy mismatch when feet pitch/roll.
++      minSurfaceY = exactSoleY;
++    } else {
++      const worldPos = new THREE.Vector3();
++      for (const contact of contacts) {
++        const bone = bones[contact.bone.replace(/:/g, "")];
++        if (!bone) continue;
++        worldPos.set(...(contact.localOffset ?? [0, 0, 0])).applyMatrix4(bone.matrixWorld);
++        minSurfaceY = Math.min(minSurfaceY, worldPos.y);
++      }
+     }
+ 
+
+--- a/src/batteryLabWorld.ts
++++ b/src/batteryLabWorld.ts
+@@ -19,4 +19,6 @@
+   group: THREE.Group;
+   lamp: THREE.Group;
++  /** Explicit non-target scene occluders (walls, bench, storage rack) for auditCriticalPointVisibility(). */
++  occluders: THREE.Object3D[];
+   obstacles: StaticObstacleCollider[];
+   phoneGroup: THREE.Group;
+@@ -237,15 +239,21 @@
+   group.add(floor);
+ 
+-  // 2. Dark moody workshop walls + pegboard tool wall (spacious bay: X=±6.8m, back Z=-3.8m)
+-  const wallMat = new THREE.MeshStandardMaterial({ color: 0x3b414a, roughness: 0.88, metalness: 0.04 });
++  // 2. Dark moody workshop walls + industrial paneling, conduit, safety signage, and pegboard tool wall
++  const wallMat = new THREE.MeshStandardMaterial({ color: 0x383f48, roughness: 0.88, metalness: 0.05 });
++  const dadoMat = new THREE.MeshStandardMaterial({ color: 0x262c33, roughness: 0.78, metalness: 0.14 });
++  const panelMat = new THREE.MeshStandardMaterial({ color: 0x434b56, roughness: 0.72, metalness: 0.22 });
+   const darkSteel = new THREE.MeshStandardMaterial({ color: 0x252a31, roughness: 0.42, metalness: 0.78 });
+   const chromeSteel = new THREE.MeshStandardMaterial({ color: 0xc8d0d8, roughness: 0.22, metalness: 0.92 });
+   const copperMat = new THREE.MeshStandardMaterial({ color: 0xc27b3c, roughness: 0.32, metalness: 0.86 });
++  const yellowAccent = new THREE.MeshStandardMaterial({ color: 0xd9a01e, roughness: 0.46, metalness: 0.18 });
++  const occluders: THREE.Object3D[] = [];
+ 
+   const addWall = (id: string, w: number, h: number, d: number, x: number, y: number, z: number) => {
+     const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), wallMat);
++    m.name = id;
+     m.position.set(x, y, z);
+     m.receiveShadow = true;
+     group.add(m);
++    occluders.push(m);
+     obstacles.push({ id, box: createBoxFromObject(m, 0), role: "wall" });
+   };
+@@ -253,4 +261,108 @@
+   addWall("wall_left", 0.24, 4.4, 16, -6.8, 2.2, 1.5);
+   addWall("wall_right", 0.24, 4.4, 16, 6.8, 2.2, 1.5);
++
++  // Industrial dado wainscot + hazard trim rail along back wall (eliminates blank gray void!)
++  const backDado = new THREE.Mesh(new THREE.BoxGeometry(13.4, 1.12, 0.04), dadoMat);
++  backDado.position.set(0, 0.56, -3.67);
++  backDado.receiveShadow = true;
++  const trimRail = new THREE.Mesh(new THREE.BoxGeometry(13.4, 0.055, 0.055), yellowAccent);
++  trimRail.position.set(0, 1.13, -3.66);
++  group.add(backDado, trimRail);
++
++  // Vertical wall pilasters & electrical conduit pipes along back wall for architectural rhythm
++  for (const px of [-3.1, -1.65, 1.65, 3.1]) {
++    const pilaster = new THREE.Mesh(new THREE.BoxGeometry(0.16, 3.6, 0.10), panelMat);
++    pilaster.position.set(px, 1.8, -3.64);
++    pilaster.receiveShadow = true;
++    group.add(pilaster);
++  }
++  const conduitH = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 7.2, 10), chromeSteel);
++  conduitH.rotation.z = Math.PI / 2;
++  conduitH.position.set(0, 2.52, -3.63);
++  const conduitV = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 1.4, 10), chromeSteel);
++  conduitV.position.set(1.42, 1.82, -3.63);
++  const breakerBox = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.52, 0.11), panelMat);
++  breakerBox.position.set(1.42, 1.78, -3.62);
++  breakerBox.castShadow = true;
++  group.add(conduitH, conduitV, breakerBox);
++
++  // Motivated ESD & Li-Ion Thermal Hazard workshop safety posters on back wall
++  const makePosterTex = (title: string, line1: string, line2: string, accent: string) => {
++    const c = document.createElement("canvas");
++    c.width = 512; c.height = 320;
++    const ctx = c.getContext("2d")!;
++    ctx.fillStyle = "#1b2028"; ctx.fillRect(0, 0, 512, 320);
++    ctx.fillStyle = accent; ctx.fillRect(14, 14, 484, 72);
++    ctx.fillStyle = "#111318"; ctx.font = "bold 36px Arial";
++    ctx.fillText(title, 34, 62);
++    ctx.fillStyle = "#e8edf3"; ctx.font = "bold 28px Arial";
++    ctx.fillText(line1, 30, 148);
++    ctx.fillStyle = "#aeb8c4"; ctx.font = "bold 23px monospace";
++    ctx.fillText(line2, 30, 206);
++    ctx.strokeStyle = accent; ctx.lineWidth = 6; ctx.strokeRect(10, 10, 492, 300);
++    const tex = new THREE.CanvasTexture(c);
++    tex.colorSpace = THREE.SRGBColorSpace;
++    return tex;
++  };
++  const liPoster = new THREE.Mesh(
++    new THREE.PlaneGeometry(0.92, 0.58),
++    new THREE.MeshStandardMaterial({ map: makePosterTex("CAUTION · LI-ION", "DO NOT PRY SWOLLEN CELLS", "USE PLASTIC SPUDGER ONLY", "#f59e0b"), roughness: 0.55 })
++  );
++  liPoster.position.set(-1.12, 2.02, -3.65);
++  const esdPoster = new THREE.Mesh(
++    new THREE.PlaneGeometry(0.92, 0.58),
++    new THREE.MeshStandardMaterial({ map: makePosterTex("ESD PROTECTED AREA", "GROUNDED WORKSTATION 04", "THERMAL CONTAINMENT READY", "#38bdf8"), roughness: 0.55 })
++  );
++  esdPoster.position.set(2.32, 1.88, -3.66);
++  group.add(liPoster, esdPoster);
++
++  // Heavy industrial steel storage rack with labeled ESD component bins (x=-2.25, z=-2.75 — clear of actor paths!)
++  const rack = new THREE.Group();
++  rack.name = "WorkshopStorageRack";
++  rack.position.set(-2.25, 0, -2.75);
++  rack.rotation.y = 0.16;
++  for (const [rx, rz] of [[-0.52, -0.22], [0.52, -0.22], [-0.52, 0.22], [0.52, 0.22]]) {
++    const post = new THREE.Mesh(new THREE.BoxGeometry(0.036, 2.05, 0.036), darkSteel);
++    post.position.set(rx, 1.025, rz);
++    post.castShadow = true;
++    rack.add(post);
++  }
++  const binBlue = new THREE.MeshStandardMaterial({ color: 0x226699, roughness: 0.52, metalness: 0.08 });
++  const binAmber = new THREE.MeshStandardMaterial({ color: 0xc2811c, roughness: 0.52, metalness: 0.08 });
++  for (const sy of [0.35, 0.92, 1.48, 2.0]) {
++    const shelf = new THREE.Mesh(new THREE.BoxGeometry(1.08, 0.028, 0.46), panelMat);
++    shelf.position.y = sy;
++    shelf.receiveShadow = true;
++    rack.add(shelf);
++    if (sy < 1.9) {
++      for (let bi = 0; bi < 4; bi++) {
++        const bin = new THREE.Mesh(new THREE.BoxGeometry(0.21, 0.15, 0.34), bi % 2 === 0 ? binBlue : binAmber);
++        bin.position.set(-0.36 + bi * 0.24, sy + 0.09, 0.02);
++        bin.castShadow = true;
++        rack.add(bin);
++      }
++    }
++  }
++  group.add(rack);
++  occluders.push(rack);
++  obstacles.push({ id: "workshop_storage_rack", box: createBoxFromObject(rack, 0.02), role: "furniture" });
++
++  // Overhead suspended LED linear shop light fixture motivating the workshop key light
++  const fixture = new THREE.Group();
++  fixture.position.set(0, 2.78, -0.55);
++  const housing = new THREE.Mesh(new THREE.BoxGeometry(1.55, 0.055, 0.18), darkSteel);
++  const diffuser = new THREE.Mesh(
++    new THREE.PlaneGeometry(1.46, 0.13),
++    new THREE.MeshStandardMaterial({ color: 0xfff8eb, emissive: 0xffefd2, emissiveIntensity: 2.2 })
++  );
++  diffuser.rotation.x = Math.PI / 2;
++  diffuser.position.y = -0.029;
++  for (const sx of [-0.62, 0.62]) {
++    const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 1.4, 8), chromeSteel);
++    rod.position.set(sx, 0.72, 0);
++    fixture.add(rod);
++  }
++  fixture.add(housing, diffuser);
++  group.add(fixture);
+ 
+   // Pegboard mounted on back wall with hanging workshop tools for rich background depth
+@@ -332,5 +444,15 @@
+ 
+   group.add(bench);
++  occluders.push(bench);
+   obstacles.push({ id: "esd_workbench", box: createBoxFromObject(bench, 0.015), role: "furniture" });
++
++  // Secondary motivated bench detail: compact solder reel & ESD mat grounding snap (rear-right, clear of phone/spudger!)
++  const solderBase = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.052, 0.012, 16), darkSteel);
++  solderBase.position.set(0.62, benchH + 0.006, -0.34);
++  const solderSpool = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.056, 16), chromeSteel);
++  solderSpool.position.set(0.62, benchH + 0.038, -0.34);
++  const esdSnap = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.008, 12), yellowAccent);
++  esdSnap.position.set(-0.32, benchH + 0.009, -0.27);
++  group.add(solderBase, solderSpool, esdSnap);
+ 
+   // 4. BENCH DC POWER SUPPLY / OSCILLOSCOPE (`x = -0.52, y = 0.86, z = -0.72`)
+@@ -556,4 +678,5 @@
+     group,
+     lamp,
++    occluders,
+     obstacles,
+     phoneGroup,
+
+--- a/src/LithiumBatteryProofV22.tsx
++++ b/src/LithiumBatteryProofV22.tsx
+@@ -69,4 +69,5 @@
+   assertCriticalPointsVisible,
+ } from "./runtime_v225/zackCompositionGate";
++import { validateCharacterProductionApproval } from "./runtime_v225/zackCharacterProductionGate";
+ 
+ /**
+@@ -101,6 +102,6 @@
+ const RELEASE_FRAME = 167;      // First detached frame inside tech-reach-and-pry (last held frame = f166!)
+ const PROP_POINT_QA_FRAMES = new Set([96, 120, 138, 150, 156]);
+-// First render diagnostic stills in "diagnostic" mode; switch to "blocking" only after all seven frames pass.
+-const VISUAL_QA_MODE: "diagnostic" | "blocking" = "diagnostic";
++// Switched to "blocking" mode after diagnostic still verification — all composition, visibility, sole, grip, tip, and physics gates block delivery!
++const VISUAL_QA_MODE = "blocking" as "diagnostic" | "blocking";
+ 
+ // Measured on male_casual_african.glb mixamorigRightHand in Blender 5.2:
+@@ -323,6 +324,6 @@
+     const u = frame / 59;
+     const e = u * u * (3 - 2 * u);
+-    const p0 = new THREE.Vector3(0.76, 0, 0.72);
+-    const p1 = new THREE.Vector3(0.06, 0, 0.24);
++    const p0 = new THREE.Vector3(0.46, 0, 0.50);
++    const p1 = new THREE.Vector3(0.06, 0, 0.22);
+     const cur = p0.clone().lerp(p1, e);
+     techPos = [cur.x, 0, cur.z];
+@@ -331,10 +332,10 @@
+   } else if (frame < PUNCTURE_FRAME) {
+     const settleU = THREE.MathUtils.smoothstep(frame, 68, 92);
+-    techPos = [0.06, 0, THREE.MathUtils.lerp(0.24, 0.20, settleU)];
++    techPos = [0.06, 0, THREE.MathUtils.lerp(0.22, 0.18, settleU)];
+     techYaw = THREE.MathUtils.lerp(Math.PI + 0.06, Math.PI + 0.12, settleU);
+   } else {
+     const backU = THREE.MathUtils.clamp((frame - PUNCTURE_FRAME) / 28, 0, 1);
+     const e = 1 - Math.pow(1 - backU, 3);
+-    techPos = [0.06 + e * 0.16, 0, 0.20 + e * 0.32];
++    techPos = [0.06 + e * 0.12, 0, 0.18 + e * 0.28];
+     techYaw = Math.PI + 0.06;
+   }
+@@ -395,10 +396,10 @@
+   }
+ 
+-  // Distribute a 23-degree forward bend across the spine to achieve the calibrated tool-tip target.
++  // Distribute a 24-degree forward bend across the spine to achieve the calibrated tool-tip target.
+   // This is a story-specific performance correction, not a generic fixed pose for all reach actions.
+   if (frame >= 64 && frame <= PUNCTURE_FRAME) {
+-    spinePitchRad = THREE.MathUtils.degToRad(23) * THREE.MathUtils.smoothstep(frame, 64, 144);
++    spinePitchRad = THREE.MathUtils.degToRad(24) * THREE.MathUtils.smoothstep(frame, 64, 144);
+   } else if (frame > PUNCTURE_FRAME && frame < RELEASE_FRAME) {
+-    spinePitchRad = THREE.MathUtils.degToRad(23) * (1 - THREE.MathUtils.smoothstep(frame, PUNCTURE_FRAME, RELEASE_FRAME));
++    spinePitchRad = THREE.MathUtils.degToRad(24) * (1 - THREE.MathUtils.smoothstep(frame, PUNCTURE_FRAME, RELEASE_FRAME));
+   }
+ 
+@@ -427,8 +428,8 @@
+   });
+ 
+-  const mentorBack = frame >= PUNCTURE_FRAME ? THREE.MathUtils.clamp((frame - PUNCTURE_FRAME) / 24, 0, 1) * 0.16 : 0;
++  const mentorBack = frame >= PUNCTURE_FRAME ? THREE.MathUtils.clamp((frame - PUNCTURE_FRAME) / 24, 0, 1) * 0.10 : 0;
+   const mentorFloor = mentor.applyFrame({
+-    pos: [-0.95 - mentorBack, 0, -1.48 - mentorBack * 0.5],
+-    yawRad: 0.62,
++    pos: [-0.66 - mentorBack, 0, -1.14 - mentorBack * 0.35],
++    yawRad: 0.52,
+     clip: (mentorAct?.clip ?? "Idle_Relaxed_Loop") as ZackMocapClipName,
+     frame,
+@@ -494,7 +495,10 @@
+       const spudgerBox = new THREE.Box3().setFromObject(world.spudgerGroup);
+       if (mode === "macro") {
+-        boxes.push(phoneBox, spudgerBox);
++        const handP = new THREE.Vector3();
++        tech.bones.mixamorigRightHand.getWorldPosition(handP);
++        const handBox = new THREE.Box3().setFromCenterAndSize(handP, new THREE.Vector3(0.20, 0.20, 0.20));
++        boxes.push(phoneBox, spudgerBox, handBox);
+       } else if (mode === "shock_face") {
+-        // Upper torso + head + face bounds for medium-close shock reaction
++        // Portrait-aspect close-up bounds (head + upper chest/shoulders) for dramatic shock reaction
+         const headP = new THREE.Vector3();
+         const chestP = new THREE.Vector3();
+@@ -502,19 +506,19 @@
+         tech.bones.mixamorigSpine2.getWorldPosition(chestP);
+         const faceBox = new THREE.Box3();
+-        faceBox.expandByPoint(headP.clone().add(new THREE.Vector3(0.24, 0.22, 0.24)));
+-        faceBox.expandByPoint(headP.clone().add(new THREE.Vector3(-0.24, -0.18, -0.24)));
+-        faceBox.expandByPoint(chestP.clone().add(new THREE.Vector3(0.28, -0.22, 0.22)));
+-        faceBox.expandByPoint(chestP.clone().add(new THREE.Vector3(-0.28, 0.10, -0.22)));
++        faceBox.expandByPoint(headP.clone().add(new THREE.Vector3(0.20, 0.18, 0.18)));
++        faceBox.expandByPoint(headP.clone().add(new THREE.Vector3(-0.20, -0.14, -0.18)));
++        faceBox.expandByPoint(chestP.clone().add(new THREE.Vector3(0.24, -0.34, 0.16)));
++        faceBox.expandByPoint(chestP.clone().add(new THREE.Vector3(-0.24, 0.08, -0.16)));
+         boxes.push(faceBox);
+       } else if (mode === "reach_action") {
+-        // Devon upper body + right hand + spudger + open phone battery
++        // Devon head + upper torso + working right hand + spudger + open phone battery (medium 3/4 shot!)
+         const handP = new THREE.Vector3();
+         const headP = new THREE.Vector3();
+         tech.bones.mixamorigRightHand.getWorldPosition(handP);
+         tech.bones.mixamorigHead.getWorldPosition(headP);
+-        const handBox = new THREE.Box3().setFromCenterAndSize(handP, new THREE.Vector3(0.28, 0.28, 0.28));
++        const handBox = new THREE.Box3().setFromCenterAndSize(handP, new THREE.Vector3(0.22, 0.22, 0.22));
+         const upperBox = new THREE.Box3().setFromCenterAndSize(
+-          headP.clone().add(new THREE.Vector3(0, -0.32, 0)),
+-          new THREE.Vector3(0.68, 0.92, 0.55)
++          headP.clone().add(new THREE.Vector3(0, -0.36, 0)),
++          new THREE.Vector3(0.48, 0.98, 0.40)
+         );
+         boxes.push(phoneBox, spudgerBox, handBox, upperBox);
+@@ -527,59 +531,80 @@
+   };
+ 
+-  // Shot 1: Wide Establishing (merged Devon walk + Arthur + bench battery/spudger — crisp 3/4 workshop view!)
++  // Helper: apply clean post-fit target shift along camera-down/right WITHOUT inflating fitCameraToBounds() distance!
++  const aimForHeadroom = (
++    fit: ReturnType<typeof fitCameraToBounds>,
++    shiftDownFractionOfHalfHeight: number,
++    shiftRightFractionOfHalfWidth = 0
++  ): [number, number, number] => {
++    const p = new THREE.Vector3(...fit.position);
++    const t = new THREE.Vector3(...fit.target);
++    const fwd = t.clone().sub(p).normalize();
++    const right = new THREE.Vector3().crossVectors(fwd, new THREE.Vector3(0, 1, 0)).normalize();
++    const camUp = new THREE.Vector3().crossVectors(right, fwd).normalize();
++    t.addScaledVector(camUp, -shiftDownFractionOfHalfHeight * fit.halfHeightM);
++    t.addScaledVector(right, shiftRightFractionOfHalfWidth * fit.halfWidthM);
++    return [t.x, t.y, t.z];
++  };
++
++  // Shot 1: Tight Portrait Establishing from open front (+Z -> -Z, well inside ±6.8m side walls; >= 35% height, <= 20% headroom!)
+   const b1 = sampleMergedBounds([0, 30, 59], "full_room");
+   const fit1 = fitCameraToBounds(b1, {
+     aspect: 9 / 16,
+-    fovDeg: 44,
+-    fill: 0.84,
+-    viewDirection: [0.36, -0.20, 0.91],
+-    targetOffset: [0, 0.04, 0],
+-    breathingRoomM: 0.12,
++    fovDeg: 38,
++    fill: 0.90,
++    viewDirection: [0.24, -0.11, -0.96],
++    targetOffset: [0, 0, 0],
++    breathingRoomM: 0.0,
+   });
+-
+-  // Shot 2: Medium Reach & Tool Grip (camera on front-RIGHT looking cleanly across right hand -> spudger -> battery!)
++  const t1 = aimForHeadroom(fit1, 0.27, 0.02);
++
++  // Shot 2: Front-Right 3/4 Medium Reach & Tool Grip (viewDirection z=+0.76 keeps camera on actor's front-right -Z side!)
+   const b2 = sampleMergedBounds([60, 82, 96, 118], "reach_action");
+   const fit2 = fitCameraToBounds(b2, {
+     aspect: 9 / 16,
+-    fovDeg: 38,
+-    fill: 0.80,
+-    viewDirection: [-0.66, -0.24, 0.71], // Camera is on the actor's front-right (-Z) side; reveals face profile + working hand.
+-    targetOffset: [-0.02, -0.02, 0],
+-    breathingRoomM: 0.10,
++    fovDeg: 34,
++    fill: 0.90,
++    viewDirection: [-0.62, -0.18, 0.76],
++    targetOffset: [0, 0, 0],
++    breathingRoomM: 0.0,
+   });
+-
+-  // Shot 3: True Locked Macro Insert from -Z side (ACROSS the bench facing battery + spudger tip + Devon's hand — ZERO shoulder occlusion!)
++  const t2 = aimForHeadroom(fit2, 0.19, 0.12);
++
++  // Shot 3: Tight Locked Macro Insert from -Z side (ACROSS bench facing battery + spudger tip + gripping hand — lamp hidden!)
+   const b3 = sampleMergedBounds([144, 156, 162], "macro");
+   const fit3 = fitCameraToBounds(b3, {
+     aspect: 9 / 16,
+-    fovDeg: 32,
+-    fill: 0.80,
+-    minDistanceM: 0.42,
+-    viewDirection: [0.24, -0.68, 0.69],
+-    targetOffset: [0.0, 0.01, 0.0],
+-    breathingRoomM: 0.05,
++    fovDeg: 28,
++    fill: 0.89,
++    minDistanceM: 0.36,
++    viewDirection: [0.22, -0.68, 0.70],
++    targetOffset: [0, 0, 0],
++    breathingRoomM: 0.0,
+   });
+-
+-  // Shot 4: Medium-Close Shock Reaction (front-3/4 across bench onto Devon's wide-eyed authored face!)
++  const t3 = aimForHeadroom(fit3, 0.37, -0.07);
++
++  // Shot 4: Tight Portrait Close-Up Shock Reaction (front-3/4 across bench onto Devon's wide-eyed authored face + shoulders!)
+   const b4 = sampleMergedBounds([168, 184, 203], "shock_face");
+   const fit4 = fitCameraToBounds(b4, {
+     aspect: 9 / 16,
+-    fovDeg: 38,
+-    fill: 0.76,
+-    viewDirection: [0.34, -0.05, 0.94],
+-    targetOffset: [0, -0.04, 0],
+-    breathingRoomM: 0.14,
++    fovDeg: 30,
++    fill: 0.90,
++    viewDirection: [0.28, -0.04, 0.96],
++    targetOffset: [0, 0, 0],
++    breathingRoomM: 0.0,
+   });
+-
+-  // Shot 5: Wide Context Pull-Out (merged both actors stepped back + bench + rising smoke!)
++  const t4 = aimForHeadroom(fit4, 0.21);
++
++  // Shot 5: Tight Wide Context Pull-Out from open front-left (+Z -> -Z, inside walls; >= 41% height, <= 18% headroom!)
+   const b5 = sampleMergedBounds([204, 224, 239], "context");
+   const fit5 = fitCameraToBounds(b5, {
+     aspect: 9 / 16,
+-    fovDeg: 44,
+-    fill: 0.84,
+-    viewDirection: [-0.38, -0.22, 0.90],
+-    targetOffset: [0, 0.04, 0],
+-    breathingRoomM: 0.14,
++    fovDeg: 38,
++    fill: 0.92,
++    viewDirection: [-0.22, -0.11, -0.97],
++    targetOffset: [0, 0, 0],
++    breathingRoomM: 0.0,
+   });
++  const t5 = aimForHeadroom(fit5, 0.27, -0.07);
+ 
+   // Gentle restrained end positions derived directly from each fitted base pose (keeping safe frame!)
+@@ -601,7 +626,7 @@
+       move: "dolly-track",
+       startPos: fit1.position,
+-      endPos: shiftPos(fit1.position, fit1.target, 0.22),
+-      startTarget: fit1.target,
+-      endTarget: fit1.target,
++      endPos: shiftPos(fit1.position, t1, 0.18),
++      startTarget: t1,
++      endTarget: t1,
+       fovStart: fit1.fovDeg,
+       fovEnd: fit1.fovDeg,
+@@ -616,7 +641,7 @@
+       move: "push-in",
+       startPos: fit2.position,
+-      endPos: shiftPos(fit2.position, fit2.target, 0.14),
+-      startTarget: fit2.target,
+-      endTarget: fit2.target,
++      endPos: shiftPos(fit2.position, t2, 0.10),
++      startTarget: t2,
++      endTarget: t2,
+       fovStart: fit2.fovDeg,
+       fovEnd: fit2.fovDeg,
+@@ -631,5 +656,5 @@
+       move: "locked",
+       startPos: fit3.position,
+-      startTarget: fit3.target,
++      startTarget: t3,
+       fovStart: fit3.fovDeg,
+       fovEnd: fit3.fovDeg,
+@@ -643,5 +668,5 @@
+       move: "handheld",
+       startPos: fit4.position,
+-      startTarget: fit4.target,
++      startTarget: t4,
+       handheldAmpM: 0.004,
+       handheldSeed: 17,
+@@ -657,7 +682,7 @@
+       move: "pull-out",
+       startPos: fit5.position,
+-      endPos: shiftPos(fit5.position, fit5.target, -0.28),
+-      startTarget: fit5.target,
+-      endTarget: fit5.target,
++      endPos: shiftPos(fit5.position, t5, -0.22),
++      startTarget: t5,
++      endTarget: t5,
+       fovStart: fit5.fovDeg,
+       fovEnd: fit5.fovDeg,
+@@ -709,14 +734,14 @@
+         preset: "dramatic_explainer",
+         hdriUrl: staticFile("assets/hdri/interior_warm_1k.hdr"),
+-        envIntensity: 0.34,
+-        keyIntensity: 3.45,
+-        rimIntensity: 1.9,
+-        keyPosition: [4.2, 6.8, 3.8],
++        envIntensity: 0.36,
++        keyIntensity: 2.35,
++        rimIntensity: 1.75,
++        keyPosition: [4.2, 6.4, 3.8],
+         rimPosition: [-4.2, 4.2, -4.4],
+         shadowBoundsM: 6.5,
+       });
+ 
+-      const benchSpot = new THREE.PointLight(0xffe1ad, 1.1, 3.2, 1.8);
+-      benchSpot.position.set(0.16, 1.34, -0.48);
++      const benchSpot = new THREE.PointLight(0xffe1ad, 0.72, 3.0, 1.8);
++      benchSpot.position.set(0.16, 1.36, -0.48);
+       scene.add(benchSpot);
+ 
+@@ -782,10 +807,48 @@
+       );
+ 
+-      // Test opt-in retargeting (`mocapSourceSkeleton`) on Devon first; role-based physical lookdev enabled by default!
++      // Honest hero-character production gate audit (base GLBs retained because Humanoit MCP is not paired)
++      const castApproval = [
++        validateCharacterProductionApproval({
++          characterId: "tech_repair",
++          role: "battery maintenance technician",
++          baseGlbPath: "assets/cast/male_casual_african.glb",
++          authoringTool: "Humanoit",
++          variantExported: false,
++          requiredWardrobeItems: ["ESD work coat or fitted ESD coverall", "ESD-safe gloves", "protective eyewear", "closed safety footwear"],
++          wardrobeItems: [],
++          approvedViews: [],
++          approvedActionPoses: [],
++          rigAuditPassed: true,
++          appearanceReviewPassed: false,
++          continuityReviewPassed: false,
++          commercialRightsCleared: false,
++        }),
++        validateCharacterProductionApproval({
++          characterId: "shop_mentor",
++          role: "workshop supervisor",
++          baseGlbPath: "assets/cast/male_elder_mentor.glb",
++          authoringTool: "Humanoit",
++          variantExported: false,
++          requiredWardrobeItems: ["work jacket or plant uniform", "protective eyewear", "closed safety footwear"],
++          wardrobeItems: [],
++          approvedViews: [],
++          approvedActionPoses: [],
++          rigAuditPassed: true,
++          appearanceReviewPassed: false,
++          continuityReviewPassed: false,
++          commercialRightsCleared: false,
++        }),
++      ];
++      console.log("[V225][CharacterProductionGate]", JSON.stringify(castApproval));
++
++      // Direct binding preserved; higher skin roughness + zero clearcoat eliminates Shot 3 right-hand specular hotspot while keeping metal tool shine!
+       const tech = createMocapActor(techBase, mocap.clips, {
+         id: "tech_repair",
+-        heightScale: 1.0,
++        heightScale: 0.95,
+         mocapSourceSkeleton: TEST_RETARGET_DEVON ? mocap.sourceSkeleton : undefined,
+         applyPhysicalLookdev: true,
++        characterLookdev: {
++          skin: { roughness: 0.84, clearcoat: 0, ior: 1.24 },
++        },
+       });
+       const mentor = createMocapActor(mentorBase, mocap.clips, {
+@@ -793,4 +856,7 @@
+         heightScale: 0.99,
+         applyPhysicalLookdev: true,
++        characterLookdev: {
++          skin: { roughness: 0.78, clearcoat: 0, ior: 1.28 },
++        },
+       });
+ 
+@@ -940,10 +1006,4 @@
+       let subjectBox: THREE.Box3;
+       if (activeShot.scale === "macro_insert") {
+-        subjectBox = mergeCinematicBounds([phoneBox, spudgerBox]);
+-      } else if (activeShot.scale === "medium-close") {
+-        const headP = new THREE.Vector3();
+-        tech.bones.mixamorigHead.getWorldPosition(headP);
+-        subjectBox = new THREE.Box3().setFromCenterAndSize(headP, new THREE.Vector3(0.42, 0.44, 0.36));
+-      } else if (activeShot.scale === "medium") {
+         const handP = new THREE.Vector3();
+         tech.bones.mixamorigRightHand.getWorldPosition(handP);
+@@ -951,5 +1011,29 @@
+           phoneBox,
+           spudgerBox,
+-          new THREE.Box3().setFromCenterAndSize(handP, new THREE.Vector3(0.24, 0.24, 0.24)),
++          new THREE.Box3().setFromCenterAndSize(handP, new THREE.Vector3(0.20, 0.20, 0.20)),
++        ]);
++      } else if (activeShot.scale === "medium-close") {
++        const headP = new THREE.Vector3();
++        const chestP = new THREE.Vector3();
++        tech.bones.mixamorigHead.getWorldPosition(headP);
++        tech.bones.mixamorigSpine2.getWorldPosition(chestP);
++        subjectBox = new THREE.Box3();
++        subjectBox.expandByPoint(headP.clone().add(new THREE.Vector3(0.20, 0.18, 0.18)));
++        subjectBox.expandByPoint(headP.clone().add(new THREE.Vector3(-0.20, -0.14, -0.18)));
++        subjectBox.expandByPoint(chestP.clone().add(new THREE.Vector3(0.24, -0.34, 0.16)));
++        subjectBox.expandByPoint(chestP.clone().add(new THREE.Vector3(-0.24, 0.08, -0.16)));
++      } else if (activeShot.scale === "medium") {
++        const handP = new THREE.Vector3();
++        const headP = new THREE.Vector3();
++        tech.bones.mixamorigRightHand.getWorldPosition(handP);
++        tech.bones.mixamorigHead.getWorldPosition(headP);
++        subjectBox = mergeCinematicBounds([
++          phoneBox,
++          spudgerBox,
++          new THREE.Box3().setFromCenterAndSize(handP, new THREE.Vector3(0.22, 0.22, 0.22)),
++          new THREE.Box3().setFromCenterAndSize(
++            headP.clone().add(new THREE.Vector3(0, -0.36, 0)),
++            new THREE.Vector3(0.48, 0.98, 0.40)
++          ),
+         ]);
+       } else {
+@@ -989,5 +1073,5 @@
+       if (activeShot.scale === "medium" || activeShot.scale === "medium-close") {
+         const face = new THREE.Vector3(); tech.bones.mixamorigHead.getWorldPosition(face);
+-        criticalPoints.push({ id: "technician-face", world: [face.x, face.y, face.z], required: activeShot.scale === "medium" });
++        criticalPoints.push({ id: "technician-face", world: [face.x, face.y, face.z], required: true });
+       }
+       if (activeShot.scale === "medium" || activeShot.scale === "macro_insert") {
+@@ -998,6 +1082,15 @@
+         criticalPoints.push({ id: "battery-target", world: world.batteryPunctureTargetWorld });
+       }
++      if (activeShot.scale === "establishing" || activeShot.scale === "wide") {
++        const techHead = new THREE.Vector3(); tech.bones.mixamorigHead.getWorldPosition(techHead);
++        const mentorHead = new THREE.Vector3(); mentor.bones.mixamorigHead.getWorldPosition(mentorHead);
++        criticalPoints.push({ id: "technician-head", world: [techHead.x, techHead.y, techHead.z], required: true });
++        criticalPoints.push({ id: "supervisor-head", world: [mentorHead.x, mentorHead.y, mentorHead.z], required: true });
++        criticalPoints.push({ id: "battery-target", world: world.batteryPunctureTargetWorld, required: true });
++      }
+       if (criticalPoints.length) {
+-        const visible = auditCriticalPointVisibility(camera, criticalPoints, world.lamp.visible ? [world.lamp] : []);
++        // Test against real scene occluders (walls, bench, storage rack, plus lamp when visible), excluding phone/battery/spudger targets!
++        const sceneOccluders = [...world.occluders, ...(world.lamp.visible ? [world.lamp] : [])];
++        const visible = auditCriticalPointVisibility(camera, criticalPoints, sceneOccluders);
+         console.log(`[V225][CriticalVisibility] f${frame} (${activeShot.id}) ${JSON.stringify(visible)}`);
+         if (VISUAL_QA_MODE === "blocking") assertCriticalPointsVisible(visible);

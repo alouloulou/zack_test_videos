@@ -1,5 +1,29 @@
 # Zack Cinema Master — Test Videos & QA Evidence
 
+## v2.2.5 — Lithium Battery Puncture Blocking Visual-QA Proof (8.0s, 1080×1920 @ 30 fps)
+
+Bounded proof rendered in **`VISUAL_QA_MODE = "blocking"`** with `zack-cinema-master-v2.2.5` (all 7 QA frames pass `PORTRAIT_COMPOSITION_POLICIES`, 8% safe frame, ray-cast critical-point visibility against real scene occluders, exact deformed sole-surface contact `0.0000 m`, `0.0000 m` hand IK/grip/tip contact, and 240/240 physics gate; `characterProductionApproval.productionReady = false` honestly logged without Humanoit MCP).
+
+- **Final Blocking-QA 8.0s Proof MP4:** [v2.2.5/lithium-battery-proof-v225.mp4](https://raw.githubusercontent.com/alouloulou/zack_test_videos/main/v2.2.5/lithium-battery-proof-v225.mp4)
+- **QA Report:** [v2.2.5/qa/qa-report-v2.2.5.json](./v2.2.5/qa/qa-report-v2.2.5.json)
+- **Unified Code Diff (`v2.2.5` baseline → tested) & File List:** [code_diffs_v225.patch](./v2.2.5/logs/code_diffs_v225.patch) · [changed_files_v225.txt](./v2.2.5/logs/changed_files_v225.txt)
+- **Modified Source Files:** [zackMocapEngine.ts](./v2.2.5/src/zackMocapEngine.ts) · [batteryLabWorld.ts](./v2.2.5/src/batteryLabWorld.ts) · [LithiumBatteryProofV22.tsx](./v2.2.5/src/LithiumBatteryProofV22.tsx)
+- **Validation & Render Logs:** [python_validators.log](./v2.2.5/logs/python_validators.log) · [tsc_final.log](./v2.2.5/logs/tsc_final.log) · [render_v225_telemetry.log](./v2.2.5/logs/render_v225_telemetry.log) · [video_qa_v225.log](./v2.2.5/logs/video_qa_v225.log)
+
+### v2.2.5 Key Diagnostic Stills (`f082` Front-Right 3/4 Medium & `f156` Puncture Macro)
+![f082 Reach](./v2.2.5/diagnostic-stills/f082_reach.png)
+![f156 Puncture](./v2.2.5/diagnostic-stills/f156_puncture.png)
+
+### v2.2.5 Overview Contact Sheets (1.5 fps)
+![Overview 001-009](./v2.2.5/contact-sheets/contact-sheet-001-009.jpg)
+![Overview 010-012](./v2.2.5/contact-sheets/contact-sheet-010-012.jpg)
+
+### v2.2.5 Dense Action/Grip Contact Sheets (12 fps, 3.0s–6.2s)
+![Dense Page 1](./v2.2.5/contact-sheets/dense-contact-sheet-p1.jpg)
+![Dense Page 2](./v2.2.5/contact-sheets/dense-contact-sheet-p2.jpg)
+
+---
+
 ## v2.2.4 — Lithium Battery Puncture Bounded Proof (8.0s, 1080×1920 @ 30 fps)
 
 Bounded task-contact proof built with **Three.js + Remotion** using `zack-cinema-master-v2.2.4` (direct-binding mocap, `solveHandPivotForPropAnchor()`, blocking `requireRightHandTargetReach <= 8 mm` & `assertPropPointContact <= 8 mm` at `f156`, 8% portrait safe-frame checks, and all-frame narrow-phase physics audit).

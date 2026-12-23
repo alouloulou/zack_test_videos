@@ -1,0 +1,15 @@
+src/lib/remotion/CameraRig.tsx(2,26): error TS2307: Cannot find module '@react-three/fiber' or its corresponding type declarations.
+src/lib/remotion/ThreeSceneExample.tsx(2,29): error TS2307: Cannot find module '@remotion/three' or its corresponding type declarations.
+src/lib/remotion/ThreeSceneExample.tsx(33,9): error TS2339: Property 'color' does not exist on type 'JSX.IntrinsicElements'.
+src/lib/remotion/ThreeSceneExample.tsx(34,9): error TS2339: Property 'ambientLight' does not exist on type 'JSX.IntrinsicElements'.
+src/lib/remotion/ThreeSceneExample.tsx(35,9): error TS2339: Property 'directionalLight' does not exist on type 'JSX.IntrinsicElements'.
+src/lib/remotion/ThreeSceneExample.tsx(36,9): error TS2339: Property 'pointLight' does not exist on type 'JSX.IntrinsicElements'.
+src/lib/remotion/ThreeSceneExample.tsx(37,9): error TS2339: Property 'mesh' does not exist on type 'JSX.IntrinsicElements'.
+src/lib/remotion/ThreeSceneExample.tsx(38,11): error TS2339: Property 'planeGeometry' does not exist on type 'JSX.IntrinsicElements'.
+src/lib/remotion/ThreeSceneExample.tsx(39,11): error TS2339: Property 'meshStandardMaterial' does not exist on type 'JSX.IntrinsicElements'.
+src/lib/remotion/ThreeSceneExample.tsx(40,9): error TS2339: Property 'mesh' does not exist on type 'JSX.IntrinsicElements'.
+src/lib/remotion/ThreeSceneExample.tsx(41,9): error TS2339: Property 'primitive' does not exist on type 'JSX.IntrinsicElements'.
+src/LithiumBatteryProofV22.tsx(965,11): error TS2367: This comparison appears to be unintentional because the types '"diagnostic"' and '"blocking"' have no overlap.
+src/LithiumBatteryProofV22.tsx(974,11): error TS2367: This comparison appears to be unintentional because the types '"diagnostic"' and '"blocking"' have no overlap.
+src/LithiumBatteryProofV22.tsx(982,13): error TS2367: This comparison appears to be unintentional because the types '"diagnostic"' and '"blocking"' have no overlap.
+src/LithiumBatteryProofV22.tsx(1003,13): error TS2367: This comparison appears to be unintentional because the types '"diagnostic"' and '"blocking"' have no overlap.

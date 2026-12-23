@@ -1,0 +1,198 @@
+{
+  "schemaVersion": "1.0",
+  "projectTitle": "The Lithium Battery Puncture — v2.2.5 Visual Quality & Blocking QA Proof",
+  "skillVersion": "zack-cinema-master-v2.2.5",
+  "visualQaMode": "blocking",
+  "renderBudget": {
+    "diagnosticStillPasses": 3,
+    "diagnosticStillsCount": 7,
+    "blockingProofRendersCompleted": 1,
+    "correctionRendersUsed": 0,
+    "status": "STOPPED_FOR_USER_REVIEW"
+  },
+  "renders": {
+    "finalBlockingProofMp4": "production_v225/lithium-battery-proof-v225.mp4",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationFrames": 240,
+    "durationSec": 8.0,
+    "bitRateBps": 6421579,
+    "audioTrack": "public/assets/battery_proof_mix.wav",
+    "diagnosticStills": [
+      "production_v225/qa/diagnostic_stills/f020_est.png",
+      "production_v225/qa/diagnostic_stills/f082_reach.png",
+      "production_v225/qa/diagnostic_stills/f108_grip.png",
+      "production_v225/qa/diagnostic_stills/f148_approach.png",
+      "production_v225/qa/diagnostic_stills/f156_puncture.png",
+      "production_v225/qa/diagnostic_stills/f178_shock.png",
+      "production_v225/qa/diagnostic_stills/f224_context.png"
+    ],
+    "overviewContactSheets": [
+      "production_v225/qa/video_qa/contact-sheets/contact-sheet-001-009.jpg",
+      "production_v225/qa/video_qa/contact-sheets/contact-sheet-010-012.jpg"
+    ],
+    "denseContactSheets": [
+      "production_v225/qa/video_qa/contact-sheets/dense-contact-sheet-p1.jpg",
+      "production_v225/qa/video_qa/contact-sheets/dense-contact-sheet-p2.jpg"
+    ],
+    "denseFramesDir": "production_v225/qa/video_qa/dense"
+  },
+  "semanticTypeScript": {
+    "scope": "vault-short full project via npx tsc --noEmit (focusing on src/runtime_v225/*, src/LithiumBatteryProofV22.tsx, src/batteryLabWorld.ts)",
+    "initialCheck": "FAIL (4 v2.2.5 TS2367 literal-narrowing errors on VISUAL_QA_MODE === 'blocking' in src/LithiumBatteryProofV22.tsx)",
+    "afterFix": "PASS (0 errors across all 14 src/runtime_v225 modules + src/LithiumBatteryProofV22.tsx + src/batteryLabWorld.ts)",
+    "unrelatedLegacyRepoFiles": "src/lib/remotion/CameraRig.tsx and src/lib/remotion/ThreeSceneExample.tsx reference uninstalled @react-three/fiber / @remotion/three (not imported by v2.2.5 scene)",
+    "logs": [
+      "production_v225/logs/tsc_initial.log",
+      "production_v225/logs/tsc_post_narrow_fix.log",
+      "production_v225/logs/tsc_final.log"
+    ]
+  },
+  "packageValidators": {
+    "validate_suite.py": "PASS",
+    "validate_runtime_extensions.py": "PASS",
+    "validate_motion_catalog_sync.py": "PASS (27 clips synchronized)",
+    "audit_character_pack.py": "PASS (8 GLBs, 52 shared joints, 21 expression morphs)",
+    "validate_prop_contact_math.py": "PASS (250 inverse-transform cases, max error 2.483e-16m, 7 source contracts)",
+    "validate_visual_quality_gates.py": "PASS",
+    "validate_story_manifest.py": "PASS (2 beats, 2 shots, 240 frames @ 30 fps)",
+    "validate_steam_regression.py": "PASS",
+    "blocking_per_frame_physics_gate": "PASS across all 240 frames (0 errors)",
+    "log": "production_v225/logs/python_validators.log"
+  },
+  "mocapAndContactPreserved": {
+    "directBindingPreserved": true,
+    "retargetEnabled": false,
+    "nlaFirstFrameBleedSanitizerPreserved": true,
+    "floorBeforeArmIkOrderPreserved": true,
+    "handIkResiduals": [
+      { "frame": 96,  "solverResidualM": 0.0000, "postFloorHandErrM": 0.0000, "floorCorrYM": 0.0155 },
+      { "frame": 120, "solverResidualM": 0.0000, "postFloorHandErrM": 0.0000, "floorCorrYM": 0.0170 },
+      { "frame": 138, "solverResidualM": 0.0000, "postFloorHandErrM": 0.0000, "floorCorrYM": 0.0199 },
+      { "frame": 150, "solverResidualM": 0.0000, "postFloorHandErrM": 0.0000, "floorCorrYM": 0.0173 },
+      { "frame": 156, "solverResidualM": 0.0000, "postFloorHandErrM": 0.0000, "floorCorrYM": 0.0163 }
+    ],
+    "gripContactAudits": [
+      { "frame": 96,  "passed": true, "positionErrorM": 0.0000, "angularErrorDeg": 0.00 },
+      { "frame": 108, "passed": true, "positionErrorM": 0.0000, "angularErrorDeg": 0.00 },
+      { "frame": 122, "passed": true, "positionErrorM": 0.0000, "angularErrorDeg": 0.00 },
+      { "frame": 138, "passed": true, "positionErrorM": 0.0000, "angularErrorDeg": 0.00 },
+      { "frame": 150, "passed": true, "positionErrorM": 0.0000, "angularErrorDeg": 0.00 },
+      { "frame": 156, "passed": true, "positionErrorM": 0.0000, "angularErrorDeg": 0.00 },
+      { "frame": 165, "passed": true, "positionErrorM": 0.0000, "angularErrorDeg": 0.00 }
+    ],
+    "propPointTaskContactAudits": [
+      { "frame": 96,  "passed": true, "distanceM": 0.0000, "targetWorld": [0.097, 0.882, -0.278], "actualWorld": [0.097, 0.882, -0.278] },
+      { "frame": 120, "passed": true, "distanceM": 0.0000, "targetWorld": [0.073, 0.888, -0.295], "actualWorld": [0.073, 0.888, -0.295] },
+      { "frame": 138, "passed": true, "distanceM": 0.0000, "targetWorld": [0.044, 0.895, -0.316], "actualWorld": [0.044, 0.895, -0.316] },
+      { "frame": 150, "passed": true, "distanceM": 0.0000, "targetWorld": [0.032, 0.898, -0.325], "actualWorld": [0.032, 0.898, -0.325] },
+      { "frame": 156, "passed": true, "distanceM": 0.0000, "targetWorld": [0.030, 0.898, -0.326], "actualWorld": [0.030, 0.898, -0.326] }
+    ]
+  },
+  "portraitCompositionAndSafeFrameAudits": {
+    "safeMargin": 0.08,
+    "mode": "blocking",
+    "samples": [
+      { "frame": 20,  "shotId": "shot-01-bench-establish",  "profile": "establishing", "safeFramePassed": true, "compositionPassed": true, "widthFill": 0.782, "heightFill": 0.357, "headroom": 0.210, "centerX":  0.033, "centerY": 0.224, "issues": [] },
+      { "frame": 82,  "shotId": "shot-02-reach-spudger",    "profile": "medium",       "safeFramePassed": true, "compositionPassed": true, "widthFill": 0.803, "heightFill": 0.522, "headroom": 0.154, "centerX": -0.034, "centerY": 0.170, "issues": [] },
+      { "frame": 108, "shotId": "shot-02-reach-spudger",    "profile": "medium",       "safeFramePassed": true, "compositionPassed": true, "widthFill": 0.784, "heightFill": 0.534, "headroom": 0.157, "centerX":  0.016, "centerY": 0.152, "issues": [] },
+      { "frame": 148, "shotId": "shot-03-puncture-insert",  "profile": "macro",        "safeFramePassed": true, "compositionPassed": true, "widthFill": 0.757, "heightFill": 0.444, "headroom": 0.159, "centerX": -0.003, "centerY": 0.238, "issues": [] },
+      { "frame": 156, "shotId": "shot-03-puncture-insert",  "profile": "macro",        "safeFramePassed": true, "compositionPassed": true, "widthFill": 0.722, "heightFill": 0.427, "headroom": 0.173, "centerX":  0.008, "centerY": 0.228, "issues": [] },
+      { "frame": 178, "shotId": "shot-04-shock-reaction",   "profile": "closeup",      "safeFramePassed": true, "compositionPassed": true, "widthFill": 0.799, "heightFill": 0.620, "headroom": 0.122, "centerX": -0.013, "centerY": 0.136, "issues": [] },
+      { "frame": 224, "shotId": "shot-05-workshop-context", "profile": "wide",         "safeFramePassed": true, "compositionPassed": true, "widthFill": 0.805, "heightFill": 0.412, "headroom": 0.191, "centerX": -0.024, "centerY": 0.206, "issues": [] }
+    ]
+  },
+  "criticalPointVisibilityAudits": {
+    "occludersTested": ["wall_back", "wall_left", "wall_right", "ESD_Workbench", "WorkshopStorageRack", "gooseneck lamp when visible"],
+    "mode": "blocking",
+    "samples": [
+      { "frame": 20,  "shotId": "shot-01-bench-establish",  "points": [
+        { "id": "technician-head", "required": true, "inFrame": true, "visible": true, "occluderName": null },
+        { "id": "supervisor-head", "required": true, "inFrame": true, "visible": true, "occluderName": null },
+        { "id": "battery-target",  "required": true, "inFrame": true, "visible": true, "occluderName": null }
+      ]},
+      { "frame": 82,  "shotId": "shot-02-reach-spudger",    "points": [
+        { "id": "technician-face", "required": true, "inFrame": true, "visible": true, "occluderName": null },
+        { "id": "working-hand",    "required": true, "inFrame": true, "visible": true, "occluderName": null },
+        { "id": "spudger-tip",     "required": true, "inFrame": true, "visible": true, "occluderName": null },
+        { "id": "battery-target",  "required": true, "inFrame": true, "visible": true, "occluderName": null }
+      ]},
+      { "frame": 108, "shotId": "shot-02-reach-spudger",    "points": [
+        { "id": "technician-face", "required": true, "inFrame": true, "visible": true, "occluderName": null },
+        { "id": "working-hand",    "required": true, "inFrame": true, "visible": true, "occluderName": null },
+        { "id": "spudger-tip",     "required": true, "inFrame": true, "visible": true, "occluderName": null },
+        { "id": "battery-target",  "required": true, "inFrame": true, "visible": true, "occluderName": null }
+      ]},
+      { "frame": 148, "shotId": "shot-03-puncture-insert",  "points": [
+        { "id": "working-hand",    "required": true, "inFrame": true, "visible": true, "occluderName": null },
+        { "id": "spudger-tip",     "required": true, "inFrame": true, "visible": true, "occluderName": null },
+        { "id": "battery-target",  "required": true, "inFrame": true, "visible": true, "occluderName": null }
+      ]},
+      { "frame": 156, "shotId": "shot-03-puncture-insert",  "points": [
+        { "id": "working-hand",    "required": true, "inFrame": true, "visible": true, "occluderName": null },
+        { "id": "spudger-tip",     "required": true, "inFrame": true, "visible": true, "occluderName": null },
+        { "id": "battery-target",  "required": true, "inFrame": true, "visible": true, "occluderName": null }
+      ]},
+      { "frame": 178, "shotId": "shot-04-shock-reaction",   "points": [
+        { "id": "technician-face", "required": true, "inFrame": true, "visible": true, "occluderName": null }
+      ]},
+      { "frame": 224, "shotId": "shot-05-workshop-context", "points": [
+        { "id": "technician-head", "required": true, "inFrame": true, "visible": true, "occluderName": null },
+        { "id": "supervisor-head", "required": true, "inFrame": true, "visible": true, "occluderName": null },
+        { "id": "battery-target",  "required": true, "inFrame": true, "visible": true, "occluderName": null }
+      ]}
+    ]
+  },
+  "soleSurfaceContactAudits": {
+    "maxPenetrationLimitM": 0.005,
+    "maxFloatLimitM": 0.045,
+    "mode": "blocking",
+    "rootCauseFixed": "Mixamo foot bones orient local +Y horizontally along the foot rather than world +Y, so rotating [0,-clearance,0] dropped the vertical sole offset (~75.5mm penetration on tech, 66.7mm on mentor). Calibrated bone-local shoe-vertex locators and exact deformed getWorldSoleMinY() grounding in stick-support mode.",
+    "initialDiagnostic": {
+      "f82":  { "techPenetrationM": 0.0755, "mentorPenetrationM": 0.0667 },
+      "f224": { "techPenetrationM": 0.0749, "mentorPenetrationM": 0.0665 }
+    },
+    "finalBlocking": [
+      { "frame": 82,  "actor": "tech_repair", "passed": true, "minSoleY": 0.0000, "penetrationM": 0.0000, "floatM": 0.0000 },
+      { "frame": 82,  "actor": "shop_mentor", "passed": true, "minSoleY": 0.0000, "penetrationM": 0.0000, "floatM": 0.0000 },
+      { "frame": 224, "actor": "tech_repair", "passed": true, "minSoleY": 0.0000, "penetrationM": 0.0000, "floatM": 0.0000 },
+      { "frame": 224, "actor": "shop_mentor", "passed": true, "minSoleY": 0.0000, "penetrationM": 0.0000, "floatM": 0.0000 }
+    ]
+  },
+  "characterProductionApproval": {
+    "productionReady": false,
+    "humanoitMcpConnected": false,
+    "blocker": "Humanoit MCP server is not paired in this environment (only animator-pro and godot MCP servers are connected). Per TRY_THIS_PROMPT_V2.2.5.md Character Gate rule 3, the audited base GLBs are retained for this bounded technical proof and hero-character production approval is explicitly marked failed.",
+    "characters": [
+      { "characterId": "tech_repair", "baseGlb": "assets/cast/male_casual_african.glb", "variantExported": false, "productionReady": false, "missingWardrobe": ["ESD work coat or fitted ESD coverall", "ESD-safe gloves", "protective eyewear", "closed safety footwear"] },
+      { "characterId": "shop_mentor", "baseGlb": "assets/cast/male_elder_mentor.glb",   "variantExported": false, "productionReady": false, "missingWardrobe": ["work jacket or plant uniform", "protective eyewear", "closed safety footwear"] }
+    ]
+  },
+  "visualReviewSummary": {
+    "fullMp4Watched": true,
+    "overviewAndDenseSheetsInspected": true,
+    "openFindingsForExternalReview": [
+      {
+        "severity": "BLOCKER_FOR_PRODUCTION_RELEASE",
+        "area": "wardrobe / character variants",
+        "detail": "Base casual GLBs remain unapproved for commercial/final production until story-specific ESD technician & supervisor variants are authored and exported from Humanoit."
+      },
+      {
+        "severity": "P2",
+        "shotId": "shot-04-shock-reaction",
+        "detail": "Black edge of the gooseneck bench lamp head enters far-left edge during f168..178 because lamp.visible is only hidden in medium/macro_insert."
+      },
+      {
+        "severity": "P2",
+        "shotId": "shot-05-workshop-context",
+        "detail": "Arthur's head slightly overlaps the lower-left corner of the CAUTION LI-ION back-wall safety poster."
+      },
+      {
+        "severity": "NOTE",
+        "shotId": "all",
+        "detail": "Physical lookdev is a shader-response pass only (not photoreal); thermal smoke is a deterministic sprite emitter approximation."
+      }
+    ]
+  }
+}

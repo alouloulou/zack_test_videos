@@ -1,0 +1,38 @@
+=== python scripts/validate_suite.py ===
+OK: 8 runtime/integration contracts present; malformed grip/orientation data guarded; package version consistent.
+NOTE: Static contract check only; it does not replace target-project TypeScript typecheck, runtime retarget validation or a Remotion render.
+PASS: 250 inverse-transform cases; max round-trip error 2.483e-16m
+PASS: 7 source contracts for target contact, spine pitch and blocking IK reach
+NOTE: This validates transform mathematics and source wiring only; target-project tsc and rendered contact still require Antigravity.
+PASS: composition occupancy/headroom/occlusion gates, character production gate, NLA/floor/hand-order fixes and unapproved-by-default character manifest are present.
+NOTE: static source checks only; Antigravity must run target-project TypeScript, actual camera audits and rendered visual review.
+OK: 12 sub-skills, 3 schemas, 19 templates, 14 runtime modules, 8 character GLBs, 52-joint rig compatibility, 27 synchronized mocap clips, Humanoit variant requests, local imports, story manifest, video QA and regression validators.
+EXIT_CODE=0
+=== python scripts/validate_runtime_extensions.py ===
+OK: 8 runtime/integration contracts present; malformed grip/orientation data guarded; package version consistent.
+NOTE: Static contract check only; it does not replace target-project TypeScript typecheck, runtime retarget validation or a Remotion render.
+EXIT_CODE=0
+=== python scripts/validate_motion_catalog_sync.py ===
+OK: 27 runtime clip definitions match the bundled mocap catalogue (durations, loop flags and stride metadata).
+EXIT_CODE=0
+=== python scripts/audit_character_pack.py --root . ===
+  "characterCount": 8,
+  "sharedJointCount": 52,
+  "mocapClipCount": 27,
+  "status": "PASS"
+EXIT_CODE=0
+=== python scripts/validate_prop_contact_math.py ===
+PASS: 250 inverse-transform cases; max round-trip error 2.483e-16m
+PASS: 7 source contracts for target contact, spine pitch and blocking IK reach
+NOTE: This validates transform mathematics and source wiring only; target-project tsc and rendered contact still require Antigravity.
+EXIT_CODE=0
+=== python scripts/validate_visual_quality_gates.py ===
+PASS: composition occupancy/headroom/occlusion gates, character production gate, NLA/floor/hand-order fixes and unapproved-by-default character manifest are present.
+NOTE: static source checks only; Antigravity must run target-project TypeScript, actual camera audits and rendered visual review.
+EXIT_CODE=0
+=== python scripts/validate_story_manifest.py examples/story-manifest.json ===
+OK: examples\story-manifest.json — 2 beats, 2 shots, 240 frames @ 30 fps
+EXIT_CODE=0
+=== python scripts/validate_steam_regression.py ===
+OK: 16 contiguous camera shots, 30 action segments across 3 characters, 1 authored facial tracks, clip references valid, narrow hand-contact exemptions and blocking per-frame physics audit.
+EXIT_CODE=0
