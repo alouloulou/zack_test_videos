@@ -1,0 +1,27 @@
+{
+  "sourceVideo": "ref-video-5/videoplayback-5.mp4",
+  "durationSec": 30.255601,
+  "videoStreamDurationSec": 30.196833,
+  "originalResolution": {
+    "width": 202,
+    "height": 360
+  },
+  "originalFps": 29.97003,
+  "originalFrameRateRatio": "30000/1001",
+  "originalFrameCount": 905,
+  "videoCodec": "h264",
+  "pixelFormat": "yuv420p",
+  "audioCodec": "aac",
+  "audioSampleRate": 44100,
+  "audioChannels": 2,
+  "audioDurationSec": 30.255601,
+  "extractionSettings": {
+    "tool": "ffmpeg",
+    "vsync": "0",
+    "format": "mjpeg (jpg)",
+    "jpegQuality": 2,
+    "namingPattern": "frame_%06d.jpg",
+    "resolutionPreserved": true
+  },
+  "extractedFrameCount": 905
+}

@@ -1,0 +1,100 @@
+{
+  "status": "PASS",
+  "expectedFrameCount": 905,
+  "extractedFrameCount": 905,
+  "frameCountMatchesOriginal": true,
+  "firstFrameExists": true,
+  "lastFrameExists": true,
+  "missingOrDuplicateFrameNumbers": false,
+  "unreadableFrames": [],
+  "batchCount": 7,
+  "batchSizeFrames": 150,
+  "batches": [
+    {
+      "batch": "batch_001",
+      "startFrame": 1,
+      "endFrame": 150,
+      "frameCount": 150,
+      "startTimeSec": 0.0,
+      "endTimeSec": 4.972
+    },
+    {
+      "batch": "batch_002",
+      "startFrame": 151,
+      "endFrame": 300,
+      "frameCount": 150,
+      "startTimeSec": 5.005,
+      "endTimeSec": 9.977
+    },
+    {
+      "batch": "batch_003",
+      "startFrame": 301,
+      "endFrame": 450,
+      "frameCount": 150,
+      "startTimeSec": 10.01,
+      "endTimeSec": 14.982
+    },
+    {
+      "batch": "batch_004",
+      "startFrame": 451,
+      "endFrame": 600,
+      "frameCount": 150,
+      "startTimeSec": 15.015,
+      "endTimeSec": 19.987
+    },
+    {
+      "batch": "batch_005",
+      "startFrame": 601,
+      "endFrame": 750,
+      "frameCount": 150,
+      "startTimeSec": 20.02,
+      "endTimeSec": 24.992
+    },
+    {
+      "batch": "batch_006",
+      "startFrame": 751,
+      "endFrame": 900,
+      "frameCount": 150,
+      "startTimeSec": 25.025,
+      "endTimeSec": 29.997
+    },
+    {
+      "batch": "batch_007",
+      "startFrame": 901,
+      "endFrame": 905,
+      "frameCount": 5,
+      "startTimeSec": 30.03,
+      "endTimeSec": 30.163
+    }
+  ],
+  "audio": {
+    "extractedWav": "audio/original_audio.wav",
+    "audioDurationSec": 30.255601,
+    "videoDurationSec": 30.255601,
+    "durationDeltaSec": 0.0,
+    "localTranscriptGenerated": false,
+    "transcriptNote": "Skipped (no paid API used; local WAV preserved for transcription)."
+  },
+  "contactSheets1fps": [
+    {
+      "file": "contact_sheets_1fps/1fps_sheet_01.jpg",
+      "thumbnails": 31,
+      "firstTimeSec": 0.0,
+      "lastTimeSec": 30.0
+    }
+  ],
+  "contactSheets05fps": [
+    {
+      "file": "contact_sheets_0.5fps/0.5fps_sheet_01.jpg",
+      "thumbnails": 36,
+      "firstTimeSec": 0.0,
+      "lastTimeSec": 17.5
+    },
+    {
+      "file": "contact_sheets_0.5fps/0.5fps_sheet_02.jpg",
+      "thumbnails": 25,
+      "firstTimeSec": 18.0,
+      "lastTimeSec": 30.0
+    }
+  ]
+}
