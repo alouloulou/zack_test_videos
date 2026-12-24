@@ -1,0 +1,295 @@
+
+=== forest_establishing.png (f0) ===
+[90mRemotion root directory:[39m [90mC:\Users\Ali\Desktop\3D_Models\Ai Animation 2\zack d films\vault-short[39m
+[90mNo config file loaded.[39m
+[90mChecking if[39m [90mproduction_v227\tmp_bundle[39m [90mis the entry file[39m
+[90m[90mEntry point = C:\Users\Ali\Desktop\3D_Models\Ai Animation 2\zack d films\vault-short\production_v227\tmp_bundle (argument passed - found in cwd)[39m[90m[39m
+[90mEnsuring browser executable[39m
+Getting composition
+[90mCreated directory for temporary files[39m [90mC:\Users\Ali\AppData\Local\Temp\remotion-v4.0.549-assetsk9sgo3s9l1[39m
+[90mEnsured browser is available.[39m
+[40m openBrowser() [49m [90mOpening browser: gl = angle, executable = C:\Users\Ali\Desktop\3D_Models\Ai Animation 2\zack d films\vault-short\node_modules\.remotion\chrome-headless-shell\158.0.8127.2-remotion-v3\win64\chrome-headless-shell-win64\chrome-headless-shell.exe, enableMultiProcessOnLinux = true[39m
+[90mAvailable memory: 4130.56 MiB (os.freemem())[39m
+[90mAvailable memory: 4034.55 MiB (os.freemem())[39m
+[40m chrome [49m [31m[1224/004411.254:INFO:CONSOLE:89096] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Loading root component - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 0ms", source: http://localhost:3000/bundle.js (89096)[39m
+[40m Tab 0, delayRender() [49m [90m[90m"Loading root component - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 0ms[39m[90m[39m
+[40m Tab 0, delayRender() [49m [90m[90m"Waiting for root component to load - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 3ms[39m[90m[39m
+[40m chrome [49m [31m[1224/004411.290:INFO:CONSOLE:89096] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Waiting for root component to load - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 3ms", source: http://localhost:3000/bundle.js (89096)[39m
+[40m selectComposition() [49m [90mRunning calculateMetadata()...[39m
+[40m chrome [49m [31m[1224/004411.308:INFO:CONSOLE:89096] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Running the calculateMetadata() function for composition cross-genre-worlds-v227" handle was cleared after 0ms", source: http://localhost:3000/bundle.js (89096)[39m
+[40m Tab 0, delayRender() [49m [90m[90m"Running the calculateMetadata() function for composition cross-genre-worlds-v227" handle was cleared after 0ms[39m[90m[39m
+[40m selectComposition() [49m [90mcalculateMetadata() took 5ms[39m
+[90mComposition = cross-genre-worlds-v227 (Passed as argument)[39m
+[90mFormat = png (Out name extension)[39m
+[90mOutput = production_v227\qa\cross_genre\forest_establishing.png[39m
+Rendered 0/1
+Rendered 0/1
+[90mAvailable memory: 4024.90 MiB (os.freemem())[39m
+[40m chrome [49m [31m[1224/004411.579:INFO:CONSOLE:89096] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Loading root component - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 0ms", source: http://localhost:3000/bundle.js (89096)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/004411.608:INFO:CONSOLE:89096] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Waiting for root component to load - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 21ms", source: http://localhost:3000/bundle.js (89096)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/004413.061:INFO:CONSOLE:89096] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Waiting for Composition "cross-genre-worlds-v227"" handle was cleared after 1456ms", source: http://localhost:3000/bundle.js (89096)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/004414.227:INFO:CONSOLE:82975] "[V227][ForestQA] {"budget":{"meshCount":290,"instancedMeshCount":15,"instanceCount":9888,"triangles":666035,"uniqueTextures":31,"estimatedTextureMemoryMB":56.6,"lightCount":3,"shadowLightCount":1,"issues":[]},"worldEvidence":{"passed":true,"issues":[]},"assetEvidence":{"passed":true,"issues":[]}}", source: http://localhost:3000/bundle.js (82975)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/004414.775:INFO:CONSOLE:83126] "[V227][RailwayQA] {"budget":{"meshCount":389,"instancedMeshCount":16,"instanceCount":4697,"triangles":425801,"uniqueTextures":31,"estimatedTextureMemoryMB":57.6,"lightCount":3,"shadowLightCount":1,"issues":[]},"worldEvidence":{"passed":true,"issues":[]},"assetEvidence":{"passed":true,"issues":[]}}", source: http://localhost:3000/bundle.js (83126)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/004414.775:INFO:CONSOLE:89096] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Loading CrossGenreWorldsV227 (Forest + Railway)" handle was cleared after 3160ms", source: http://localhost:3000/bundle.js (89096)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/004419.630:INFO:CONSOLE:89096] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Setting videoEnabled to true and audioEnabled to false" handle was cleared after 0ms", source: http://localhost:3000/bundle.js (89096)[39m
+Rendered 0/1
+Rendered 0/1
+[40m chrome [49m [31m[1224/004419.631:INFO:CONSOLE:89096] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Setting the current frame to 0" handle was cleared after 0ms", source: http://localhost:3000/bundle.js (89096)[39m
+Rendered 1/1
+[34m+                    production_v227\qa\cross_genre\forest_establishing.png[39m
+[90mCleaning up...[39m
+[90mCleanup job "Close server" done[39m
+[90mCleanup job "Cleanup bundle" done[39m
+[90mCleanup job "Close browser" done[39m
+[90mCleanup done in 7ms[39m
+=== forest_action.png (f1) ===
+[90mRemotion root directory:[39m [90mC:\Users\Ali\Desktop\3D_Models\Ai Animation 2\zack d films\vault-short[39m
+[90mNo config file loaded.[39m
+[90mChecking if[39m [90mproduction_v227\tmp_bundle[39m [90mis the entry file[39m
+[90m[90mEntry point = C:\Users\Ali\Desktop\3D_Models\Ai Animation 2\zack d films\vault-short\production_v227\tmp_bundle (argument passed - found in cwd)[39m[90m[39m
+[90mEnsuring browser executable[39m
+Getting composition
+[90mCreated directory for temporary files[39m [90mC:\Users\Ali\AppData\Local\Temp\remotion-v4.0.549-assetsh9l0mcc4i7[39m
+[90mEnsured browser is available.[39m
+[40m openBrowser() [49m [90mOpening browser: gl = angle, executable = C:\Users\Ali\Desktop\3D_Models\Ai Animation 2\zack d films\vault-short\node_modules\.remotion\chrome-headless-shell\158.0.8127.2-remotion-v3\win64\chrome-headless-shell-win64\chrome-headless-shell.exe, enableMultiProcessOnLinux = true[39m
+[90mAvailable memory: 4388.78 MiB (os.freemem())[39m
+[90mAvailable memory: 4295.60 MiB (os.freemem())[39m
+[40m chrome [49m [31m[1224/004425.498:INFO:CONSOLE:89096] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Loading root component - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 1ms", source: http://localhost:3000/bundle.js (89096)[39m
+[40m Tab 0, delayRender() [49m [90m[90m"Loading root component - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 1ms[39m[90m[39m
+[40m Tab 0, delayRender() [49m [90m[90m"Waiting for root component to load - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 3ms[39m[90m[39m
+[40m chrome [49m [31m[1224/004425.529:INFO:CONSOLE:89096] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Waiting for root component to load - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 3ms", source: http://localhost:3000/bundle.js (89096)[39m
+[40m selectComposition() [49m [90mRunning calculateMetadata()...[39m
+[40m chrome [49m [31m[1224/004425.551:INFO:CONSOLE:89096] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Running the calculateMetadata() function for composition cross-genre-worlds-v227" handle was cleared after 0ms", source: http://localhost:3000/bundle.js (89096)[39m
+[40m Tab 0, delayRender() [49m [90m[90m"Running the calculateMetadata() function for composition cross-genre-worlds-v227" handle was cleared after 0ms[39m[90m[39m
+[40m selectComposition() [49m [90mcalculateMetadata() took 5ms[39m
+[90mComposition = cross-genre-worlds-v227 (Passed as argument)[39m
+[90mFormat = png (Out name extension)[39m
+[90mOutput = production_v227\qa\cross_genre\forest_action.png[39m
+Rendered 0/1
+Rendered 0/1
+[90mAvailable memory: 4258.98 MiB (os.freemem())[39m
+[40m chrome [49m [31m[1224/004425.800:INFO:CONSOLE:89096] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Loading root component - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 0ms", source: http://localhost:3000/bundle.js (89096)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/004425.825:INFO:CONSOLE:89096] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Waiting for root component to load - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 18ms", source: http://localhost:3000/bundle.js (89096)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/004427.295:INFO:CONSOLE:89096] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Waiting for Composition "cross-genre-worlds-v227"" handle was cleared after 1472ms", source: http://localhost:3000/bundle.js (89096)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/004428.280:INFO:CONSOLE:82975] "[V227][ForestQA] {"budget":{"meshCount":290,"instancedMeshCount":15,"instanceCount":9888,"triangles":666035,"uniqueTextures":31,"estimatedTextureMemoryMB":56.6,"lightCount":3,"shadowLightCount":1,"issues":[]},"worldEvidence":{"passed":true,"issues":[]},"assetEvidence":{"passed":true,"issues":[]}}", source: http://localhost:3000/bundle.js (82975)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/004428.832:INFO:CONSOLE:83126] "[V227][RailwayQA] {"budget":{"meshCount":389,"instancedMeshCount":16,"instanceCount":4697,"triangles":425801,"uniqueTextures":31,"estimatedTextureMemoryMB":57.6,"lightCount":3,"shadowLightCount":1,"issues":[]},"worldEvidence":{"passed":true,"issues":[]},"assetEvidence":{"passed":true,"issues":[]}}", source: http://localhost:3000/bundle.js (83126)[39m
+Rendered 0/1
+Rendered 0/1
+[40m chrome [49m [31m[1224/004428.832:INFO:CONSOLE:89096] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Loading CrossGenreWorldsV227 (Forest + Railway)" handle was cleared after 3003ms", source: http://localhost:3000/bundle.js (89096)[39m
+[40m chrome [49m [31m[1224/004433.949:INFO:CONSOLE:89096] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Setting videoEnabled to true and audioEnabled to false" handle was cleared after 1ms", source: http://localhost:3000/bundle.js (89096)[39m
+Rendered 0/1
+Rendered 0/1
+[40m chrome [49m [31m[1224/004433.950:INFO:CONSOLE:89096] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Setting the current frame to 1" handle was cleared after 0ms", source: http://localhost:3000/bundle.js (89096)[39m
+Rendered 1/1
+[34m+                    production_v227\qa\cross_genre\forest_action.png[39m
+[90mCleaning up...[39m
+[90mCleanup job "Close server" done[39m
+[90mCleanup job "Cleanup bundle" done[39m
+[90mCleanup job "Close browser" done[39m
+[90mCleanup done in 7ms[39m
+=== forest_detail.png (f2) ===
+[90mRemotion root directory:[39m [90mC:\Users\Ali\Desktop\3D_Models\Ai Animation 2\zack d films\vault-short[39m
+[90mNo config file loaded.[39m
+[90mChecking if[39m [90mproduction_v227\tmp_bundle[39m [90mis the entry file[39m
+[90m[90mEntry point = C:\Users\Ali\Desktop\3D_Models\Ai Animation 2\zack d films\vault-short\production_v227\tmp_bundle (argument passed - found in cwd)[39m[90m[39m
+[90mEnsuring browser executable[39m
+Getting composition
+[90mCreated directory for temporary files[39m [90mC:\Users\Ali\AppData\Local\Temp\remotion-v4.0.549-assetsdzhknlsbej[39m
+[90mEnsured browser is available.[39m
+[40m openBrowser() [49m [90mOpening browser: gl = angle, executable = C:\Users\Ali\Desktop\3D_Models\Ai Animation 2\zack d films\vault-short\node_modules\.remotion\chrome-headless-shell\158.0.8127.2-remotion-v3\win64\chrome-headless-shell-win64\chrome-headless-shell.exe, enableMultiProcessOnLinux = true[39m
+[90mAvailable memory: 4403.28 MiB (os.freemem())[39m
+[90mAvailable memory: 4300.64 MiB (os.freemem())[39m
+[40m chrome [49m [31m[1224/004439.814:INFO:CONSOLE:89096] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Loading root component - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 1ms", source: http://localhost:3000/bundle.js (89096)[39m
+[40m Tab 0, delayRender() [49m [90m[90m"Loading root component - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 1ms[39m[90m[39m
+[40m Tab 0, delayRender() [49m [90m[90m"Waiting for root component to load - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 3ms[39m[90m[39m
+[40m chrome [49m [31m[1224/004439.841:INFO:CONSOLE:89096] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Waiting for root component to load - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 3ms", source: http://localhost:3000/bundle.js (89096)[39m
+[40m selectComposition() [49m [90mRunning calculateMetadata()...[39m
+[40m chrome [49m [31m[1224/004439.860:INFO:CONSOLE:89096] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Running the calculateMetadata() function for composition cross-genre-worlds-v227" handle was cleared after 0ms", source: http://localhost:3000/bundle.js (89096)[39m
+[40m Tab 0, delayRender() [49m [90m[90m"Running the calculateMetadata() function for composition cross-genre-worlds-v227" handle was cleared after 0ms[39m[90m[39m
+[40m selectComposition() [49m [90mcalculateMetadata() took 4ms[39m
+[90mComposition = cross-genre-worlds-v227 (Passed as argument)[39m
+[90mFormat = png (Out name extension)[39m
+[90mOutput = production_v227\qa\cross_genre\forest_detail.png[39m
+Rendered 0/1
+Rendered 0/1
+[90mAvailable memory: 4280.00 MiB (os.freemem())[39m
+[40m chrome [49m [31m[1224/004440.104:INFO:CONSOLE:89096] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Loading root component - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 1ms", source: http://localhost:3000/bundle.js (89096)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/004440.130:INFO:CONSOLE:89096] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Waiting for root component to load - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 18ms", source: http://localhost:3000/bundle.js (89096)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/004441.501:INFO:CONSOLE:89096] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Waiting for Composition "cross-genre-worlds-v227"" handle was cleared after 1372ms", source: http://localhost:3000/bundle.js (89096)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/004442.461:INFO:CONSOLE:82975] "[V227][ForestQA] {"budget":{"meshCount":290,"instancedMeshCount":15,"instanceCount":9888,"triangles":666035,"uniqueTextures":31,"estimatedTextureMemoryMB":56.6,"lightCount":3,"shadowLightCount":1,"issues":[]},"worldEvidence":{"passed":true,"issues":[]},"assetEvidence":{"passed":true,"issues":[]}}", source: http://localhost:3000/bundle.js (82975)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/004443.010:INFO:CONSOLE:83126] "[V227][RailwayQA] {"budget":{"meshCount":389,"instancedMeshCount":16,"instanceCount":4697,"triangles":425801,"uniqueTextures":31,"estimatedTextureMemoryMB":57.6,"lightCount":3,"shadowLightCount":1,"issues":[]},"worldEvidence":{"passed":true,"issues":[]},"assetEvidence":{"passed":true,"issues":[]}}", source: http://localhost:3000/bundle.js (83126)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/004443.011:INFO:CONSOLE:89096] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Loading CrossGenreWorldsV227 (Forest + Railway)" handle was cleared after 2876ms", source: http://localhost:3000/bundle.js (89096)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/004444.959:INFO:CONSOLE:89096] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Setting videoEnabled to true and audioEnabled to false" handle was cleared after 0ms", source: http://localhost:3000/bundle.js (89096)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/004444.960:INFO:CONSOLE:89096] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Setting the current frame to 2" handle was cleared after 0ms", source: http://localhost:3000/bundle.js (89096)[39m
+Rendered 0/1
+Rendered 1/1
+[34m+                    production_v227\qa\cross_genre\forest_detail.png[39m
+[90mCleaning up...[39m
+[90mCleanup job "Close server" done[39m
+[90mCleanup job "Cleanup bundle" done[39m
+[90mCleanup job "Close browser" done[39m
+[90mCleanup done in 6ms[39m
+=== railway_establishing.png (f3) ===
+[90mRemotion root directory:[39m [90mC:\Users\Ali\Desktop\3D_Models\Ai Animation 2\zack d films\vault-short[39m
+[90mNo config file loaded.[39m
+[90mChecking if[39m [90mproduction_v227\tmp_bundle[39m [90mis the entry file[39m
+[90m[90mEntry point = C:\Users\Ali\Desktop\3D_Models\Ai Animation 2\zack d films\vault-short\production_v227\tmp_bundle (argument passed - found in cwd)[39m[90m[39m
+[90mEnsuring browser executable[39m
+Getting composition
+[90mCreated directory for temporary files[39m [90mC:\Users\Ali\AppData\Local\Temp\remotion-v4.0.549-assetsnpizxz3kys[39m
+[90mEnsured browser is available.[39m
+[40m openBrowser() [49m [90mOpening browser: gl = angle, executable = C:\Users\Ali\Desktop\3D_Models\Ai Animation 2\zack d films\vault-short\node_modules\.remotion\chrome-headless-shell\158.0.8127.2-remotion-v3\win64\chrome-headless-shell-win64\chrome-headless-shell.exe, enableMultiProcessOnLinux = true[39m
+[90mAvailable memory: 4567.03 MiB (os.freemem())[39m
+[90mAvailable memory: 4463.61 MiB (os.freemem())[39m
+[40m chrome [49m [31m[1224/004450.875:INFO:CONSOLE:89096] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Loading root component - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 0ms", source: http://localhost:3000/bundle.js (89096)[39m
+[40m Tab 0, delayRender() [49m [90m[90m"Loading root component - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 0ms[39m[90m[39m
+[40m Tab 0, delayRender() [49m [90m[90m"Waiting for root component to load - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 3ms[39m[90m[39m
+[40m chrome [49m [31m[1224/004450.905:INFO:CONSOLE:89096] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Waiting for root component to load - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 3ms", source: http://localhost:3000/bundle.js (89096)[39m
+[40m selectComposition() [49m [90mRunning calculateMetadata()...[39m
+[40m chrome [49m [31m[1224/004450.923:INFO:CONSOLE:89096] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Running the calculateMetadata() function for composition cross-genre-worlds-v227" handle was cleared after 0ms", source: http://localhost:3000/bundle.js (89096)[39m
+[40m Tab 0, delayRender() [49m [90m[90m"Running the calculateMetadata() function for composition cross-genre-worlds-v227" handle was cleared after 0ms[39m[90m[39m
+[40m selectComposition() [49m [90mcalculateMetadata() took 4ms[39m
+[90mComposition = cross-genre-worlds-v227 (Passed as argument)[39m
+[90mFormat = png (Out name extension)[39m
+[90mOutput = production_v227\qa\cross_genre\railway_establishing.png[39m
+Rendered 0/1
+Rendered 0/1
+[90mAvailable memory: 4431.48 MiB (os.freemem())[39m
+[40m chrome [49m [31m[1224/004451.168:INFO:CONSOLE:89096] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Loading root component - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 1ms", source: http://localhost:3000/bundle.js (89096)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/004451.193:INFO:CONSOLE:89096] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Waiting for root component to load - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 18ms", source: http://localhost:3000/bundle.js (89096)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/004452.580:INFO:CONSOLE:89096] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Waiting for Composition "cross-genre-worlds-v227"" handle was cleared after 1390ms", source: http://localhost:3000/bundle.js (89096)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/004453.550:INFO:CONSOLE:82975] "[V227][ForestQA] {"budget":{"meshCount":290,"instancedMeshCount":15,"instanceCount":9888,"triangles":666035,"uniqueTextures":31,"estimatedTextureMemoryMB":56.6,"lightCount":3,"shadowLightCount":1,"issues":[]},"worldEvidence":{"passed":true,"issues":[]},"assetEvidence":{"passed":true,"issues":[]}}", source: http://localhost:3000/bundle.js (82975)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/004454.095:INFO:CONSOLE:83126] "[V227][RailwayQA] {"budget":{"meshCount":389,"instancedMeshCount":16,"instanceCount":4697,"triangles":425801,"uniqueTextures":31,"estimatedTextureMemoryMB":57.6,"lightCount":3,"shadowLightCount":1,"issues":[]},"worldEvidence":{"passed":true,"issues":[]},"assetEvidence":{"passed":true,"issues":[]}}", source: http://localhost:3000/bundle.js (83126)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/004454.096:INFO:CONSOLE:89096] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Loading CrossGenreWorldsV227 (Forest + Railway)" handle was cleared after 2898ms", source: http://localhost:3000/bundle.js (89096)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/004459.232:INFO:CONSOLE:89096] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Setting videoEnabled to true and audioEnabled to false" handle was cleared after 0ms", source: http://localhost:3000/bundle.js (89096)[39m
+Rendered 0/1
+Rendered 0/1
+[40m chrome [49m [31m[1224/004459.233:INFO:CONSOLE:89096] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Setting the current frame to 3" handle was cleared after 0ms", source: http://localhost:3000/bundle.js (89096)[39m
+Rendered 1/1
+[34m+                    production_v227\qa\cross_genre\railway_establishing.png[39m
+[90mCleaning up...[39m
+[90mCleanup job "Close server" done[39m
+[90mCleanup job "Cleanup bundle" done[39m
+[90mCleanup job "Close browser" done[39m
+[90mCleanup done in 7ms[39m
+=== railway_action.png (f4) ===
+[90mRemotion root directory:[39m [90mC:\Users\Ali\Desktop\3D_Models\Ai Animation 2\zack d films\vault-short[39m
+[90mNo config file loaded.[39m
+[90mChecking if[39m [90mproduction_v227\tmp_bundle[39m [90mis the entry file[39m
+[90m[90mEntry point = C:\Users\Ali\Desktop\3D_Models\Ai Animation 2\zack d films\vault-short\production_v227\tmp_bundle (argument passed - found in cwd)[39m[90m[39m
+[90mEnsuring browser executable[39m
+Getting composition
+[90mCreated directory for temporary files[39m [90mC:\Users\Ali\AppData\Local\Temp\remotion-v4.0.549-assetskmf44q04ow[39m
+[90mEnsured browser is available.[39m
+[40m openBrowser() [49m [90mOpening browser: gl = angle, executable = C:\Users\Ali\Desktop\3D_Models\Ai Animation 2\zack d films\vault-short\node_modules\.remotion\chrome-headless-shell\158.0.8127.2-remotion-v3\win64\chrome-headless-shell-win64\chrome-headless-shell.exe, enableMultiProcessOnLinux = true[39m
+[90mAvailable memory: 4316.84 MiB (os.freemem())[39m
+[90mAvailable memory: 4070.95 MiB (os.freemem())[39m
+[40m chrome [49m [31m[1224/004505.298:INFO:CONSOLE:89096] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Loading root component - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 1ms", source: http://localhost:3000/bundle.js (89096)[39m
+[40m Tab 0, delayRender() [49m [90m[90m"Loading root component - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 1ms[39m[90m[39m
+[40m Tab 0, delayRender() [49m [90m[90m"Waiting for root component to load - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 3ms[39m[90m[39m
+[40m chrome [49m [31m[1224/004505.333:INFO:CONSOLE:89096] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Waiting for root component to load - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 3ms", source: http://localhost:3000/bundle.js (89096)[39m
+[40m selectComposition() [49m [90mRunning calculateMetadata()...[39m
+[40m chrome [49m [31m[1224/004505.360:INFO:CONSOLE:89096] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Running the calculateMetadata() function for composition cross-genre-worlds-v227" handle was cleared after 0ms", source: http://localhost:3000/bundle.js (89096)[39m
+[40m Tab 0, delayRender() [49m [90m[90m"Running the calculateMetadata() function for composition cross-genre-worlds-v227" handle was cleared after 0ms[39m[90m[39m
+[40m selectComposition() [49m [90mcalculateMetadata() took 6ms[39m
+[90mComposition = cross-genre-worlds-v227 (Passed as argument)[39m
+[90mFormat = png (Out name extension)[39m
+[90mOutput = production_v227\qa\cross_genre\railway_action.png[39m
+Rendered 0/1
+Rendered 0/1
+[90mAvailable memory: 4006.63 MiB (os.freemem())[39m
+[40m chrome [49m [31m[1224/004505.632:INFO:CONSOLE:89096] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Loading root component - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 0ms", source: http://localhost:3000/bundle.js (89096)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/004505.656:INFO:CONSOLE:89096] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Waiting for root component to load - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 16ms", source: http://localhost:3000/bundle.js (89096)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/004507.016:INFO:CONSOLE:89096] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Waiting for Composition "cross-genre-worlds-v227"" handle was cleared after 1361ms", source: http://localhost:3000/bundle.js (89096)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/004507.997:INFO:CONSOLE:82975] "[V227][ForestQA] {"budget":{"meshCount":290,"instancedMeshCount":15,"instanceCount":9888,"triangles":666035,"uniqueTextures":31,"estimatedTextureMemoryMB":56.6,"lightCount":3,"shadowLightCount":1,"issues":[]},"worldEvidence":{"passed":true,"issues":[]},"assetEvidence":{"passed":true,"issues":[]}}", source: http://localhost:3000/bundle.js (82975)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/004508.553:INFO:CONSOLE:83126] "[V227][RailwayQA] {"budget":{"meshCount":389,"instancedMeshCount":16,"instanceCount":4697,"triangles":425801,"uniqueTextures":31,"estimatedTextureMemoryMB":57.6,"lightCount":3,"shadowLightCount":1,"issues":[]},"worldEvidence":{"passed":true,"issues":[]},"assetEvidence":{"passed":true,"issues":[]}}", source: http://localhost:3000/bundle.js (83126)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/004508.553:INFO:CONSOLE:89096] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Loading CrossGenreWorldsV227 (Forest + Railway)" handle was cleared after 2892ms", source: http://localhost:3000/bundle.js (89096)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/004513.717:INFO:CONSOLE:89096] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Setting videoEnabled to true and audioEnabled to false" handle was cleared after 0ms", source: http://localhost:3000/bundle.js (89096)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/004513.717:INFO:CONSOLE:89096] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Setting the current frame to 4" handle was cleared after 0ms", source: http://localhost:3000/bundle.js (89096)[39m
+Rendered 0/1
+Rendered 1/1
+[34m+                    production_v227\qa\cross_genre\railway_action.png[39m
+[90mCleaning up...[39m
+[90mCleanup job "Close server" done[39m
+[90mCleanup job "Cleanup bundle" done[39m
+[90mCleanup job "Close browser" done[39m
+[90mCleanup done in 7ms[39m
+=== railway_detail.png (f5) ===
+[90mRemotion root directory:[39m [90mC:\Users\Ali\Desktop\3D_Models\Ai Animation 2\zack d films\vault-short[39m
+[90mNo config file loaded.[39m
+[90mChecking if[39m [90mproduction_v227\tmp_bundle[39m [90mis the entry file[39m
+[90m[90mEntry point = C:\Users\Ali\Desktop\3D_Models\Ai Animation 2\zack d films\vault-short\production_v227\tmp_bundle (argument passed - found in cwd)[39m[90m[39m
+[90mEnsuring browser executable[39m
+Getting composition
+[90mCreated directory for temporary files[39m [90mC:\Users\Ali\AppData\Local\Temp\remotion-v4.0.549-assets2lb6su31xa[39m
+[90mEnsured browser is available.[39m
+[40m openBrowser() [49m [90mOpening browser: gl = angle, executable = C:\Users\Ali\Desktop\3D_Models\Ai Animation 2\zack d films\vault-short\node_modules\.remotion\chrome-headless-shell\158.0.8127.2-remotion-v3\win64\chrome-headless-shell-win64\chrome-headless-shell.exe, enableMultiProcessOnLinux = true[39m
+[90mAvailable memory: 4288.80 MiB (os.freemem())[39m
+[90mAvailable memory: 4186.89 MiB (os.freemem())[39m
+[40m chrome [49m [31m[1224/004519.566:INFO:CONSOLE:89096] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Loading root component - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 1ms", source: http://localhost:3000/bundle.js (89096)[39m
+[40m Tab 0, delayRender() [49m [90m[90m"Loading root component - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 1ms[39m[90m[39m
+[40m chrome [49m [31m[1224/004519.607:INFO:CONSOLE:89096] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Waiting for root component to load - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 18ms", source: http://localhost:3000/bundle.js (89096)[39m
+[40m Tab 0, delayRender() [49m [90m[90m"Waiting for root component to load - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 18ms[39m[90m[39m
+[40m selectComposition() [49m [90mRunning calculateMetadata()...[39m
+[40m chrome [49m [31m[1224/004519.612:INFO:CONSOLE:89096] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Running the calculateMetadata() function for composition cross-genre-worlds-v227" handle was cleared after 1ms", source: http://localhost:3000/bundle.js (89096)[39m
+[40m Tab 0, delayRender() [49m [90m[90m"Running the calculateMetadata() function for composition cross-genre-worlds-v227" handle was cleared after 1ms[39m[90m[39m
+[40m selectComposition() [49m [90mcalculateMetadata() took 4ms[39m
+[90mComposition = cross-genre-worlds-v227 (Passed as argument)[39m
+[90mFormat = png (Out name extension)[39m
+[90mOutput = production_v227\qa\cross_genre\railway_detail.png[39m
+Rendered 0/1
+Rendered 0/1
+[90mAvailable memory: 4154.75 MiB (os.freemem())[39m
+[40m chrome [49m [31m[1224/004519.855:INFO:CONSOLE:89096] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Loading root component - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 0ms", source: http://localhost:3000/bundle.js (89096)[39m
+Rendered 0/1
+Rendered 0/1
+[40m chrome [49m [31m[1224/004519.864:INFO:CONSOLE:89096] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Waiting for root component to load - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 2ms", source: http://localhost:3000/bundle.js (89096)[39m
+[40m chrome [49m [31m[1224/004521.246:INFO:CONSOLE:89096] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Waiting for Composition "cross-genre-worlds-v227"" handle was cleared after 1367ms", source: http://localhost:3000/bundle.js (89096)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/004522.202:INFO:CONSOLE:82975] "[V227][ForestQA] {"budget":{"meshCount":290,"instancedMeshCount":15,"instanceCount":9888,"triangles":666035,"uniqueTextures":31,"estimatedTextureMemoryMB":56.6,"lightCount":3,"shadowLightCount":1,"issues":[]},"worldEvidence":{"passed":true,"issues":[]},"assetEvidence":{"passed":true,"issues":[]}}", source: http://localhost:3000/bundle.js (82975)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/004522.753:INFO:CONSOLE:83126] "[V227][RailwayQA] {"budget":{"meshCount":389,"instancedMeshCount":16,"instanceCount":4697,"triangles":425801,"uniqueTextures":31,"estimatedTextureMemoryMB":57.6,"lightCount":3,"shadowLightCount":1,"issues":[]},"worldEvidence":{"passed":true,"issues":[]},"assetEvidence":{"passed":true,"issues":[]}}", source: http://localhost:3000/bundle.js (83126)[39m
+Rendered 0/1
+Rendered 0/1
+[40m chrome [49m [31m[1224/004522.754:INFO:CONSOLE:89096] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Loading CrossGenreWorldsV227 (Forest + Railway)" handle was cleared after 2869ms", source: http://localhost:3000/bundle.js (89096)[39m
+[40m chrome [49m [31m[1224/004523.910:INFO:CONSOLE:89096] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Setting videoEnabled to true and audioEnabled to false" handle was cleared after 0ms", source: http://localhost:3000/bundle.js (89096)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/004523.910:INFO:CONSOLE:89096] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Setting the current frame to 5" handle was cleared after 0ms", source: http://localhost:3000/bundle.js (89096)[39m
+Rendered 0/1
+Rendered 1/1
+[34m+                    production_v227\qa\cross_genre\railway_detail.png[39m
+[90mCleaning up...[39m
+[90mCleanup job "Close server" done[39m
+[90mCleanup job "Cleanup bundle" done[39m
+[90mCleanup job "Close browser" done[39m
+[90mCleanup done in 8ms[39m

@@ -1,0 +1,102 @@
+{
+  "schemaVersion": "2.0",
+  "project": {
+    "id": "signal-at-dawn",
+    "title": "Signal at Dawn",
+    "genre": "cinematic rural transport / mystery",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920,
+    "durationFrames": 240,
+    "worldSeed": 48391,
+    "styleIntent": "Grounded cinematic realism; a small human-scale event framed by a broad, atmospheric railway valley.",
+    "qualityTarget": "cinematic-reference",
+    "outputProfile": "vertical-short",
+    "renderProfile": { "renderer": "Three.js + Remotion", "toneMapping": "ACESFilmic", "exposure": 1.0, "shadows": true, "antialias": true }
+  },
+  "references": [
+    {
+      "id": "ref-landscape",
+      "source": "production/references/valley-reference.mp4",
+      "kind": "video",
+      "timestamps": ["00:00:02.0", "00:00:05.5"],
+      "observations": ["Layered valley with distant hills", "Warm directional light", "Trackside grasses at multiple scales"],
+      "inferences": ["Use a strong near/mid/far value hierarchy"],
+      "confidence": "observed"
+    }
+  ],
+  "characters": [],
+  "worlds": [
+    {
+      "id": "rail-valley",
+      "archetype": "rural-railway-valley",
+      "unitScale": "metres",
+      "axisConvention": "+Y up; +Z forward; origin at track midpoint",
+      "origin": [0, 0, 0],
+      "boundsM": [-90, 90, -110, 110, -18, 55],
+      "depthLayers": {
+        "foreground": ["ballast", "grass-clumps", "trackside-rocks"],
+        "midground": ["railway-corridor", "signal-mast", "hero-train"],
+        "background": ["valley-ridges", "tree-line", "distant-sky"]
+      },
+      "continuityLandmarks": ["signal-mast", "stone-viaduct", "river-bend", "track-curve"],
+      "lightMotivations": ["low morning sun from east", "sky hemisphere fill"],
+      "practicalLightIds": ["signal-lantern"],
+      "cameraPreviewIds": ["establishing", "train-action", "signal-insert", "reverse-valley"]
+    }
+  ],
+  "assets": [
+    {
+      "id": "signal-lantern",
+      "category": "railway-signal",
+      "tier": "hero",
+      "sourceKind": "original-procedural",
+      "assetFile": "src/assets/SignalLantern.ts",
+      "dimensionsM": [0.42, 2.8, 0.38],
+      "heroViews": ["front", "three-quarter", "close-insert", "night-emission"],
+      "geometryFeatures": ["cast-housing", "lens-recess", "gasket", "service-door", "mount-bracket", "fasteners"],
+      "materialChannels": ["baseColor", "roughness", "normal", "emissive"],
+      "semanticParts": ["housing", "lens", "mount", "service-door", "fasteners"],
+      "interactive": false
+    },
+    {
+      "id": "railway-corridor",
+      "category": "transport-infrastructure",
+      "tier": "supporting",
+      "sourceKind": "original-procedural",
+      "assetFile": "src/world/RailwayCorridor.ts",
+      "dimensionsM": [5.0, 0.4, 80.0],
+      "heroViews": ["side-elevation", "three-quarter", "train-camera"],
+      "geometryFeatures": ["rails", "sleepers", "ballast", "embankment"],
+      "materialChannels": ["baseColor", "roughness", "normal"],
+      "semanticParts": ["left-rail", "right-rail", "sleepers", "ballast"]
+    }
+  ],
+  "beats": [
+    { "id": "signal-flickers", "startFrame": 0, "endFrame": 99, "narration": "At first light, the signal begins to fail.", "visibleAction": "The signal lantern flickers while a train approaches in the valley.", "characterIds": [], "propIds": ["signal-lantern"], "locationId": "rail-valley", "emotionalIntent": "quiet unease" },
+    { "id": "train-passes", "startFrame": 100, "endFrame": 239, "narration": "A distant headlight grows into a wall of steel and steam.", "visibleAction": "The train passes the signal and disappears into the valley.", "characterIds": [], "propIds": ["signal-lantern"], "locationId": "rail-valley", "emotionalIntent": "scale and release" }
+  ],
+  "shots": [
+    { "id": "establishing", "startFrame": 0, "endFrame": 59, "shotSize": "wide", "angle": "high", "move": "crane", "subjectIds": ["signal-lantern", "railway-corridor"], "beatIds": ["signal-flickers"], "camera": { "position": [12, 16, 28], "target": [0, 2, 0], "fov": 42 }, "lightingPreset": "warm-dawn" },
+    { "id": "train-action", "startFrame": 60, "endFrame": 159, "shotSize": "medium-wide", "angle": "low", "move": "track", "subjectIds": ["railway-corridor"], "beatIds": ["signal-flickers", "train-passes"], "camera": { "position": [5, 2.5, 14], "target": [0, 1.4, 0], "fov": 36 }, "lightingPreset": "warm-dawn" },
+    { "id": "signal-insert", "startFrame": 160, "endFrame": 199, "shotSize": "close-up", "angle": "eye", "move": "push-in", "subjectIds": ["signal-lantern"], "beatIds": ["train-passes"], "camera": { "position": [1.4, 2.7, 2.8], "target": [0, 2.1, 0], "fov": 30 }, "lightingPreset": "headlight-rim" },
+    { "id": "reverse-valley", "startFrame": 200, "endFrame": 239, "shotSize": "wide", "angle": "eye", "move": "locked", "subjectIds": ["railway-corridor"], "beatIds": ["train-passes"], "camera": { "position": [-12, 8, 20], "target": [0, 4, -10], "fov": 42 }, "lightingPreset": "warm-dawn" }
+  ],
+  "look": { "palette": ["warm gold", "moss green", "weathered timber", "iron grey"], "materialFamilies": ["ballast stone", "weathered steel", "painted signal housing", "dry grass", "distant foliage"], "lightingIntent": "Low warm sun with cool sky fill and a localized headlight rim", "atmosphere": ["subtle valley haze", "continuous stack steam"], "postProfile": "restrained contrast; preserve highlight detail" },
+  "effects": [
+    { "id": "stack-steam", "kind": "volumetric-steam", "source": "train-stack", "startFrame": 60, "endFrame": 239, "simulationMode": "deterministic-art-directed-volume", "notes": "Frame-derived time; not CFD." }
+  ],
+  "audio": { "voice": "production/audio/voice.wav", "music": "production/audio/score.wav", "soundDesign": ["rail-wheel rhythm", "steam release", "signal relay click"], "mixNotes": "Keep wheel/steam transients clear under narration." },
+  "continuity": { "landmarks": ["signal-mast", "viaduct", "river-bend", "track-curve"], "wardrobeRules": [], "colorRules": ["Signal amber remains consistent across shots"] },
+  "budgets": { "maxMeshes": 950, "maxTriangles": 2800000, "maxTextureMemoryMB": 900, "maxShadowLights": 3, "maxProofRenders": 2, "paidApiBudget": 0 },
+  "qualityPlan": {
+    "assetEvidence": true,
+    "worldEvidence": true,
+    "animationReview": true,
+    "cameraReview": true,
+    "lookdevReview": true,
+    "technicalChecks": ["validate production blueprint", "target project semantic TypeScript", "GLB asset audits", "render budget audit", "full-speed MP4 review"],
+    "renderProofs": 2,
+    "reviewOwner": "external visual reviewer"
+  }
+}

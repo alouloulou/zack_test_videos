@@ -1,0 +1,771 @@
+{
+  "package": "v2.2.7-review",
+  "repository": "https://github.com/alouloulou/zack_test_videos",
+  "composition": "lithium-battery-proof-v227",
+  "totalFiles": 97,
+  "totalSizeBytes": 48140820,
+  "files": [
+    {
+      "path": "src/LithiumBatteryProofV227.tsx",
+      "sizeBytes": 64174,
+      "sha256": "7F178394B8ECF78EBFD80C60AD68569CE05CAB3CAFCC64A1E866A1135C16B541",
+      "purpose": "Main v2.2.7 8-second Remotion/Three.js composition (camera, character IK, actions, FX, HUD, blocking QA gates)",
+      "dependencies": [
+        "src/batteryLabWorldV227.ts",
+        "src/runtime_v227/*",
+        "public/assets/cast/variants/*",
+        "public/assets/mocap/zack_mocap_pack.glb",
+        "public/assets/hdri/interior_warm_1k.hdr",
+        "public/assets/battery_proof_mix.wav"
+      ]
+    },
+    {
+      "path": "src/batteryLabWorldV227.ts",
+      "sizeBytes": 32915,
+      "sha256": "DB5443CE51556C465C073CF000CFBA319886AC52330C09EFF8BAAE9A73F59611",
+      "purpose": "Procedural PBR workshop environment builder (ESD bench, coiled cord, screw tray, signage, lighting)",
+      "dependencies": [
+        "src/runtime_v227/zackProceduralSurfaceLab.ts",
+        "src/runtime_v227/zackWorldLayers.ts",
+        "public/assets/simready/*"
+      ]
+    },
+    {
+      "path": "src/CrossGenreWorldsV227.tsx",
+      "sizeBytes": 25109,
+      "sha256": "83E5B0BD7D3C8790D8AD0CCF2D017DEB58E59924DCAE39B0F84EF6ACDE267C17",
+      "purpose": "Cross-genre Forest and Railway generalization stills composition (6 frames)",
+      "dependencies": [
+        "src/templates_v227/*",
+        "src/runtime_v227/*"
+      ]
+    },
+    {
+      "path": "src/Root.tsx",
+      "sizeBytes": 2274,
+      "sha256": "8F5503B634F47EFDDF752F76DE61FD122DE186EDE81472427787D792C0D9988B",
+      "purpose": "Remotion composition registry (includes lithium-battery-proof-v227 and cross-genre-worlds-v227)",
+      "dependencies": [
+        "src/LithiumBatteryProofV227.tsx",
+        "src/CrossGenreWorldsV227.tsx"
+      ]
+    },
+    {
+      "path": "src/index.ts",
+      "sizeBytes": 109,
+      "sha256": "8AD7CFB50E32546485A1A2EF5E468E5B6BDEE2BC5C9B92D08882F96E3750B4A3",
+      "purpose": "Remotion entry point",
+      "dependencies": [
+        "src/Root.tsx"
+      ]
+    },
+    {
+      "path": "src/runtime_v227/video1ParityHelpers.ts",
+      "sizeBytes": 1356,
+      "sha256": "F3639FE2617DFCEB0551449E3B2970E22A652D8205C4C6AEA647AEE46EA9DA41",
+      "purpose": "v2.2.7 runtime module: video1ParityHelpers",
+      "dependencies": [
+        "three"
+      ]
+    },
+    {
+      "path": "src/runtime_v227/zackActionDirector.ts",
+      "sizeBytes": 20261,
+      "sha256": "2143ACF0F5761706ACE339E7EFF5D927D489EA6C73622032A24791B309D594AE",
+      "purpose": "v2.2.7 runtime module: zackActionDirector",
+      "dependencies": [
+        "three"
+      ]
+    },
+    {
+      "path": "src/runtime_v227/zackCameraDirector.ts",
+      "sizeBytes": 15880,
+      "sha256": "02F9C48357E3D78EB35D166BB9C655E9BB922CD9360CB82BCCB306E58D292400",
+      "purpose": "v2.2.7 runtime module: zackCameraDirector",
+      "dependencies": [
+        "three"
+      ]
+    },
+    {
+      "path": "src/runtime_v227/zackCharacterProductionGate.ts",
+      "sizeBytes": 3950,
+      "sha256": "213C02BA79DB9AEA816AEAC28274A9BD99601B1418B36E65DD8FC6AB42DBE338",
+      "purpose": "v2.2.7 runtime module: zackCharacterProductionGate",
+      "dependencies": [
+        "three"
+      ]
+    },
+    {
+      "path": "src/runtime_v227/zackCharacterStudio.ts",
+      "sizeBytes": 20391,
+      "sha256": "4234E0601D2CCCA4AE862A6E2DD35E239A4DCF1B78B72B1CDE070793EE13F514",
+      "purpose": "v2.2.7 runtime module: zackCharacterStudio",
+      "dependencies": [
+        "three"
+      ]
+    },
+    {
+      "path": "src/runtime_v227/zackCinematicFraming.ts",
+      "sizeBytes": 7733,
+      "sha256": "31CC23726C2F509397DE8F9B953C802DC1F29F0F1F350ED922F9CDDD11DBE4A3",
+      "purpose": "v2.2.7 runtime module: zackCinematicFraming",
+      "dependencies": [
+        "three"
+      ]
+    },
+    {
+      "path": "src/runtime_v227/zackCinematicQualityGate.ts",
+      "sizeBytes": 9739,
+      "sha256": "C238E87943620D2041B7605A0907A14C3FB28290F6373B61356C88018D2C6BBD",
+      "purpose": "v2.2.7 runtime module: zackCinematicQualityGate",
+      "dependencies": [
+        "three"
+      ]
+    },
+    {
+      "path": "src/runtime_v227/zackCompositionGate.ts",
+      "sizeBytes": 10380,
+      "sha256": "1B02223498E3AC80BD34C6BFC75FEC89A91B0FCBECD20B7C6B3031733934F6CC",
+      "purpose": "v2.2.7 runtime module: zackCompositionGate",
+      "dependencies": [
+        "three"
+      ]
+    },
+    {
+      "path": "src/runtime_v227/zackDiegeticFX.ts",
+      "sizeBytes": 12953,
+      "sha256": "F7AE5F339425BD0B0F7975B16391FD23EA37402B465CBB6E2AC92CCE04305F52",
+      "purpose": "v2.2.7 runtime module: zackDiegeticFX",
+      "dependencies": [
+        "three"
+      ]
+    },
+    {
+      "path": "src/runtime_v227/zackHDRILighting.ts",
+      "sizeBytes": 6373,
+      "sha256": "CA541C24195E69E0C489872488EE7ADE0D0D1BBD1EB5AC4967C29122596E6D81",
+      "purpose": "v2.2.7 runtime module: zackHDRILighting",
+      "dependencies": [
+        "three"
+      ]
+    },
+    {
+      "path": "src/runtime_v227/zackMocapEngine.ts",
+      "sizeBytes": 50472,
+      "sha256": "434C0D1EA2D112E3141D2252EDDB458DDA00A38FDAB5FD3662F4F4D239A56D25",
+      "purpose": "v2.2.7 runtime module: zackMocapEngine",
+      "dependencies": [
+        "three"
+      ]
+    },
+    {
+      "path": "src/runtime_v227/zackPhysicsGate.ts",
+      "sizeBytes": 17705,
+      "sha256": "A1CEC5037C881E1CB48E64E58FB32772FA179129017A1E5579249AE43543E761",
+      "purpose": "v2.2.7 runtime module: zackPhysicsGate",
+      "dependencies": [
+        "three"
+      ]
+    },
+    {
+      "path": "src/runtime_v227/zackProceduralAssetForge.ts",
+      "sizeBytes": 13330,
+      "sha256": "6A43E38546115948BADC43BC811F207E5B634A2EE29D3D83665A8BD6D572E343",
+      "purpose": "v2.2.7 runtime module: zackProceduralAssetForge",
+      "dependencies": [
+        "three"
+      ]
+    },
+    {
+      "path": "src/runtime_v227/zackProceduralSurfaceLab.ts",
+      "sizeBytes": 8540,
+      "sha256": "64EF6D03C055C888F8CB7908B1728E9D13FD03B107387DA3A4B5594769D0C179",
+      "purpose": "v2.2.7 runtime module: zackProceduralSurfaceLab",
+      "dependencies": [
+        "three"
+      ]
+    },
+    {
+      "path": "src/runtime_v227/zackProceduralWorld.ts",
+      "sizeBytes": 12916,
+      "sha256": "4A9ADF3D4BFE5EF203DC73E4EF26F45F2C771482557C52F88AD5934A40110978",
+      "purpose": "v2.2.7 runtime module: zackProceduralWorld",
+      "dependencies": [
+        "three"
+      ]
+    },
+    {
+      "path": "src/runtime_v227/zackPropContact.ts",
+      "sizeBytes": 14102,
+      "sha256": "B699E1EEED9B716A678C53737BA8F276F8575D75B4E01F3447EDC33B74A416F8",
+      "purpose": "v2.2.7 runtime module: zackPropContact",
+      "dependencies": [
+        "three"
+      ]
+    },
+    {
+      "path": "src/runtime_v227/zackSimReadyLoader.ts",
+      "sizeBytes": 4458,
+      "sha256": "1B1D84019178CA54B3691544C9DAE953D0BDE6D42C00FD02814E7EBE2BCAECD4",
+      "purpose": "v2.2.7 runtime module: zackSimReadyLoader",
+      "dependencies": [
+        "three"
+      ]
+    },
+    {
+      "path": "src/templates_v227/assets/cinematicLighting.ts",
+      "sizeBytes": 1392,
+      "sha256": "595D295786549AD5E94BAE293D832EB4056936F99EF0E7AD5D45A188EFCBC8AB",
+      "purpose": "v2.2.7 starter template: cinematicLighting",
+      "dependencies": [
+        "three",
+        "src/runtime_v227/*"
+      ]
+    },
+    {
+      "path": "src/templates_v227/assets/pbrMaterials.ts",
+      "sizeBytes": 1161,
+      "sha256": "2ED6385781E86A76972D7AF9FD91DC229788F1DBEBA2E18ED871DC6EB2108BEF",
+      "purpose": "v2.2.7 starter template: pbrMaterials",
+      "dependencies": [
+        "three",
+        "src/runtime_v227/*"
+      ]
+    },
+    {
+      "path": "src/templates_v227/assets/proceduralHeroProp.ts",
+      "sizeBytes": 3215,
+      "sha256": "9DCB0C04B10DAC2D62B014DF2FE8AECA8744F8CA7AD2D595F9AD92BF1FA3F780",
+      "purpose": "v2.2.7 starter template: proceduralHeroProp",
+      "dependencies": [
+        "three",
+        "src/runtime_v227/*"
+      ]
+    },
+    {
+      "path": "src/templates_v227/assets/proceduralTree.ts",
+      "sizeBytes": 5392,
+      "sha256": "120648D562F3D672F860CD59A9D17CC0564049AFD0385772F684C30E55ADC08A",
+      "purpose": "v2.2.7 starter template: proceduralTree",
+      "dependencies": [
+        "three",
+        "src/runtime_v227/*"
+      ]
+    },
+    {
+      "path": "src/templates_v227/shared/frameMath.ts",
+      "sizeBytes": 1123,
+      "sha256": "6CA9E6B458B53AD12402AF965B7074458160A278892C5E26796B6FAD164B82BC",
+      "purpose": "v2.2.7 starter template: frameMath",
+      "dependencies": [
+        "three",
+        "src/runtime_v227/*"
+      ]
+    },
+    {
+      "path": "src/templates_v227/world/proceduralArchitecture.ts",
+      "sizeBytes": 2337,
+      "sha256": "B735C313407D95FF569E7F7ECD24E9A88FA2F1E21AE293FC089C694E05B3E270",
+      "purpose": "v2.2.7 starter template: proceduralArchitecture",
+      "dependencies": [
+        "three",
+        "src/runtime_v227/*"
+      ]
+    },
+    {
+      "path": "src/templates_v227/world/proceduralForestWorld.ts",
+      "sizeBytes": 8823,
+      "sha256": "5DAF7C1A6E5726A3D7D09F936D0C51BF2E03103633D4D5C3F8D416280A987FCF",
+      "purpose": "v2.2.7 starter template: proceduralForestWorld",
+      "dependencies": [
+        "three",
+        "src/runtime_v227/*"
+      ]
+    },
+    {
+      "path": "src/templates_v227/world/proceduralRailwayCorridor.ts",
+      "sizeBytes": 4951,
+      "sha256": "17CCBFD1A88E78644FC0F0CAA4884F612F3FEACED439C10D1C5B750BEA0C08E2",
+      "purpose": "v2.2.7 starter template: proceduralRailwayCorridor",
+      "dependencies": [
+        "three",
+        "src/runtime_v227/*"
+      ]
+    },
+    {
+      "path": "package.json",
+      "sizeBytes": 629,
+      "sha256": "1B3E79B593EE73D4EC9373D7BC5602435F07A83539E41427A3DE3419D26F36BE",
+      "purpose": "Node/Remotion/Three.js dependencies and scripts",
+      "dependencies": []
+    },
+    {
+      "path": "tsconfig.json",
+      "sizeBytes": 277,
+      "sha256": "49FED0450A1B5283016552D6F39B2F7B6EB433BBEA38F40A90524E6372DF0168",
+      "purpose": "TypeScript compiler configuration",
+      "dependencies": []
+    },
+    {
+      "path": "production_v227/production-blueprint.schema.json",
+      "sizeBytes": 15101,
+      "sha256": "AFEA363BB6959E72850AA8B666D661A2EAB300EFC606E91FBDD308726CF2ADC2",
+      "purpose": "JSON Schema for v2.2.7 production blueprint",
+      "dependencies": [
+        "production_v227/production-blueprint.schema.json"
+      ]
+    },
+    {
+      "path": "production_v227/production-blueprint.json",
+      "sizeBytes": 6573,
+      "sha256": "EED32E8CB509271A4FDC2A1A17D081AB059DF68F76560E1D0602BB041E2AF054",
+      "purpose": "Validated v2.2.7 production blueprint",
+      "dependencies": [
+        "production_v227/production-blueprint.schema.json"
+      ]
+    },
+    {
+      "path": "production_v227/story-manifest.json",
+      "sizeBytes": 3433,
+      "sha256": "1303DA5751B748A2DECA9C1F14F732DEDB981B6FE2D6F9F5F1E480BCBFDF7E72",
+      "purpose": "Validated v2.2.7 story manifest (240 frames @ 30 fps)",
+      "dependencies": [
+        "production_v227/production-blueprint.schema.json"
+      ]
+    },
+    {
+      "path": "public/assets/cast/variants/tech_repair_esd_v227.glb",
+      "sizeBytes": 3115184,
+      "sha256": "02F7F72E0DF98C03CE26D5042B22E915B44DD74DE8E6F6D8E9409AC5EAA9B514",
+      "purpose": "Blender 5.2 authored technician PPE variant GLB (52/52 bones, 21 morphs)",
+      "dependencies": []
+    },
+    {
+      "path": "public/assets/cast/variants/shop_mentor_ppe_v227.glb",
+      "sizeBytes": 3001348,
+      "sha256": "1099ED9FAE80E1E48DC1BE75487A46E69015913F94930745D965492453FDC5B0",
+      "purpose": "Blender 5.2 authored supervisor PPE variant GLB (52/52 bones, 21 morphs)",
+      "dependencies": []
+    },
+    {
+      "path": "public/assets/cast/male_casual_african.glb",
+      "sizeBytes": 1298908,
+      "sha256": "B66DB6F1E1D6EDA1C402DA86EF4EF5E301734B28ED9A6885DE378471FD1F8B86",
+      "purpose": "Base cast GLB referenced by tech_repair provenance gate",
+      "dependencies": []
+    },
+    {
+      "path": "public/assets/cast/male_elder_mentor.glb",
+      "sizeBytes": 1078224,
+      "sha256": "4C379F290AA9A66C302E11A2918A601587EB4CFB23B7AD00D906EE399983B7E7",
+      "purpose": "Base cast GLB referenced by shop_mentor provenance gate",
+      "dependencies": []
+    },
+    {
+      "path": "public/assets/cast/cast-catalog.json",
+      "sizeBytes": 2201,
+      "sha256": "3E36BD769DFB11F74D870A65E7DD3DDE2DEF028CD4D6DB74E946CF6AC1948493",
+      "purpose": "Cast catalog metadata",
+      "dependencies": []
+    },
+    {
+      "path": "public/assets/mocap/zack_mocap_pack.glb",
+      "sizeBytes": 1776100,
+      "sha256": "723F98509701B8D67B1773D29A8A687CAC454A838D583BC6D355ECCE1477DC08",
+      "purpose": "Shared 52-joint Mixamo mocap animation pack",
+      "dependencies": []
+    },
+    {
+      "path": "public/assets/mocap/mocap-catalog.json",
+      "sizeBytes": 5411,
+      "sha256": "A833DAC0C24D37CC7B0FFF07CEC218C05264A15C3F0F91537581F938C7FF1DA6",
+      "purpose": "Mocap clip catalog metadata",
+      "dependencies": []
+    },
+    {
+      "path": "public/assets/hdri/interior_warm_1k.hdr",
+      "sizeBytes": 1648130,
+      "sha256": "469ABC5E6035B6C450BAE8ADBB448F8D1FA7C51D9E384E501516C28352C91B58",
+      "purpose": "Industrial workshop HDRI environment map",
+      "dependencies": []
+    },
+    {
+      "path": "public/assets/hdri/studio_daylight_1k.hdr",
+      "sizeBytes": 1508872,
+      "sha256": "F6A989F89432EB4EEE3191364A9C1CEED195C4EC3544173A3C04FD96CB91D0BA",
+      "purpose": "Studio daylight HDRI environment map",
+      "dependencies": []
+    },
+    {
+      "path": "public/assets/battery_proof_mix.wav",
+      "sizeBytes": 384044,
+      "sha256": "23F2B1BE23C126DDDCBC1F6F8D8C57BBBEBCE8107C250060C05547B93497B65D",
+      "purpose": "Final 8.0s mixed audio track (VO + SFX) used in lithium-battery-proof-v227",
+      "dependencies": []
+    },
+    {
+      "path": "public/assets/battery_proof_vo.wav",
+      "sizeBytes": 384044,
+      "sha256": "B4B33D3588C4F2FA7C11878447AE2F27B7912F02CB47267F9C84FC82036C8C2A",
+      "purpose": "8.0s voiceover stem",
+      "dependencies": []
+    },
+    {
+      "path": "public/assets/simready/cabinet_file_a01.glb",
+      "sizeBytes": 692848,
+      "sha256": "1CD2333C6D68617AE2331CC0FD88E5EB6B7755672736FC8ED1E4FE0CEC7A34EA",
+      "purpose": "SimReady workshop prop GLB: cabinet_file_a01",
+      "dependencies": []
+    },
+    {
+      "path": "public/assets/simready/fireProtection_extinguisher_portable_a01.glb",
+      "sizeBytes": 848248,
+      "sha256": "44A3DA0F524F183A329728723419B9C2959C4A8E446877FD14550CB43F2BA718",
+      "purpose": "SimReady workshop prop GLB: fireProtection_extinguisher_portable_a01",
+      "dependencies": []
+    },
+    {
+      "path": "public/assets/simready/handTool_wrench_adjustable_a01.glb",
+      "sizeBytes": 705244,
+      "sha256": "A17101ADCCF06F25F663A916C4A0F1E7EA4E497B3373B4037048802EAD601BB8",
+      "purpose": "SimReady workshop prop GLB: handTool_wrench_adjustable_a01",
+      "dependencies": []
+    },
+    {
+      "path": "public/assets/simready/storage_toolbox_carry_hardCase_b01.glb",
+      "sizeBytes": 1814132,
+      "sha256": "8223E1F6FA1077FE73AE7B54162E9FFAC0FC2EB99CF16674E14267963575D910",
+      "purpose": "SimReady workshop prop GLB: storage_toolbox_carry_hardCase_b01",
+      "dependencies": []
+    },
+    {
+      "path": "production_v227/logs/blender_author_variants.log",
+      "sizeBytes": 2276,
+      "sha256": "60B3A1CBAF29F56878DBBCFCEF0DD70D8C3107112CDC60E50CF388984E12DA07",
+      "purpose": "Validation/render/diff log: blender_author_variants.log",
+      "dependencies": []
+    },
+    {
+      "path": "production_v227/logs/blender_reimport_turnarounds.log",
+      "sizeBytes": 4440,
+      "sha256": "C31C0672F7ED74B398EDC7EEDB777E5DDDCF3349013AC5413B8199911AB22169",
+      "purpose": "Validation/render/diff log: blender_reimport_turnarounds.log",
+      "dependencies": []
+    },
+    {
+      "path": "production_v227/logs/bundle_v227.log",
+      "sizeBytes": 250,
+      "sha256": "785E0CB55D6FC94E4D4F2CF7B98B7B225E276BAB91D3BED2073FB3E5C5D91D12",
+      "purpose": "Validation/render/diff log: bundle_v227.log",
+      "dependencies": []
+    },
+    {
+      "path": "production_v227/logs/changed_files_v227.txt",
+      "sizeBytes": 2417,
+      "sha256": "D11219713E6F69C25B429DAC466D56C402CF6D474A37A68C0566A3AB328F4E4F",
+      "purpose": "Validation/render/diff log: changed_files_v227.txt",
+      "dependencies": []
+    },
+    {
+      "path": "production_v227/logs/code_diffs_v227.patch",
+      "sizeBytes": 130428,
+      "sha256": "345A2779E7DB5038A4928951D28CB6BB5E8FBF848A0310F5240855F3B2145D2D",
+      "purpose": "Validation/render/diff log: code_diffs_v227.patch",
+      "dependencies": []
+    },
+    {
+      "path": "production_v227/logs/cross_genre_stills.log",
+      "sizeBytes": 36648,
+      "sha256": "5A7BA31EB951C3106B94CEE3B9DBD0E2D6268B699A90401D7316B02CE786378E",
+      "purpose": "Validation/render/diff log: cross_genre_stills.log",
+      "dependencies": []
+    },
+    {
+      "path": "production_v227/logs/diagnostic_stills_v227.log",
+      "sizeBytes": 65055,
+      "sha256": "EEC110479FDDFA0BF265C5FEA3E05B73E901202365943540D3A47C62990B7131",
+      "purpose": "Validation/render/diff log: diagnostic_stills_v227.log",
+      "dependencies": []
+    },
+    {
+      "path": "production_v227/logs/production_manifests_validation.log",
+      "sizeBytes": 402,
+      "sha256": "51B0A0E968EB26F4DC98E9AC746A45539ABB02DEF15CCEFF92A96D3E385E607B",
+      "purpose": "Validation/render/diff log: production_manifests_validation.log",
+      "dependencies": []
+    },
+    {
+      "path": "production_v227/logs/python_validators.log",
+      "sizeBytes": 18155,
+      "sha256": "5CE5E8DE0AB6A3324E2B77D336FCF07EC1CA20F4CAF5AC2E6D0F6B9EBF7F8B71",
+      "purpose": "Validation/render/diff log: python_validators.log",
+      "dependencies": []
+    },
+    {
+      "path": "production_v227/logs/render_v227_full.log",
+      "sizeBytes": 249427,
+      "sha256": "70790348FAC879C8CEDBB5401B562557815E996B50F761278C0BEE2B5C6BD019",
+      "purpose": "Validation/render/diff log: render_v227_full.log",
+      "dependencies": []
+    },
+    {
+      "path": "production_v227/logs/render_v227_telemetry.log",
+      "sizeBytes": 43032,
+      "sha256": "16E7536F3141431B426440523AE3DEE59ED5511C1225DF6DC7B1D48690E6ECB1",
+      "purpose": "Validation/render/diff log: render_v227_telemetry.log",
+      "dependencies": []
+    },
+    {
+      "path": "production_v227/logs/tsc_v227.log",
+      "sizeBytes": 1455,
+      "sha256": "A03D94C740CC65487D4D34BBE9C9EE7E22DA878C8DAA5389101CB186785AC1D2",
+      "purpose": "Validation/render/diff log: tsc_v227.log",
+      "dependencies": []
+    },
+    {
+      "path": "production_v227/logs/video_qa.log",
+      "sizeBytes": 1213,
+      "sha256": "5B206CDCC2D419899C60E18D553B980C0917E9212B6536AA45922241B3240081",
+      "purpose": "Validation/render/diff log: video_qa.log",
+      "dependencies": []
+    },
+    {
+      "path": "production_v227/qa/qa-report-v2.2.7.json",
+      "sizeBytes": 35655,
+      "sha256": "84654C7D25093F021CA9436F656AF38D36BDE0DE612805DDB798C3DAB32590C7",
+      "purpose": "Full v2.2.7 QA report JSON (telemetry, issues, explicit non-claims)",
+      "dependencies": []
+    },
+    {
+      "path": "production_v227/qa/video_qa/video-qa-report.json",
+      "sizeBytes": 1213,
+      "sha256": "5B206CDCC2D419899C60E18D553B980C0917E9212B6536AA45922241B3240081",
+      "purpose": "video_qa.py metadata and contact-sheet report",
+      "dependencies": []
+    },
+    {
+      "path": "production_v227/characters/variants/tech_repair_esd_v227-export-audit.json",
+      "sizeBytes": 7780,
+      "sha256": "E006329D4EE9BC74FAE79442C778A134B2E7E023A083C14FD80C8FA53A0CB541",
+      "purpose": "Blender export audit JSON for technician PPE variant",
+      "dependencies": []
+    },
+    {
+      "path": "production_v227/characters/variants/shop_mentor_ppe_v227-export-audit.json",
+      "sizeBytes": 7370,
+      "sha256": "7D5132A7832D8DD1F6E0F37F1307E7AD59525FD03D9FC43CB3A9A458DB9A900E",
+      "purpose": "Blender export audit JSON for supervisor PPE variant",
+      "dependencies": []
+    },
+    {
+      "path": "production_v227/characters/variants/variants_reimport_rig_audit.json",
+      "sizeBytes": 3346,
+      "sha256": "760A9B168D176A805BFCE04CB8F5EFE4C9DEC42907E585E721FFDCA4D970A7EB",
+      "purpose": "Re-import 52-joint rig and 21-morph audit JSON",
+      "dependencies": []
+    },
+    {
+      "path": "production_v227/lithium-battery-proof-v227.mp4",
+      "sizeBytes": 6058795,
+      "sha256": "AD9827908B7F937FFE3C314FD12BB1A67A92081094A8A0FB679A219105C47EB6",
+      "purpose": "Rendered 8.0s blocking-QA proof MP4 (1080x1920, 30 fps)",
+      "dependencies": []
+    },
+    {
+      "path": "production_v227/qa/character_sheets/_shop_mentor_ppe_v227_0.png",
+      "sizeBytes": 431803,
+      "sha256": "B8899F164870AC06A110084C579912FACB164C3DD4BE533340C21AA9225522FE",
+      "purpose": "Blender PPE 6-view turnaround sheet: _shop_mentor_ppe_v227_0.png",
+      "dependencies": []
+    },
+    {
+      "path": "production_v227/qa/character_sheets/_shop_mentor_ppe_v227_1.png",
+      "sizeBytes": 432325,
+      "sha256": "62B382FA96A2DAFBB202B548F9E96DA510E0AC98AB56FDBD131235BDF7498D99",
+      "purpose": "Blender PPE 6-view turnaround sheet: _shop_mentor_ppe_v227_1.png",
+      "dependencies": []
+    },
+    {
+      "path": "production_v227/qa/character_sheets/_shop_mentor_ppe_v227_2.png",
+      "sizeBytes": 422140,
+      "sha256": "F4A13B7183399E2F2573C5DB2BA5207D057C4A9133CB5F6A4B0F686AB7B347D7",
+      "purpose": "Blender PPE 6-view turnaround sheet: _shop_mentor_ppe_v227_2.png",
+      "dependencies": []
+    },
+    {
+      "path": "production_v227/qa/character_sheets/_shop_mentor_ppe_v227_3.png",
+      "sizeBytes": 421465,
+      "sha256": "FD73157916D4A0CAE623D311DDCCE9894A3F84202347B5CCDD4F2BD56559CA8C",
+      "purpose": "Blender PPE 6-view turnaround sheet: _shop_mentor_ppe_v227_3.png",
+      "dependencies": []
+    },
+    {
+      "path": "production_v227/qa/character_sheets/_shop_mentor_ppe_v227_4.png",
+      "sizeBytes": 488380,
+      "sha256": "C5A3CB6EE8F5318FA246E6E0EBAF5AE7FFF9B2AE8DDC0F1F117EF93A268BFC74",
+      "purpose": "Blender PPE 6-view turnaround sheet: _shop_mentor_ppe_v227_4.png",
+      "dependencies": []
+    },
+    {
+      "path": "production_v227/qa/character_sheets/_shop_mentor_ppe_v227_5.png",
+      "sizeBytes": 442009,
+      "sha256": "605375E45D103579377A36A02FF746CEE82B9C9338B12D91D7737A20571E8D10",
+      "purpose": "Blender PPE 6-view turnaround sheet: _shop_mentor_ppe_v227_5.png",
+      "dependencies": []
+    },
+    {
+      "path": "production_v227/qa/character_sheets/_tech_repair_esd_v227_0.png",
+      "sizeBytes": 441132,
+      "sha256": "5350303EB2510CA6FB8FB6E6EAEAB5439C53F17632F10600AC186AC529A6E5A3",
+      "purpose": "Blender PPE 6-view turnaround sheet: _tech_repair_esd_v227_0.png",
+      "dependencies": []
+    },
+    {
+      "path": "production_v227/qa/character_sheets/_tech_repair_esd_v227_1.png",
+      "sizeBytes": 444121,
+      "sha256": "73B463E75021F52870F09F2C5196D0191DDD3D8BA66AA350CD5E88345274C331",
+      "purpose": "Blender PPE 6-view turnaround sheet: _tech_repair_esd_v227_1.png",
+      "dependencies": []
+    },
+    {
+      "path": "production_v227/qa/character_sheets/_tech_repair_esd_v227_2.png",
+      "sizeBytes": 429250,
+      "sha256": "E37A30EE3362633CC6CAE54789F002E456EA085502BA5DF7A29F490FE4B063EB",
+      "purpose": "Blender PPE 6-view turnaround sheet: _tech_repair_esd_v227_2.png",
+      "dependencies": []
+    },
+    {
+      "path": "production_v227/qa/character_sheets/_tech_repair_esd_v227_3.png",
+      "sizeBytes": 429526,
+      "sha256": "FF5CA9050C7B8658AFE86217EBAB9B369CAAA9FA005805DE7D6CF0BD6C310095",
+      "purpose": "Blender PPE 6-view turnaround sheet: _tech_repair_esd_v227_3.png",
+      "dependencies": []
+    },
+    {
+      "path": "production_v227/qa/character_sheets/_tech_repair_esd_v227_4.png",
+      "sizeBytes": 508453,
+      "sha256": "4DD4550863E72FE6147E71787836B6175BAF63247814B02BE071CACBE0543F63",
+      "purpose": "Blender PPE 6-view turnaround sheet: _tech_repair_esd_v227_4.png",
+      "dependencies": []
+    },
+    {
+      "path": "production_v227/qa/character_sheets/_tech_repair_esd_v227_5.png",
+      "sizeBytes": 455393,
+      "sha256": "E43B03789EFA0C83624A3A74472D200CF5950DCB73CC61E8A9FC8FBC329C13ED",
+      "purpose": "Blender PPE 6-view turnaround sheet: _tech_repair_esd_v227_5.png",
+      "dependencies": []
+    },
+    {
+      "path": "production_v227/qa/character_sheets/shop_mentor_ppe_v227_turnaround_sheet.png",
+      "sizeBytes": 1209756,
+      "sha256": "FAA701AF9076C5BAC344F2F0C6514D03EBFAC384BC70AC240D964F5CE181E3F7",
+      "purpose": "Blender PPE 6-view turnaround sheet: shop_mentor_ppe_v227_turnaround_sheet.png",
+      "dependencies": []
+    },
+    {
+      "path": "production_v227/qa/character_sheets/tech_repair_esd_v227_turnaround_sheet.png",
+      "sizeBytes": 1292509,
+      "sha256": "AFB6A855E9E97475F4FB20DDB7D68190B861118A0F8A983AFBDCEDDE98000944",
+      "purpose": "Blender PPE 6-view turnaround sheet: tech_repair_esd_v227_turnaround_sheet.png",
+      "dependencies": []
+    },
+    {
+      "path": "production_v227/qa/diagnostic_stills/diag_f108.png",
+      "sizeBytes": 1930906,
+      "sha256": "091805054952E9AD547C1279DF4615F3C61ACF043DC6E3ABE2B0485B7335A667",
+      "purpose": "Blocking diagnostic still: diag_f108.png",
+      "dependencies": []
+    },
+    {
+      "path": "production_v227/qa/diagnostic_stills/diag_f148.png",
+      "sizeBytes": 2005240,
+      "sha256": "FEEBEA51D3F9D5D264F2A1586566780DCE209DED8B71681012A3F5726EF3421E",
+      "purpose": "Blocking diagnostic still: diag_f148.png",
+      "dependencies": []
+    },
+    {
+      "path": "production_v227/qa/diagnostic_stills/diag_f156.png",
+      "sizeBytes": 2023124,
+      "sha256": "61FB3388A1FD2A28826DECB252ADD2EA69CF025E11FA3F60A8005103277437DC",
+      "purpose": "Blocking diagnostic still: diag_f156.png",
+      "dependencies": []
+    },
+    {
+      "path": "production_v227/qa/diagnostic_stills/diag_f178.png",
+      "sizeBytes": 1924418,
+      "sha256": "EF21E9A28697A543AC818C3A154A0E0987D0D5F1D4BD545608E93D2E6A09B0DF",
+      "purpose": "Blocking diagnostic still: diag_f178.png",
+      "dependencies": []
+    },
+    {
+      "path": "production_v227/qa/diagnostic_stills/diag_f20.png",
+      "sizeBytes": 1513091,
+      "sha256": "954BDEB6B4796872E28DAE3D51AC413BC11136C23EE27187EEA17A8E46D5856C",
+      "purpose": "Blocking diagnostic still: diag_f20.png",
+      "dependencies": []
+    },
+    {
+      "path": "production_v227/qa/diagnostic_stills/diag_f224.png",
+      "sizeBytes": 1520075,
+      "sha256": "9696730BB172AF9DCE1C307357AD4220941A4608E7F838E742CF73066917E142",
+      "purpose": "Blocking diagnostic still: diag_f224.png",
+      "dependencies": []
+    },
+    {
+      "path": "production_v227/qa/diagnostic_stills/diag_f82.png",
+      "sizeBytes": 1939110,
+      "sha256": "FE33760219983103830E57E531E0410C5E35AD86CEF33FCD17E0F733ECFE034E",
+      "purpose": "Blocking diagnostic still: diag_f82.png",
+      "dependencies": []
+    },
+    {
+      "path": "production_v227/qa/video_qa/contact-sheets/contact-sheet-001-009.jpg",
+      "sizeBytes": 243570,
+      "sha256": "659B22626D8A9D7CD5A52E8D1937EF7DAFED67A8443B310B3085CF255D5B4CA7",
+      "purpose": "Overview contact sheet (1.5 fps): contact-sheet-001-009.jpg",
+      "dependencies": []
+    },
+    {
+      "path": "production_v227/qa/video_qa/contact-sheets/contact-sheet-010-012.jpg",
+      "sizeBytes": 73067,
+      "sha256": "5A2E649C2E04386A6B45413AEC0456B2EDBEE454702C0F4B673D9AC6BFEE7759",
+      "purpose": "Overview contact sheet (1.5 fps): contact-sheet-010-012.jpg",
+      "dependencies": []
+    },
+    {
+      "path": "production_v227/qa/video_qa/dense-contact-sheet-p1.jpg",
+      "sizeBytes": 894988,
+      "sha256": "6FEDD288940886EC53CBF26623BBD8294167E8898E0D2447ACAB3B33DC63620B",
+      "purpose": "Dense 12-fps contact sheet (3.0s-6.2s): dense-contact-sheet-p1.jpg",
+      "dependencies": []
+    },
+    {
+      "path": "production_v227/qa/video_qa/dense-contact-sheet-p2.jpg",
+      "sizeBytes": 877208,
+      "sha256": "AA60FAEE965007366BFF80E01402E4A0967ECB09DADDEAE62198E1BAE5FCAAB7",
+      "purpose": "Dense 12-fps contact sheet (3.0s-6.2s): dense-contact-sheet-p2.jpg",
+      "dependencies": []
+    },
+    {
+      "path": "REPRODUCE_COMMANDS.md",
+      "sizeBytes": 2287,
+      "sha256": "D8C77671928C0287C32221578CADA931C0B52E627E7E7644DA980EA3626CCED3",
+      "purpose": "Exact commands and configuration used to generate the 8-second MP4",
+      "dependencies": []
+    },
+    {
+      "path": "EXECUTION_REPORT_V2.2.7.md",
+      "sizeBytes": 2974,
+      "sha256": "DC56102A24CCA89D6A68B1F00763C57E25B5FDC03D0BADF45DC3E7739F1CCDA2",
+      "purpose": "Antigravity execution report for v2.2.7 integration and proof render",
+      "dependencies": []
+    },
+    {
+      "path": "README.md",
+      "sizeBytes": 678,
+      "sha256": "0168B91DD173C58B042B8EF9BA88FC672F75C2071D0CF6B9953113C769943D6F",
+      "purpose": "Index for v2.2.7-review handoff",
+      "dependencies": []
+    }
+  ]
+}

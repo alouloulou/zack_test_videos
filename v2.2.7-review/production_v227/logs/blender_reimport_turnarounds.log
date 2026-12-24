@@ -1,0 +1,49 @@
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+AUDIT tech_repair_esd_v227: joints=52/52 allPresent=True morphs=21 meshes=11 sha256=02f7f72e0df98c03...
+addon_utils.disable: bl_ext.api_portal_polyhammer_com.character_dna not enabled
+00:53:06 | INFO: Data are loaded, start creating Blender stuff
+00:53:06 | INFO: Blender create Mesh node ESD_ChestBadge
+00:53:06 | INFO: Blender create Mesh node base.001
+00:53:06 | INFO: Blender create Mesh node male_casualsuit03.001
+00:53:06 | INFO: Blender create Mesh node male_casualsuit03.002
+00:53:06 | INFO: Blender create Mesh node base
+00:53:06 | INFO: Blender create Mesh node eyebrow003
+00:53:06 | INFO: Blender create Mesh node high-poly
+00:53:06 | INFO: Blender create Mesh node short01
+00:53:06 | INFO: Blender create Mesh node teeth_base
+00:53:07 | INFO: Blender create Mesh node shoes01.001
+00:53:07 | INFO: Blender create Mesh node PPE_SafetyGlasses
+00:53:07 | INFO: glTF import finished in 0.40s
+00:08.735  render           | Saved: 'C:\Users\Ali\Desktop\3D_Models\Ai Animation 2\zack d films\vault-short\production_v227\qa\character_sheets\_tech_repair_esd_v227_0.png'
+00:09.438  render           | Saved: 'C:\Users\Ali\Desktop\3D_Models\Ai Animation 2\zack d films\vault-short\production_v227\qa\character_sheets\_tech_repair_esd_v227_1.png'
+00:10.110  render           | Saved: 'C:\Users\Ali\Desktop\3D_Models\Ai Animation 2\zack d films\vault-short\production_v227\qa\character_sheets\_tech_repair_esd_v227_2.png'
+00:10.797  render           | Saved: 'C:\Users\Ali\Desktop\3D_Models\Ai Animation 2\zack d films\vault-short\production_v227\qa\character_sheets\_tech_repair_esd_v227_3.png'
+00:11.688  render           | Saved: 'C:\Users\Ali\Desktop\3D_Models\Ai Animation 2\zack d films\vault-short\production_v227\qa\character_sheets\_tech_repair_esd_v227_4.png'
+00:12.391  render           | Saved: 'C:\Users\Ali\Desktop\3D_Models\Ai Animation 2\zack d films\vault-short\production_v227\qa\character_sheets\_tech_repair_esd_v227_5.png'
+RENDERED_6_VIEWS: tech_repair_esd_v227
+AUDIT shop_mentor_ppe_v227: joints=52/52 allPresent=True morphs=21 meshes=10 sha256=1099ed9fae80e1e4...
+00:53:14 | INFO: Data are loaded, start creating Blender stuff
+00:53:14 | INFO: Blender create Mesh node base
+00:53:14 | INFO: Blender create Mesh node eyebrow006
+00:53:14 | INFO: Blender create Mesh node high-poly
+00:53:14 | INFO: Blender create Mesh node short01
+00:53:14 | INFO: Blender create Mesh node teeth_base
+00:53:14 | INFO: Blender create Mesh node male_casualsuit05.001
+00:53:14 | INFO: Blender create Mesh node male_casualsuit05.002
+00:53:14 | INFO: Blender create Mesh node shoes03.001
+00:53:14 | INFO: Blender create Mesh node PPE_SafetyGlasses
+00:53:14 | INFO: Blender create Mesh node Supervisor_IDBadge
+00:53:14 | INFO: glTF import finished in 0.31s
+00:13.703  render           | Saved: 'C:\Users\Ali\Desktop\3D_Models\Ai Animation 2\zack d films\vault-short\production_v227\qa\character_sheets\_shop_mentor_ppe_v227_0.png'
+00:14.360  render           | Saved: 'C:\Users\Ali\Desktop\3D_Models\Ai Animation 2\zack d films\vault-short\production_v227\qa\character_sheets\_shop_mentor_ppe_v227_1.png'
+00:15.000  render           | Saved: 'C:\Users\Ali\Desktop\3D_Models\Ai Animation 2\zack d films\vault-short\production_v227\qa\character_sheets\_shop_mentor_ppe_v227_2.png'
+00:15.657  render           | Saved: 'C:\Users\Ali\Desktop\3D_Models\Ai Animation 2\zack d films\vault-short\production_v227\qa\character_sheets\_shop_mentor_ppe_v227_3.png'
+00:16.453  render           | Saved: 'C:\Users\Ali\Desktop\3D_Models\Ai Animation 2\zack d films\vault-short\production_v227\qa\character_sheets\_shop_mentor_ppe_v227_4.png'
+00:17.125  render           | Saved: 'C:\Users\Ali\Desktop\3D_Models\Ai Animation 2\zack d films\vault-short\production_v227\qa\character_sheets\_shop_mentor_ppe_v227_5.png'
+RENDERED_6_VIEWS: shop_mentor_ppe_v227
+WROTE_REIMPORT_AUDIT: C:\Users\Ali\Desktop\3D_Models\Ai Animation 2\zack d films\vault-short\production_v227\characters\variants\variants_reimport_rig_audit.json
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

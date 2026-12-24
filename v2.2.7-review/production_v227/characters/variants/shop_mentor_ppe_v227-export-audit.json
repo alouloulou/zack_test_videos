@@ -1,0 +1,308 @@
+{
+  "schemaVersion": "1.0",
+  "blendFile": "C:\\Users\\Ali\\Desktop\\3D_Models\\Ai Animation 2\\zack d films\\vault-short\\production_v227\\characters\\variants\\shop_mentor_ppe_v227.blend",
+  "blenderVersion": "5.2.2 LTS",
+  "collection": "HeroCharacter",
+  "objectCount": 11,
+  "armatures": [
+    "Human.rig"
+  ],
+  "armatureBoneCount": 52,
+  "armatureBones": [
+    "mixamorig:Hips",
+    "mixamorig:LeftUpLeg",
+    "mixamorig:LeftLeg",
+    "mixamorig:LeftFoot",
+    "mixamorig:LeftToeBase",
+    "mixamorig:RightUpLeg",
+    "mixamorig:RightLeg",
+    "mixamorig:RightFoot",
+    "mixamorig:RightToeBase",
+    "mixamorig:Spine",
+    "mixamorig:Spine1",
+    "mixamorig:Spine2",
+    "mixamorig:LeftShoulder",
+    "mixamorig:LeftArm",
+    "mixamorig:LeftForeArm",
+    "mixamorig:LeftHand",
+    "mixamorig:LeftHandIndex1",
+    "mixamorig:LeftHandIndex2",
+    "mixamorig:LeftHandIndex3",
+    "mixamorig:LeftHandMiddle1",
+    "mixamorig:LeftHandMiddle2",
+    "mixamorig:LeftHandMiddle3",
+    "mixamorig:LeftHandPinky1",
+    "mixamorig:LeftHandPinky2",
+    "mixamorig:LeftHandPinky3",
+    "mixamorig:LeftHandRing1",
+    "mixamorig:LeftHandRing2",
+    "mixamorig:LeftHandRing3",
+    "mixamorig:LeftHandThumb1",
+    "mixamorig:LeftHandThumb2",
+    "mixamorig:LeftHandThumb3",
+    "mixamorig:Neck",
+    "mixamorig:Head",
+    "mixamorig:RightShoulder",
+    "mixamorig:RightArm",
+    "mixamorig:RightForeArm",
+    "mixamorig:RightHand",
+    "mixamorig:RightHandIndex1",
+    "mixamorig:RightHandIndex2",
+    "mixamorig:RightHandIndex3",
+    "mixamorig:RightHandMiddle1",
+    "mixamorig:RightHandMiddle2",
+    "mixamorig:RightHandMiddle3",
+    "mixamorig:RightHandPinky1",
+    "mixamorig:RightHandPinky2",
+    "mixamorig:RightHandPinky3",
+    "mixamorig:RightHandRing1",
+    "mixamorig:RightHandRing2",
+    "mixamorig:RightHandRing3",
+    "mixamorig:RightHandThumb1",
+    "mixamorig:RightHandThumb2",
+    "mixamorig:RightHandThumb3"
+  ],
+  "meshCount": 10,
+  "semanticMeshNameHeuristics": {
+    "body": [],
+    "garment": [
+      "Plant_SupervisorJacket",
+      "Plant_WorkTrousers"
+    ],
+    "footwear": [
+      "PPE_SafetyBoots"
+    ],
+    "gloves": [],
+    "eyewear": [
+      "Supervisor_IDBadge",
+      "PPE_SafetyGlasses"
+    ],
+    "helmet": [],
+    "hair": [
+      "Human.eyebrow006"
+    ],
+    "other": [
+      "Human",
+      "Human.high-poly",
+      "Human.short01",
+      "Human.teeth_base"
+    ]
+  },
+  "materials": [
+    "Human.body",
+    "Human.eyebrow006",
+    "Human.high-poly",
+    "Human.short01",
+    "Human.teeth_base",
+    "PPE_GlassesAccent",
+    "PPE_GlassesFrame",
+    "PPE_SafetyBoot_ESDSole",
+    "PPE_SafetyBoot_ESDTag",
+    "PPE_SafetyBoot_Leather",
+    "PPE_SafetyLens",
+    "Plant_SupervisorJacket_Mat",
+    "Plant_WorkTrousers_Fabric",
+    "Supervisor_IDBadge"
+  ],
+  "meshes": [
+    {
+      "name": "Human",
+      "vertices": 8660,
+      "polygons": 15816,
+      "vertexGroups": 52,
+      "materials": [
+        "Human.body"
+      ],
+      "dimensionsM": [
+        1.06073,
+        0.39051,
+        1.561
+      ],
+      "categoryGuess": "other"
+    },
+    {
+      "name": "Human.eyebrow006",
+      "vertices": 124,
+      "polygons": 192,
+      "vertexGroups": 52,
+      "materials": [
+        "Human.eyebrow006"
+      ],
+      "dimensionsM": [
+        0.1155,
+        0.03211,
+        0.00901
+      ],
+      "categoryGuess": "hair"
+    },
+    {
+      "name": "Human.high-poly",
+      "vertices": 1076,
+      "polygons": 2040,
+      "vertexGroups": 52,
+      "materials": [
+        "Human.high-poly"
+      ],
+      "dimensionsM": [
+        0.09032,
+        0.02525,
+        0.03023
+      ],
+      "categoryGuess": "other"
+    },
+    {
+      "name": "Human.short01",
+      "vertices": 3050,
+      "polygons": 3678,
+      "vertexGroups": 52,
+      "materials": [
+        "Human.short01"
+      ],
+      "dimensionsM": [
+        0.15529,
+        0.2088,
+        0.20347
+      ],
+      "categoryGuess": "other"
+    },
+    {
+      "name": "Human.teeth_base",
+      "vertices": 4494,
+      "polygons": 7120,
+      "vertexGroups": 52,
+      "materials": [
+        "Human.teeth_base"
+      ],
+      "dimensionsM": [
+        0.06494,
+        0.07957,
+        0.05111
+      ],
+      "categoryGuess": "other"
+    },
+    {
+      "name": "Plant_SupervisorJacket",
+      "vertices": 5236,
+      "polygons": 9515,
+      "vertexGroups": 52,
+      "materials": [
+        "Plant_SupervisorJacket_Mat"
+      ],
+      "dimensionsM": [
+        1.05239,
+        0.41707,
+        0.66184
+      ],
+      "categoryGuess": "garment"
+    },
+    {
+      "name": "Supervisor_IDBadge",
+      "vertices": 32,
+      "polygons": 30,
+      "vertexGroups": 1,
+      "materials": [
+        "Supervisor_IDBadge"
+      ],
+      "dimensionsM": [
+        0.056,
+        0.007,
+        0.072
+      ],
+      "categoryGuess": "eyewear"
+    },
+    {
+      "name": "Plant_WorkTrousers",
+      "vertices": 1013,
+      "polygons": 1707,
+      "vertexGroups": 52,
+      "materials": [
+        "Plant_WorkTrousers_Fabric"
+      ],
+      "dimensionsM": [
+        0.47584,
+        0.31821,
+        0.86267
+      ],
+      "categoryGuess": "garment"
+    },
+    {
+      "name": "PPE_SafetyBoots",
+      "vertices": 2510,
+      "polygons": 4128,
+      "vertexGroups": 52,
+      "materials": [
+        "PPE_SafetyBoot_Leather",
+        "PPE_SafetyBoot_ESDSole",
+        "PPE_SafetyBoot_ESDTag"
+      ],
+      "dimensionsM": [
+        0.49864,
+        0.28232,
+        0.27339
+      ],
+      "categoryGuess": "footwear"
+    },
+    {
+      "name": "PPE_SafetyGlasses",
+      "vertices": 454,
+      "polygons": 414,
+      "vertexGroups": 1,
+      "materials": [
+        "PPE_GlassesFrame",
+        "PPE_SafetyLens",
+        "PPE_GlassesAccent"
+      ],
+      "dimensionsM": [
+        0.12671,
+        0.15508,
+        0.0515
+      ],
+      "categoryGuess": "eyewear"
+    }
+  ],
+  "shapeKeys": {
+    "Human": [
+      "Basis",
+      "eyeBlinkLeft",
+      "eyeBlinkRight",
+      "eyeWideLeft",
+      "eyeWideRight",
+      "eyeSquintLeft",
+      "eyeSquintRight",
+      "browDownLeft",
+      "browDownRight",
+      "browInnerUp",
+      "browOuterUpLeft",
+      "browOuterUpRight",
+      "jawOpen",
+      "mouthSmileLeft",
+      "mouthSmileRight",
+      "mouthFrownLeft",
+      "mouthFrownRight",
+      "mouthFunnel",
+      "mouthPressLeft",
+      "mouthPressRight",
+      "noseSneerLeft",
+      "noseSneerRight"
+    ],
+    "Human.eyebrow006": [],
+    "Human.high-poly": [],
+    "Human.short01": [],
+    "Human.teeth_base": [],
+    "Plant_SupervisorJacket": [],
+    "Supervisor_IDBadge": [],
+    "Plant_WorkTrousers": [],
+    "PPE_SafetyBoots": [],
+    "PPE_SafetyGlasses": []
+  },
+  "animationActions": [],
+  "exportRequested": true,
+  "exported": true,
+  "issues": [],
+  "warnings": [],
+  "approval": {
+    "productionReady": false,
+    "reason": "This structural audit does not replace multi-pose deformation, continuity, visual and rights approval."
+  },
+  "outputGlb": "C:\\Users\\Ali\\Desktop\\3D_Models\\Ai Animation 2\\zack d films\\vault-short\\public\\assets\\cast\\variants\\shop_mentor_ppe_v227.glb"
+}

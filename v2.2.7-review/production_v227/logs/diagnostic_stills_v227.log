@@ -1,0 +1,456 @@
+
+=== FRAME 20 ===
+[90mRemotion root directory:[39m [90mC:\Users\Ali\Desktop\3D_Models\Ai Animation 2\zack d films\vault-short[39m
+[90mNo config file loaded.[39m
+[90mChecking if[39m [90mproduction_v227\tmp_bundle[39m [90mis the entry file[39m
+[90m[90mEntry point = C:\Users\Ali\Desktop\3D_Models\Ai Animation 2\zack d films\vault-short\production_v227\tmp_bundle (argument passed - found in cwd)[39m[90m[39m
+[90mEnsuring browser executable[39m
+Getting composition
+[90mCreated directory for temporary files[39m [90mC:\Users\Ali\AppData\Local\Temp\remotion-v4.0.549-assetslsxxtokg12[39m
+[90mEnsured browser is available.[39m
+[40m openBrowser() [49m [90mOpening browser: gl = angle, executable = C:\Users\Ali\Desktop\3D_Models\Ai Animation 2\zack d films\vault-short\node_modules\.remotion\chrome-headless-shell\158.0.8127.2-remotion-v3\win64\chrome-headless-shell-win64\chrome-headless-shell.exe, enableMultiProcessOnLinux = true[39m
+[90mAvailable memory: 4878.89 MiB (os.freemem())[39m
+[90mAvailable memory: 4772.77 MiB (os.freemem())[39m
+[40m chrome [49m [31m[1224/005440.927:INFO:CONSOLE:89111] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Loading root component - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 1ms", source: http://localhost:3000/bundle.js (89111)[39m
+[40m Tab 0, delayRender() [49m [90m[90m"Loading root component - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 1ms[39m[90m[39m
+[40m Tab 0, delayRender() [49m [90m[90m"Waiting for root component to load - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 3ms[39m[90m[39m
+[40m chrome [49m [31m[1224/005440.960:INFO:CONSOLE:89111] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Waiting for root component to load - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 3ms", source: http://localhost:3000/bundle.js (89111)[39m
+[40m selectComposition() [49m [90mRunning calculateMetadata()...[39m
+[40m chrome [49m [31m[1224/005440.984:INFO:CONSOLE:89111] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Running the calculateMetadata() function for composition lithium-battery-proof-v227" handle was cleared after 0ms", source: http://localhost:3000/bundle.js (89111)[39m
+[40m Tab 0, delayRender() [49m [90m[90m"Running the calculateMetadata() function for composition lithium-battery-proof-v227" handle was cleared after 0ms[39m[90m[39m
+[40m selectComposition() [49m [90mcalculateMetadata() took 5ms[39m
+[90mComposition = lithium-battery-proof-v227 (Passed as argument)[39m
+[90mFormat = png (Out name extension)[39m
+[90mOutput = production_v227\qa\diagnostic_stills\diag_f20.png[39m
+Rendered 0/1
+Rendered 0/1
+[90mAvailable memory: 4754.85 MiB (os.freemem())[39m
+[40m chrome [49m [31m[1224/005441.252:INFO:CONSOLE:89111] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Loading root component - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 1ms", source: http://localhost:3000/bundle.js (89111)[39m
+Rendered 0/1
+Rendered 0/1
+[40m chrome [49m [31m[1224/005441.261:INFO:CONSOLE:89111] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Waiting for root component to load - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 3ms", source: http://localhost:3000/bundle.js (89111)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/005441.316:INFO:CONSOLE:89111] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Waiting for Composition "lithium-battery-proof-v227"" handle was cleared after 41ms", source: http://localhost:3000/bundle.js (89111)[39m
+[40m chrome [49m [31m[1224/005442.648:INFO:CONSOLE:81921] "[V227][RigAudit] tech: compatible=true, maxBindPos=17.5330m, maxBindRot=14.81deg, retargetEnabled=false | mentor: compatible=true, maxBindPos=15.2527m, maxBindRot=9.13deg | heights=1.95m/1.77m", source: http://localhost:3000/bundle.js (81921)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/005442.648:INFO:CONSOLE:81962] "[V227][CharacterProductionGate] [{"characterId":"tech_repair","productionReady":false,"blockers":["Commercial-use rights for the variant and all embedded assets have not been cleared."]},{"characterId":"shop_mentor","productionReady":false,"blockers":["Commercial-use rights for the variant and all embedded assets have not been cleared."]}]", source: http://localhost:3000/bundle.js (81962)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/005442.679:INFO:CONSOLE:82023] "[V227][RenderBudget] {"meshCount":230,"instancedMeshCount":0,"instanceCount":0,"triangles":105528,"uniqueTextures":35,"estimatedTextureMemoryMB":71.2,"lightCount":4,"shadowLightCount":1,"issues":[]}", source: http://localhost:3000/bundle.js (82023)[39m
+Rendered 0/1
+Rendered 0/1
+Rendered 0/1
+[40m chrome [49m [31m[1224/005442.679:INFO:CONSOLE:82024] "[V227][WorldEvidence] {"passed":true,"issues":[]}", source: http://localhost:3000/bundle.js (82024)[39m
+[31m[1224/005442.679:INFO:CONSOLE:82025] "[V227][AssetEvidence] {"passed":true,"issues":[]}", source: http://localhost:3000/bundle.js (82025)[39m
+[40m chrome [49m [31m[1224/005442.745:INFO:CONSOLE:82033] "[V227][FittedShots] [{"id":"shot-01-bench-establish","startPos":[-2.124,1.836,8.089],"startTarget":[0.003,0.056,-0.278],"fov":38},{"id":"shot-02-reach-spudger","startPos":[2.318,1.75,-2.741],"startTarget":[0.104,0.917,-0.142],"fov":34},{"id":"shot-03-puncture-insert","startPos":[-0.352,2.469,-1.782],"startTarget":[0.111,0.868,-0.379],"fov":28},{"id":"shot-04-shock-reaction","startPos":[0.67,1.4,-2.108],"startTarget":[0.023,1.189,0.257],"fov":30},{"id":"shot-05-workshop-context","startPos":[0.002,1.682,6.902],"startTarget":[-0.362,0.107,-0.356],"fov":38}]", source: http://localhost:3000/bundle.js (82033)[39m
+Rendered 0/1
+Rendered 0/1
+[40m chrome [49m [31m[1224/005442.746:INFO:CONSOLE:89111] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Loading LithiumBatteryProof v2.2.7 studio assets" handle was cleared after 1463ms", source: http://localhost:3000/bundle.js (89111)[39m
+[40m chrome [49m [31m[1224/005442.751:INFO:CONSOLE:82173] "[V227][PortraitSafeFrame] f20 (shot-01-bench-establish): insideSafe=true offending=0 overflow={"l":0,"r":0,"b":0,"t":0}", source: http://localhost:3000/bundle.js (82173)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/005442.752:INFO:CONSOLE:82186] "[V227][CompositionAudit] f20 (shot-01-bench-establish) profile=establishing passed=true metrics={"left":-0.7495205182891749,"right":0.8368534749518475,"bottom":-0.12951955213152377,"top":0.5713261799791342,"widthFill":0.7931869966205112,"heightFill":0.35042286605532896,"centerX":0.0436664783313363,"centerY":0.2209033139238052,"headroom":0.21433691001043292,"bottomMargin":0.4352402239342381,"offscreenCornerCount":0} issues=[]", source: http://localhost:3000/bundle.js (82186)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/005442.755:INFO:CONSOLE:82224] "[V227][CriticalVisibility] f20 (shot-01-bench-establish) [{"id":"technician-head","required":true,"visible":true,"inFrame":true,"distanceToPointM":8.031059310629555,"detail":"Critical point is in frame with a clear camera line of sight."},{"id":"supervisor-head","required":true,"visible":true,"inFrame":true,"distanceToPointM":9.56655819453435,"detail":"Critical point is in frame with a clear camera line of sight."},{"id":"battery-target","required":true,"visible":true,"inFrame":true,"distanceToPointM":8.689514512737112,"detail":"Critical point is in frame with a clear camera line of sight."}]", source: http://localhost:3000/bundle.js (82224)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/005449.399:INFO:CONSOLE:89111] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Setting videoEnabled to true and audioEnabled to false" handle was cleared after 0ms", source: http://localhost:3000/bundle.js (89111)[39m
+Rendered 0/1
+Rendered 0/1
+[40m chrome [49m [31m[1224/005449.399:INFO:CONSOLE:89111] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Setting the current frame to 20" handle was cleared after 0ms", source: http://localhost:3000/bundle.js (89111)[39m
+Rendered 1/1
+[34m○                    production_v227\qa\diagnostic_stills\diag_f20.png[39m
+[90mCleaning up...[39m
+[90mCleanup job "Close server" done[39m
+[90mCleanup job "Cleanup bundle" done[39m
+[90mCleanup job "Close browser" done[39m
+[90mCleanup done in 6ms[39m
+=== FRAME 82 ===
+[90mRemotion root directory:[39m [90mC:\Users\Ali\Desktop\3D_Models\Ai Animation 2\zack d films\vault-short[39m
+[90mNo config file loaded.[39m
+[90mChecking if[39m [90mproduction_v227\tmp_bundle[39m [90mis the entry file[39m
+[90m[90mEntry point = C:\Users\Ali\Desktop\3D_Models\Ai Animation 2\zack d films\vault-short\production_v227\tmp_bundle (argument passed - found in cwd)[39m[90m[39m
+[90mEnsuring browser executable[39m
+Getting composition
+[90mCreated directory for temporary files[39m [90mC:\Users\Ali\AppData\Local\Temp\remotion-v4.0.549-assetsg3sl0orr1v[39m
+[90mEnsured browser is available.[39m
+[40m openBrowser() [49m [90mOpening browser: gl = angle, executable = C:\Users\Ali\Desktop\3D_Models\Ai Animation 2\zack d films\vault-short\node_modules\.remotion\chrome-headless-shell\158.0.8127.2-remotion-v3\win64\chrome-headless-shell-win64\chrome-headless-shell.exe, enableMultiProcessOnLinux = true[39m
+[90mAvailable memory: 4977.41 MiB (os.freemem())[39m
+[90mAvailable memory: 4873.98 MiB (os.freemem())[39m
+[40m chrome [49m [31m[1224/005455.275:INFO:CONSOLE:89111] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Loading root component - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 1ms", source: http://localhost:3000/bundle.js (89111)[39m
+[40m Tab 0, delayRender() [49m [90m[90m"Loading root component - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 1ms[39m[90m[39m
+[40m chrome [49m [31m[1224/005455.320:INFO:CONSOLE:89111] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Waiting for root component to load - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 17ms", source: http://localhost:3000/bundle.js (89111)[39m
+[40m Tab 0, delayRender() [49m [90m[90m"Waiting for root component to load - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 17ms[39m[90m[39m
+[40m selectComposition() [49m [90mRunning calculateMetadata()...[39m
+[40m chrome [49m [31m[1224/005455.324:INFO:CONSOLE:89111] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Running the calculateMetadata() function for composition lithium-battery-proof-v227" handle was cleared after 0ms", source: http://localhost:3000/bundle.js (89111)[39m
+[40m Tab 0, delayRender() [49m [90m[90m"Running the calculateMetadata() function for composition lithium-battery-proof-v227" handle was cleared after 0ms[39m[90m[39m
+[40m selectComposition() [49m [90mcalculateMetadata() took 3ms[39m
+[90mComposition = lithium-battery-proof-v227 (Passed as argument)[39m
+[90mFormat = png (Out name extension)[39m
+[90mOutput = production_v227\qa\diagnostic_stills\diag_f82.png[39m
+Rendered 0/1
+Rendered 0/1
+[90mAvailable memory: 4836.60 MiB (os.freemem())[39m
+[40m chrome [49m [31m[1224/005455.583:INFO:CONSOLE:89111] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Loading root component - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 0ms", source: http://localhost:3000/bundle.js (89111)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/005455.607:INFO:CONSOLE:89111] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Waiting for root component to load - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 17ms", source: http://localhost:3000/bundle.js (89111)[39m
+Rendered 0/1
+Rendered 0/1
+[40m chrome [49m [31m[1224/005455.654:INFO:CONSOLE:89111] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Waiting for Composition "lithium-battery-proof-v227"" handle was cleared after 48ms", source: http://localhost:3000/bundle.js (89111)[39m
+[40m chrome [49m [31m[1224/005456.956:INFO:CONSOLE:81921] "[V227][RigAudit] tech: compatible=true, maxBindPos=17.5330m, maxBindRot=14.81deg, retargetEnabled=false | mentor: compatible=true, maxBindPos=15.2527m, maxBindRot=9.13deg | heights=1.95m/1.77m", source: http://localhost:3000/bundle.js (81921)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/005456.957:INFO:CONSOLE:81962] "[V227][CharacterProductionGate] [{"characterId":"tech_repair","productionReady":false,"blockers":["Commercial-use rights for the variant and all embedded assets have not been cleared."]},{"characterId":"shop_mentor","productionReady":false,"blockers":["Commercial-use rights for the variant and all embedded assets have not been cleared."]}]", source: http://localhost:3000/bundle.js (81962)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/005456.991:INFO:CONSOLE:82023] "[V227][RenderBudget] {"meshCount":230,"instancedMeshCount":0,"instanceCount":0,"triangles":105528,"uniqueTextures":35,"estimatedTextureMemoryMB":71.2,"lightCount":4,"shadowLightCount":1,"issues":[]}", source: http://localhost:3000/bundle.js (82023)[39m
+Rendered 0/1
+Rendered 0/1
+Rendered 0/1
+[40m chrome [49m [31m[1224/005456.991:INFO:CONSOLE:82024] "[V227][WorldEvidence] {"passed":true,"issues":[]}", source: http://localhost:3000/bundle.js (82024)[39m
+[31m[1224/005456.991:INFO:CONSOLE:82025] "[V227][AssetEvidence] {"passed":true,"issues":[]}", source: http://localhost:3000/bundle.js (82025)[39m
+[40m chrome [49m [31m[1224/005457.064:INFO:CONSOLE:82033] "[V227][FittedShots] [{"id":"shot-01-bench-establish","startPos":[-2.124,1.836,8.089],"startTarget":[0.003,0.056,-0.278],"fov":38},{"id":"shot-02-reach-spudger","startPos":[2.318,1.75,-2.741],"startTarget":[0.104,0.917,-0.142],"fov":34},{"id":"shot-03-puncture-insert","startPos":[-0.352,2.469,-1.782],"startTarget":[0.111,0.868,-0.379],"fov":28},{"id":"shot-04-shock-reaction","startPos":[0.67,1.4,-2.108],"startTarget":[0.023,1.189,0.257],"fov":30},{"id":"shot-05-workshop-context","startPos":[0.002,1.682,6.902],"startTarget":[-0.362,0.107,-0.356],"fov":38}]", source: http://localhost:3000/bundle.js (82033)[39m
+Rendered 0/1
+Rendered 0/1
+[40m chrome [49m [31m[1224/005457.064:INFO:CONSOLE:89111] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Loading LithiumBatteryProof v2.2.7 studio assets" handle was cleared after 1452ms", source: http://localhost:3000/bundle.js (89111)[39m
+[40m chrome [49m [31m[1224/005457.070:INFO:CONSOLE:82173] "[V227][PortraitSafeFrame] f82 (shot-02-reach-spudger): insideSafe=true offending=0 overflow={"l":0,"r":0,"b":0,"t":0}", source: http://localhost:3000/bundle.js (82173)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/005457.071:INFO:CONSOLE:82186] "[V227][CompositionAudit] f82 (shot-02-reach-spudger) profile=medium passed=true metrics={"left":-0.8148634967865038,"right":0.7768719444805092,"bottom":-0.377949883041008,"top":0.6928703485436394,"widthFill":0.7958677206335065,"heightFill":0.5354101157923237,"centerX":-0.0189957761529973,"centerY":0.15746023275131568,"headroom":0.1535648257281803,"bottomMargin":0.311025058479496,"offscreenCornerCount":0} issues=[]", source: http://localhost:3000/bundle.js (82186)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/005457.072:INFO:CONSOLE:82191] "[V227][SoleSurfaceAudit] f82 tech={"available":true,"passed":true,"minSoleY":7.530504345099054e-10,"floorY":0,"penetrationM":0,"floatM":7.530504345099054e-10,"maxPenetrationM":0.005,"maxFloatM":0.045,"detail":"Shoe sole is within tolerance (penetration 0.0000m, float 0.0000m)."} mentor={"available":true,"passed":true,"minSoleY":4.546842329727907e-11,"floorY":0,"penetrationM":0,"floatM":4.546842329727907e-11,"maxPenetrationM":0.005,"maxFloatM":0.045,"detail":"Shoe sole is within tolerance (penetration 0.0000m, float 0.0000m)."}", source: http://localhost:3000/bundle.js (82191)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/005457.075:INFO:CONSOLE:82224] "[V227][CriticalVisibility] f82 (shot-02-reach-spudger) [{"id":"technician-face","required":true,"visible":true,"inFrame":true,"distanceToPointM":3.6353364188940853,"detail":"Critical point is in frame with a clear camera line of sight."},{"id":"working-hand","required":true,"visible":true,"inFrame":true,"distanceToPointM":3.468651783969313,"detail":"Critical point is in frame with a clear camera line of sight."},{"id":"spudger-tip","required":true,"visible":true,"inFrame":true,"distanceToPointM":3.4031924469347734,"detail":"Critical point is in frame with a clear camera line of sight."},{"id":"battery-target","required":true,"visible":true,"inFrame":true,"distanceToPointM":3.413482484471953,"detail":"Critical point is in frame with a clear camera line of sight."}]", source: http://localhost:3000/bundle.js (82224)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/005503.594:INFO:CONSOLE:89111] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Setting videoEnabled to true and audioEnabled to false" handle was cleared after 0ms", source: http://localhost:3000/bundle.js (89111)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/005503.595:INFO:CONSOLE:89111] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Setting the current frame to 82" handle was cleared after 0ms", source: http://localhost:3000/bundle.js (89111)[39m
+Rendered 0/1
+Rendered 1/1
+[34m○                    production_v227\qa\diagnostic_stills\diag_f82.png[39m
+[90mCleaning up...[39m
+[90mCleanup job "Close server" done[39m
+[90mCleanup job "Cleanup bundle" done[39m
+[90mCleanup job "Close browser" done[39m
+[90mCleanup done in 8ms[39m
+=== FRAME 108 ===
+[90mRemotion root directory:[39m [90mC:\Users\Ali\Desktop\3D_Models\Ai Animation 2\zack d films\vault-short[39m
+[90mNo config file loaded.[39m
+[90mChecking if[39m [90mproduction_v227\tmp_bundle[39m [90mis the entry file[39m
+[90m[90mEntry point = C:\Users\Ali\Desktop\3D_Models\Ai Animation 2\zack d films\vault-short\production_v227\tmp_bundle (argument passed - found in cwd)[39m[90m[39m
+[90mEnsuring browser executable[39m
+Getting composition
+[90mCreated directory for temporary files[39m [90mC:\Users\Ali\AppData\Local\Temp\remotion-v4.0.549-assets1cuibwan45[39m
+[90mEnsured browser is available.[39m
+[40m openBrowser() [49m [90mOpening browser: gl = angle, executable = C:\Users\Ali\Desktop\3D_Models\Ai Animation 2\zack d films\vault-short\node_modules\.remotion\chrome-headless-shell\158.0.8127.2-remotion-v3\win64\chrome-headless-shell-win64\chrome-headless-shell.exe, enableMultiProcessOnLinux = true[39m
+[90mAvailable memory: 4913.77 MiB (os.freemem())[39m
+[90mAvailable memory: 4818.55 MiB (os.freemem())[39m
+[40m chrome [49m [31m[1224/005509.621:INFO:CONSOLE:89111] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Loading root component - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 1ms", source: http://localhost:3000/bundle.js (89111)[39m
+[40m Tab 0, delayRender() [49m [90m[90m"Loading root component - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 1ms[39m[90m[39m
+[40m Tab 0, delayRender() [49m [90m[90m"Waiting for root component to load - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 2ms[39m[90m[39m
+[40m chrome [49m [31m[1224/005509.656:INFO:CONSOLE:89111] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Waiting for root component to load - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 2ms", source: http://localhost:3000/bundle.js (89111)[39m
+[40m selectComposition() [49m [90mRunning calculateMetadata()...[39m
+[40m chrome [49m [31m[1224/005509.676:INFO:CONSOLE:89111] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Running the calculateMetadata() function for composition lithium-battery-proof-v227" handle was cleared after 1ms", source: http://localhost:3000/bundle.js (89111)[39m
+[40m Tab 0, delayRender() [49m [90m[90m"Running the calculateMetadata() function for composition lithium-battery-proof-v227" handle was cleared after 1ms[39m[90m[39m
+[40m selectComposition() [49m [90mcalculateMetadata() took 5ms[39m
+[90mComposition = lithium-battery-proof-v227 (Passed as argument)[39m
+[90mFormat = png (Out name extension)[39m
+[90mOutput = production_v227\qa\diagnostic_stills\diag_f108.png[39m
+Rendered 0/1
+Rendered 0/1
+[90mAvailable memory: 4790.78 MiB (os.freemem())[39m
+[40m chrome [49m [31m[1224/005509.920:INFO:CONSOLE:89111] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Loading root component - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 1ms", source: http://localhost:3000/bundle.js (89111)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/005509.945:INFO:CONSOLE:89111] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Waiting for root component to load - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 18ms", source: http://localhost:3000/bundle.js (89111)[39m
+Rendered 0/1
+Rendered 0/1
+[40m chrome [49m [31m[1224/005509.985:INFO:CONSOLE:89111] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Waiting for Composition "lithium-battery-proof-v227"" handle was cleared after 42ms", source: http://localhost:3000/bundle.js (89111)[39m
+[40m chrome [49m [31m[1224/005511.323:INFO:CONSOLE:81921] "[V227][RigAudit] tech: compatible=true, maxBindPos=17.5330m, maxBindRot=14.81deg, retargetEnabled=false | mentor: compatible=true, maxBindPos=15.2527m, maxBindRot=9.13deg | heights=1.95m/1.77m", source: http://localhost:3000/bundle.js (81921)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/005511.324:INFO:CONSOLE:81962] "[V227][CharacterProductionGate] [{"characterId":"tech_repair","productionReady":false,"blockers":["Commercial-use rights for the variant and all embedded assets have not been cleared."]},{"characterId":"shop_mentor","productionReady":false,"blockers":["Commercial-use rights for the variant and all embedded assets have not been cleared."]}]", source: http://localhost:3000/bundle.js (81962)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/005511.355:INFO:CONSOLE:82023] "[V227][RenderBudget] {"meshCount":230,"instancedMeshCount":0,"instanceCount":0,"triangles":105528,"uniqueTextures":35,"estimatedTextureMemoryMB":71.2,"lightCount":4,"shadowLightCount":1,"issues":[]}", source: http://localhost:3000/bundle.js (82023)[39m
+Rendered 0/1
+Rendered 0/1
+Rendered 0/1
+[40m chrome [49m [31m[1224/005511.355:INFO:CONSOLE:82024] "[V227][WorldEvidence] {"passed":true,"issues":[]}", source: http://localhost:3000/bundle.js (82024)[39m
+[31m[1224/005511.355:INFO:CONSOLE:82025] "[V227][AssetEvidence] {"passed":true,"issues":[]}", source: http://localhost:3000/bundle.js (82025)[39m
+[40m chrome [49m [31m[1224/005511.413:INFO:CONSOLE:82033] "[V227][FittedShots] [{"id":"shot-01-bench-establish","startPos":[-2.124,1.836,8.089],"startTarget":[0.003,0.056,-0.278],"fov":38},{"id":"shot-02-reach-spudger","startPos":[2.318,1.75,-2.741],"startTarget":[0.104,0.917,-0.142],"fov":34},{"id":"shot-03-puncture-insert","startPos":[-0.352,2.469,-1.782],"startTarget":[0.111,0.868,-0.379],"fov":28},{"id":"shot-04-shock-reaction","startPos":[0.67,1.4,-2.108],"startTarget":[0.023,1.189,0.257],"fov":30},{"id":"shot-05-workshop-context","startPos":[0.002,1.682,6.902],"startTarget":[-0.362,0.107,-0.356],"fov":38}]", source: http://localhost:3000/bundle.js (82033)[39m
+Rendered 0/1
+Rendered 0/1
+[40m chrome [49m [31m[1224/005511.414:INFO:CONSOLE:89111] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Loading LithiumBatteryProof v2.2.7 studio assets" handle was cleared after 1463ms", source: http://localhost:3000/bundle.js (89111)[39m
+[40m chrome [49m [31m[1224/005511.418:INFO:CONSOLE:82095] "[V227][GripAudit] f108: passed=true posErr=0.0000m angErr=0.00deg", source: http://localhost:3000/bundle.js (82095)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/005511.419:INFO:CONSOLE:82173] "[V227][PortraitSafeFrame] f108 (shot-02-reach-spudger): insideSafe=true offending=0 overflow={"l":0,"r":0,"b":0,"t":0}", source: http://localhost:3000/bundle.js (82173)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/005511.420:INFO:CONSOLE:82186] "[V227][CompositionAudit] f108 (shot-02-reach-spudger) profile=medium passed=true metrics={"left":-0.7401577156231014,"right":0.7971660932324913,"bottom":-0.4242399095252988,"top":0.6734404930332596,"widthFill":0.7686619044277964,"heightFill":0.5488402012792792,"centerX":0.028504188804694963,"centerY":0.12460029175398041,"headroom":0.1632797534833702,"bottomMargin":0.2878800452373506,"offscreenCornerCount":0} issues=[]", source: http://localhost:3000/bundle.js (82186)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/005511.422:INFO:CONSOLE:82224] "[V227][CriticalVisibility] f108 (shot-02-reach-spudger) [{"id":"technician-face","required":true,"visible":true,"inFrame":true,"distanceToPointM":3.4796629825290695,"detail":"Critical point is in frame with a clear camera line of sight."},{"id":"working-hand","required":true,"visible":true,"inFrame":true,"distanceToPointM":3.2700321853156358,"detail":"Critical point is in frame with a clear camera line of sight."},{"id":"spudger-tip","required":true,"visible":true,"inFrame":true,"distanceToPointM":3.354745378072811,"detail":"Critical point is in frame with a clear camera line of sight."},{"id":"battery-target","required":true,"visible":true,"inFrame":true,"distanceToPointM":3.3369222553512996,"detail":"Critical point is in frame with a clear camera line of sight."}]", source: http://localhost:3000/bundle.js (82224)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/005517.606:INFO:CONSOLE:89111] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Setting videoEnabled to true and audioEnabled to false" handle was cleared after 0ms", source: http://localhost:3000/bundle.js (89111)[39m
+Rendered 0/1
+Rendered 0/1
+[40m chrome [49m [31m[1224/005517.607:INFO:CONSOLE:89111] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Setting the current frame to 108" handle was cleared after 0ms", source: http://localhost:3000/bundle.js (89111)[39m
+Rendered 1/1
+[34m○                    production_v227\qa\diagnostic_stills\diag_f108.png[39m
+[90mCleaning up...[39m
+[90mCleanup job "Close server" done[39m
+[90mCleanup job "Cleanup bundle" done[39m
+[90mCleanup job "Close browser" done[39m
+[90mCleanup done in 7ms[39m
+=== FRAME 148 ===
+[90mRemotion root directory:[39m [90mC:\Users\Ali\Desktop\3D_Models\Ai Animation 2\zack d films\vault-short[39m
+[90mNo config file loaded.[39m
+[90mChecking if[39m [90mproduction_v227\tmp_bundle[39m [90mis the entry file[39m
+[90m[90mEntry point = C:\Users\Ali\Desktop\3D_Models\Ai Animation 2\zack d films\vault-short\production_v227\tmp_bundle (argument passed - found in cwd)[39m[90m[39m
+[90mEnsuring browser executable[39m
+Getting composition
+[90mCreated directory for temporary files[39m [90mC:\Users\Ali\AppData\Local\Temp\remotion-v4.0.549-assetsjfb9omopbl[39m
+[90mEnsured browser is available.[39m
+[40m openBrowser() [49m [90mOpening browser: gl = angle, executable = C:\Users\Ali\Desktop\3D_Models\Ai Animation 2\zack d films\vault-short\node_modules\.remotion\chrome-headless-shell\158.0.8127.2-remotion-v3\win64\chrome-headless-shell-win64\chrome-headless-shell.exe, enableMultiProcessOnLinux = true[39m
+[90mAvailable memory: 4916.13 MiB (os.freemem())[39m
+[90mAvailable memory: 4821.67 MiB (os.freemem())[39m
+[40m chrome [49m [31m[1224/005523.618:INFO:CONSOLE:89111] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Loading root component - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 1ms", source: http://localhost:3000/bundle.js (89111)[39m
+[40m Tab 0, delayRender() [49m [90m[90m"Loading root component - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 1ms[39m[90m[39m
+[40m Tab 0, delayRender() [49m [90m[90m"Waiting for root component to load - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 3ms[39m[90m[39m
+[40m chrome [49m [31m[1224/005523.645:INFO:CONSOLE:89111] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Waiting for root component to load - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 3ms", source: http://localhost:3000/bundle.js (89111)[39m
+[40m selectComposition() [49m [90mRunning calculateMetadata()...[39m
+[40m chrome [49m [31m[1224/005523.664:INFO:CONSOLE:89111] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Running the calculateMetadata() function for composition lithium-battery-proof-v227" handle was cleared after 0ms", source: http://localhost:3000/bundle.js (89111)[39m
+[40m Tab 0, delayRender() [49m [90m[90m"Running the calculateMetadata() function for composition lithium-battery-proof-v227" handle was cleared after 0ms[39m[90m[39m
+[40m selectComposition() [49m [90mcalculateMetadata() took 3ms[39m
+[90mComposition = lithium-battery-proof-v227 (Passed as argument)[39m
+[90mFormat = png (Out name extension)[39m
+[90mOutput = production_v227\qa\diagnostic_stills\diag_f148.png[39m
+Rendered 0/1
+Rendered 0/1
+[90mAvailable memory: 4788.85 MiB (os.freemem())[39m
+[40m chrome [49m [31m[1224/005523.908:INFO:CONSOLE:89111] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Loading root component - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 1ms", source: http://localhost:3000/bundle.js (89111)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/005523.936:INFO:CONSOLE:89111] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Waiting for root component to load - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 21ms", source: http://localhost:3000/bundle.js (89111)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/005523.984:INFO:CONSOLE:89111] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Waiting for Composition "lithium-battery-proof-v227"" handle was cleared after 50ms", source: http://localhost:3000/bundle.js (89111)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/005525.301:INFO:CONSOLE:81921] "[V227][RigAudit] tech: compatible=true, maxBindPos=17.5330m, maxBindRot=14.81deg, retargetEnabled=false | mentor: compatible=true, maxBindPos=15.2527m, maxBindRot=9.13deg | heights=1.95m/1.77m", source: http://localhost:3000/bundle.js (81921)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/005525.301:INFO:CONSOLE:81962] "[V227][CharacterProductionGate] [{"characterId":"tech_repair","productionReady":false,"blockers":["Commercial-use rights for the variant and all embedded assets have not been cleared."]},{"characterId":"shop_mentor","productionReady":false,"blockers":["Commercial-use rights for the variant and all embedded assets have not been cleared."]}]", source: http://localhost:3000/bundle.js (81962)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/005525.335:INFO:CONSOLE:82023] "[V227][RenderBudget] {"meshCount":230,"instancedMeshCount":0,"instanceCount":0,"triangles":105528,"uniqueTextures":35,"estimatedTextureMemoryMB":71.2,"lightCount":4,"shadowLightCount":1,"issues":[]}", source: http://localhost:3000/bundle.js (82023)[39m
+Rendered 0/1
+Rendered 0/1
+Rendered 0/1
+[40m chrome [49m [31m[1224/005525.336:INFO:CONSOLE:82024] "[V227][WorldEvidence] {"passed":true,"issues":[]}", source: http://localhost:3000/bundle.js (82024)[39m
+[31m[1224/005525.336:INFO:CONSOLE:82025] "[V227][AssetEvidence] {"passed":true,"issues":[]}", source: http://localhost:3000/bundle.js (82025)[39m
+[40m chrome [49m [31m[1224/005525.395:INFO:CONSOLE:82033] "[V227][FittedShots] [{"id":"shot-01-bench-establish","startPos":[-2.124,1.836,8.089],"startTarget":[0.003,0.056,-0.278],"fov":38},{"id":"shot-02-reach-spudger","startPos":[2.318,1.75,-2.741],"startTarget":[0.104,0.917,-0.142],"fov":34},{"id":"shot-03-puncture-insert","startPos":[-0.352,2.469,-1.782],"startTarget":[0.111,0.868,-0.379],"fov":28},{"id":"shot-04-shock-reaction","startPos":[0.67,1.4,-2.108],"startTarget":[0.023,1.189,0.257],"fov":30},{"id":"shot-05-workshop-context","startPos":[0.002,1.682,6.902],"startTarget":[-0.362,0.107,-0.356],"fov":38}]", source: http://localhost:3000/bundle.js (82033)[39m
+Rendered 0/1
+Rendered 0/1
+[40m chrome [49m [31m[1224/005525.395:INFO:CONSOLE:89111] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Loading LithiumBatteryProof v2.2.7 studio assets" handle was cleared after 1453ms", source: http://localhost:3000/bundle.js (89111)[39m
+[40m chrome [49m [31m[1224/005525.400:INFO:CONSOLE:82173] "[V227][PortraitSafeFrame] f148 (shot-03-puncture-insert): insideSafe=true offending=0 overflow={"l":0,"r":0,"b":0,"t":0}", source: http://localhost:3000/bundle.js (82173)[39m
+Rendered 0/1
+Rendered 0/1
+[40m chrome [49m [31m[1224/005525.401:INFO:CONSOLE:82186] "[V227][CompositionAudit] f148 (shot-03-puncture-insert) profile=macro passed=true metrics={"left":-0.8040962320942141,"right":0.8221272686157306,"bottom":-0.22019138782598452,"top":0.6850360069138111,"widthFill":0.8131117503549723,"heightFill":0.45261369736989776,"centerX":0.009015518260758248,"centerY":0.23242230954391327,"headroom":0.15748199654309447,"bottomMargin":0.38990430608700777,"offscreenCornerCount":0} issues=[]", source: http://localhost:3000/bundle.js (82186)[39m
+[40m chrome [49m [31m[1224/005525.403:INFO:CONSOLE:82224] "[V227][CriticalVisibility] f148 (shot-03-puncture-insert) [{"id":"working-hand","required":true,"visible":true,"inFrame":true,"distanceToPointM":2.1792722463630496,"detail":"Critical point is in frame with a clear camera line of sight."},{"id":"spudger-tip","required":true,"visible":true,"inFrame":true,"distanceToPointM":2.178195081951266,"detail":"Critical point is in frame with a clear camera line of sight."},{"id":"battery-target","required":true,"visible":true,"inFrame":true,"distanceToPointM":2.175140445850159,"detail":"Critical point is in frame with a clear camera line of sight."}]", source: http://localhost:3000/bundle.js (82224)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/005531.382:INFO:CONSOLE:89111] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Setting videoEnabled to true and audioEnabled to false" handle was cleared after 0ms", source: http://localhost:3000/bundle.js (89111)[39m
+Rendered 0/1
+Rendered 0/1
+[40m chrome [49m [31m[1224/005531.382:INFO:CONSOLE:89111] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Setting the current frame to 148" handle was cleared after 0ms", source: http://localhost:3000/bundle.js (89111)[39m
+Rendered 1/1
+[34m○                    production_v227\qa\diagnostic_stills\diag_f148.png[39m
+[90mCleaning up...[39m
+[90mCleanup job "Close server" done[39m
+[90mCleanup job "Cleanup bundle" done[39m
+[90mCleanup job "Close browser" done[39m
+[90mCleanup done in 7ms[39m
+=== FRAME 156 ===
+[90mRemotion root directory:[39m [90mC:\Users\Ali\Desktop\3D_Models\Ai Animation 2\zack d films\vault-short[39m
+[90mNo config file loaded.[39m
+[90mChecking if[39m [90mproduction_v227\tmp_bundle[39m [90mis the entry file[39m
+[90m[90mEntry point = C:\Users\Ali\Desktop\3D_Models\Ai Animation 2\zack d films\vault-short\production_v227\tmp_bundle (argument passed - found in cwd)[39m[90m[39m
+[90mEnsuring browser executable[39m
+Getting composition
+[90mCreated directory for temporary files[39m [90mC:\Users\Ali\AppData\Local\Temp\remotion-v4.0.549-assets1tf17kmwf0[39m
+[90mEnsured browser is available.[39m
+[40m openBrowser() [49m [90mOpening browser: gl = angle, executable = C:\Users\Ali\Desktop\3D_Models\Ai Animation 2\zack d films\vault-short\node_modules\.remotion\chrome-headless-shell\158.0.8127.2-remotion-v3\win64\chrome-headless-shell-win64\chrome-headless-shell.exe, enableMultiProcessOnLinux = true[39m
+[90mAvailable memory: 4937.39 MiB (os.freemem())[39m
+[90mAvailable memory: 4830.58 MiB (os.freemem())[39m
+[40m chrome [49m [31m[1224/005537.502:INFO:CONSOLE:89111] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Loading root component - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 0ms", source: http://localhost:3000/bundle.js (89111)[39m
+[40m Tab 0, delayRender() [49m [90m[90m"Loading root component - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 0ms[39m[90m[39m
+[40m Tab 0, delayRender() [49m [90m[90m"Waiting for root component to load - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 4ms[39m[90m[39m
+[40m chrome [49m [31m[1224/005537.547:INFO:CONSOLE:89111] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Waiting for root component to load - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 4ms", source: http://localhost:3000/bundle.js (89111)[39m
+[40m selectComposition() [49m [90mRunning calculateMetadata()...[39m
+[40m chrome [49m [31m[1224/005537.568:INFO:CONSOLE:89111] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Running the calculateMetadata() function for composition lithium-battery-proof-v227" handle was cleared after 0ms", source: http://localhost:3000/bundle.js (89111)[39m
+[40m Tab 0, delayRender() [49m [90m[90m"Running the calculateMetadata() function for composition lithium-battery-proof-v227" handle was cleared after 0ms[39m[90m[39m
+[40m selectComposition() [49m [90mcalculateMetadata() took 5ms[39m
+[90mComposition = lithium-battery-proof-v227 (Passed as argument)[39m
+[90mFormat = png (Out name extension)[39m
+[90mOutput = production_v227\qa\diagnostic_stills\diag_f156.png[39m
+Rendered 0/1
+Rendered 0/1
+[90mAvailable memory: 4801.05 MiB (os.freemem())[39m
+[40m chrome [49m [31m[1224/005537.819:INFO:CONSOLE:89111] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Loading root component - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 0ms", source: http://localhost:3000/bundle.js (89111)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/005537.843:INFO:CONSOLE:89111] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Waiting for root component to load - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 18ms", source: http://localhost:3000/bundle.js (89111)[39m
+Rendered 0/1
+Rendered 0/1
+[40m chrome [49m [31m[1224/005537.884:INFO:CONSOLE:89111] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Waiting for Composition "lithium-battery-proof-v227"" handle was cleared after 41ms", source: http://localhost:3000/bundle.js (89111)[39m
+[40m chrome [49m [31m[1224/005539.197:INFO:CONSOLE:81921] "[V227][RigAudit] tech: compatible=true, maxBindPos=17.5330m, maxBindRot=14.81deg, retargetEnabled=false | mentor: compatible=true, maxBindPos=15.2527m, maxBindRot=9.13deg | heights=1.95m/1.77m", source: http://localhost:3000/bundle.js (81921)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/005539.198:INFO:CONSOLE:81962] "[V227][CharacterProductionGate] [{"characterId":"tech_repair","productionReady":false,"blockers":["Commercial-use rights for the variant and all embedded assets have not been cleared."]},{"characterId":"shop_mentor","productionReady":false,"blockers":["Commercial-use rights for the variant and all embedded assets have not been cleared."]}]", source: http://localhost:3000/bundle.js (81962)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/005539.230:INFO:CONSOLE:82023] "[V227][RenderBudget] {"meshCount":230,"instancedMeshCount":0,"instanceCount":0,"triangles":105528,"uniqueTextures":35,"estimatedTextureMemoryMB":71.2,"lightCount":4,"shadowLightCount":1,"issues":[]}", source: http://localhost:3000/bundle.js (82023)[39m
+Rendered 0/1
+Rendered 0/1
+Rendered 0/1
+[40m chrome [49m [31m[1224/005539.230:INFO:CONSOLE:82024] "[V227][WorldEvidence] {"passed":true,"issues":[]}", source: http://localhost:3000/bundle.js (82024)[39m
+[31m[1224/005539.230:INFO:CONSOLE:82025] "[V227][AssetEvidence] {"passed":true,"issues":[]}", source: http://localhost:3000/bundle.js (82025)[39m
+[40m chrome [49m [31m[1224/005539.292:INFO:CONSOLE:82033] "[V227][FittedShots] [{"id":"shot-01-bench-establish","startPos":[-2.124,1.836,8.089],"startTarget":[0.003,0.056,-0.278],"fov":38},{"id":"shot-02-reach-spudger","startPos":[2.318,1.75,-2.741],"startTarget":[0.104,0.917,-0.142],"fov":34},{"id":"shot-03-puncture-insert","startPos":[-0.352,2.469,-1.782],"startTarget":[0.111,0.868,-0.379],"fov":28},{"id":"shot-04-shock-reaction","startPos":[0.67,1.4,-2.108],"startTarget":[0.023,1.189,0.257],"fov":30},{"id":"shot-05-workshop-context","startPos":[0.002,1.682,6.902],"startTarget":[-0.362,0.107,-0.356],"fov":38}]", source: http://localhost:3000/bundle.js (82033)[39m
+Rendered 0/1
+Rendered 0/1
+[40m chrome [49m [31m[1224/005539.292:INFO:CONSOLE:89111] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Loading LithiumBatteryProof v2.2.7 studio assets" handle was cleared after 1444ms", source: http://localhost:3000/bundle.js (89111)[39m
+[40m chrome [49m [31m[1224/005539.301:INFO:CONSOLE:82095] "[V227][GripAudit] f156: passed=true posErr=0.0000m angErr=0.00deg", source: http://localhost:3000/bundle.js (82095)[39m
+Rendered 0/1
+Rendered 0/1
+[40m chrome [49m [31m[1224/005539.301:INFO:CONSOLE:82102] "[V227][TipToPunctureTarget] f156: tipWorld=[0.030,0.898,-0.326] targetWorld=[0.030,0.898,-0.326] dist=0.0000m", source: http://localhost:3000/bundle.js (82102)[39m
+[31m[1224/005539.301:INFO:CONSOLE:82115] "[V227][PropPointAudit] f156: passed=true error=0.0000m target=[0.030,0.898,-0.326] actual=[0.030,0.898,-0.326]", source: http://localhost:3000/bundle.js (82115)[39m
+[31m[1224/005539.301:INFO:CONSOLE:82120] "[V227][HandIKAudit] f156: solverResidual=0.0000m postFloorHandErr=0.0000m floorCorrY=0.0233m", source: http://localhost:3000/bundle.js (82120)[39m
+Rendered 0/1
+Rendered 0/1
+Rendered 0/1
+[40m chrome [49m [31m[1224/005539.302:INFO:CONSOLE:82173] "[V227][PortraitSafeFrame] f156 (shot-03-puncture-insert): insideSafe=true offending=0 overflow={"l":0,"r":0,"b":0,"t":0}", source: http://localhost:3000/bundle.js (82173)[39m
+[40m chrome [49m [31m[1224/005539.303:INFO:CONSOLE:82186] "[V227][CompositionAudit] f156 (shot-03-puncture-insert) profile=macro passed=true metrics={"left":-0.7588093952853204,"right":0.7960070064886191,"bottom":-0.2126847142025113,"top":0.6569501894929206,"widthFill":0.7774082008869698,"heightFill":0.434817451847716,"centerX":0.018598805601649337,"centerY":0.22213273764520464,"headroom":0.1715249052535397,"bottomMargin":0.39365764289874433,"offscreenCornerCount":0} issues=[]", source: http://localhost:3000/bundle.js (82186)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/005539.305:INFO:CONSOLE:82224] "[V227][CriticalVisibility] f156 (shot-03-puncture-insert) [{"id":"working-hand","required":true,"visible":true,"inFrame":true,"distanceToPointM":2.1734794005916873,"detail":"Critical point is in frame with a clear camera line of sight."},{"id":"spudger-tip","required":true,"visible":true,"inFrame":true,"distanceToPointM":2.173559255324009,"detail":"Critical point is in frame with a clear camera line of sight."},{"id":"battery-target","required":true,"visible":true,"inFrame":true,"distanceToPointM":2.1735593190904994,"detail":"Critical point is in frame with a clear camera line of sight."}]", source: http://localhost:3000/bundle.js (82224)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/005545.301:INFO:CONSOLE:89111] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Setting videoEnabled to true and audioEnabled to false" handle was cleared after 1ms", source: http://localhost:3000/bundle.js (89111)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/005545.301:INFO:CONSOLE:89111] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Setting the current frame to 156" handle was cleared after 0ms", source: http://localhost:3000/bundle.js (89111)[39m
+Rendered 0/1
+Rendered 1/1
+[34m○                    production_v227\qa\diagnostic_stills\diag_f156.png[39m
+[90mCleaning up...[39m
+[90mCleanup job "Close server" done[39m
+[90mCleanup job "Cleanup bundle" done[39m
+[90mCleanup job "Close browser" done[39m
+[90mCleanup done in 8ms[39m
+=== FRAME 178 ===
+[90mRemotion root directory:[39m [90mC:\Users\Ali\Desktop\3D_Models\Ai Animation 2\zack d films\vault-short[39m
+[90mNo config file loaded.[39m
+[90mChecking if[39m [90mproduction_v227\tmp_bundle[39m [90mis the entry file[39m
+[90m[90mEntry point = C:\Users\Ali\Desktop\3D_Models\Ai Animation 2\zack d films\vault-short\production_v227\tmp_bundle (argument passed - found in cwd)[39m[90m[39m
+[90mEnsuring browser executable[39m
+Getting composition
+[90mCreated directory for temporary files[39m [90mC:\Users\Ali\AppData\Local\Temp\remotion-v4.0.549-assets05dasv5e3u[39m
+[90mEnsured browser is available.[39m
+[40m openBrowser() [49m [90mOpening browser: gl = angle, executable = C:\Users\Ali\Desktop\3D_Models\Ai Animation 2\zack d films\vault-short\node_modules\.remotion\chrome-headless-shell\158.0.8127.2-remotion-v3\win64\chrome-headless-shell-win64\chrome-headless-shell.exe, enableMultiProcessOnLinux = true[39m
+[90mAvailable memory: 4930.45 MiB (os.freemem())[39m
+[90mAvailable memory: 4830.34 MiB (os.freemem())[39m
+[40m chrome [49m [31m[1224/005551.297:INFO:CONSOLE:89111] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Loading root component - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 1ms", source: http://localhost:3000/bundle.js (89111)[39m
+[40m Tab 0, delayRender() [49m [90m[90m"Loading root component - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 1ms[39m[90m[39m
+[40m Tab 0, delayRender() [49m [90m[90m"Waiting for root component to load - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 2ms[39m[90m[39m
+[40m chrome [49m [31m[1224/005551.324:INFO:CONSOLE:89111] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Waiting for root component to load - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 2ms", source: http://localhost:3000/bundle.js (89111)[39m
+[40m selectComposition() [49m [90mRunning calculateMetadata()...[39m
+[40m chrome [49m [31m[1224/005551.342:INFO:CONSOLE:89111] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Running the calculateMetadata() function for composition lithium-battery-proof-v227" handle was cleared after 0ms", source: http://localhost:3000/bundle.js (89111)[39m
+[40m Tab 0, delayRender() [49m [90m[90m"Running the calculateMetadata() function for composition lithium-battery-proof-v227" handle was cleared after 0ms[39m[90m[39m
+[40m selectComposition() [49m [90mcalculateMetadata() took 4ms[39m
+[90mComposition = lithium-battery-proof-v227 (Passed as argument)[39m
+[90mFormat = png (Out name extension)[39m
+[90mOutput = production_v227\qa\diagnostic_stills\diag_f178.png[39m
+Rendered 0/1
+Rendered 0/1
+[90mAvailable memory: 4802.35 MiB (os.freemem())[39m
+[40m chrome [49m [31m[1224/005551.581:INFO:CONSOLE:89111] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Loading root component - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 0ms", source: http://localhost:3000/bundle.js (89111)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/005551.605:INFO:CONSOLE:89111] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Waiting for root component to load - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 18ms", source: http://localhost:3000/bundle.js (89111)[39m
+Rendered 0/1
+Rendered 0/1
+[40m chrome [49m [31m[1224/005551.643:INFO:CONSOLE:89111] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Waiting for Composition "lithium-battery-proof-v227"" handle was cleared after 41ms", source: http://localhost:3000/bundle.js (89111)[39m
+[40m chrome [49m [31m[1224/005553.010:INFO:CONSOLE:81921] "[V227][RigAudit] tech: compatible=true, maxBindPos=17.5330m, maxBindRot=14.81deg, retargetEnabled=false | mentor: compatible=true, maxBindPos=15.2527m, maxBindRot=9.13deg | heights=1.95m/1.77m", source: http://localhost:3000/bundle.js (81921)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/005553.010:INFO:CONSOLE:81962] "[V227][CharacterProductionGate] [{"characterId":"tech_repair","productionReady":false,"blockers":["Commercial-use rights for the variant and all embedded assets have not been cleared."]},{"characterId":"shop_mentor","productionReady":false,"blockers":["Commercial-use rights for the variant and all embedded assets have not been cleared."]}]", source: http://localhost:3000/bundle.js (81962)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/005553.043:INFO:CONSOLE:82023] "[V227][RenderBudget] {"meshCount":230,"instancedMeshCount":0,"instanceCount":0,"triangles":105528,"uniqueTextures":35,"estimatedTextureMemoryMB":71.2,"lightCount":4,"shadowLightCount":1,"issues":[]}", source: http://localhost:3000/bundle.js (82023)[39m
+Rendered 0/1
+Rendered 0/1
+Rendered 0/1
+[40m chrome [49m [31m[1224/005553.043:INFO:CONSOLE:82024] "[V227][WorldEvidence] {"passed":true,"issues":[]}", source: http://localhost:3000/bundle.js (82024)[39m
+[31m[1224/005553.043:INFO:CONSOLE:82025] "[V227][AssetEvidence] {"passed":true,"issues":[]}", source: http://localhost:3000/bundle.js (82025)[39m
+[40m chrome [49m [31m[1224/005553.108:INFO:CONSOLE:82033] "[V227][FittedShots] [{"id":"shot-01-bench-establish","startPos":[-2.124,1.836,8.089],"startTarget":[0.003,0.056,-0.278],"fov":38},{"id":"shot-02-reach-spudger","startPos":[2.318,1.75,-2.741],"startTarget":[0.104,0.917,-0.142],"fov":34},{"id":"shot-03-puncture-insert","startPos":[-0.352,2.469,-1.782],"startTarget":[0.111,0.868,-0.379],"fov":28},{"id":"shot-04-shock-reaction","startPos":[0.67,1.4,-2.108],"startTarget":[0.023,1.189,0.257],"fov":30},{"id":"shot-05-workshop-context","startPos":[0.002,1.682,6.902],"startTarget":[-0.362,0.107,-0.356],"fov":38}]", source: http://localhost:3000/bundle.js (82033)[39m
+Rendered 0/1
+Rendered 0/1
+[40m chrome [49m [31m[1224/005553.108:INFO:CONSOLE:89111] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Loading LithiumBatteryProof v2.2.7 studio assets" handle was cleared after 1497ms", source: http://localhost:3000/bundle.js (89111)[39m
+[40m chrome [49m [31m[1224/005553.116:INFO:CONSOLE:82173] "[V227][PortraitSafeFrame] f178 (shot-04-shock-reaction): insideSafe=true offending=0 overflow={"l":0,"r":0,"b":0,"t":0}", source: http://localhost:3000/bundle.js (82173)[39m
+Rendered 0/1
+Rendered 0/1
+[40m chrome [49m [31m[1224/005553.117:INFO:CONSOLE:82186] "[V227][CompositionAudit] f178 (shot-04-shock-reaction) profile=closeup passed=true metrics={"left":-0.7903354230013726,"right":0.7940143682409431,"bottom":-0.42866138228276274,"top":0.8018832739927005,"widthFill":0.7921748956211578,"heightFill":0.6152723281377317,"centerX":0.0018394726197852318,"centerY":0.1866109458549689,"headroom":0.09905836300364973,"bottomMargin":0.28566930885861863,"offscreenCornerCount":0} issues=[]", source: http://localhost:3000/bundle.js (82186)[39m
+[40m chrome [49m [31m[1224/005553.118:INFO:CONSOLE:82224] "[V227][CriticalVisibility] f178 (shot-04-shock-reaction) [{"id":"technician-face","required":true,"visible":true,"inFrame":true,"distanceToPointM":2.456794740122378,"detail":"Critical point is in frame with a clear camera line of sight."}]", source: http://localhost:3000/bundle.js (82224)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/005559.296:INFO:CONSOLE:89111] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Setting videoEnabled to true and audioEnabled to false" handle was cleared after 0ms", source: http://localhost:3000/bundle.js (89111)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/005559.296:INFO:CONSOLE:89111] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Setting the current frame to 178" handle was cleared after 0ms", source: http://localhost:3000/bundle.js (89111)[39m
+Rendered 0/1
+Rendered 1/1
+[34m○                    production_v227\qa\diagnostic_stills\diag_f178.png[39m
+[90mCleaning up...[39m
+[90mCleanup job "Close server" done[39m
+[90mCleanup job "Cleanup bundle" done[39m
+[90mCleanup job "Close browser" done[39m
+[90mCleanup done in 6ms[39m
+=== FRAME 224 ===
+[90mRemotion root directory:[39m [90mC:\Users\Ali\Desktop\3D_Models\Ai Animation 2\zack d films\vault-short[39m
+[90mNo config file loaded.[39m
+[90mChecking if[39m [90mproduction_v227\tmp_bundle[39m [90mis the entry file[39m
+[90m[90mEntry point = C:\Users\Ali\Desktop\3D_Models\Ai Animation 2\zack d films\vault-short\production_v227\tmp_bundle (argument passed - found in cwd)[39m[90m[39m
+[90mEnsuring browser executable[39m
+Getting composition
+[90mCreated directory for temporary files[39m [90mC:\Users\Ali\AppData\Local\Temp\remotion-v4.0.549-assetsxe0zdy6nkn[39m
+[90mEnsured browser is available.[39m
+[40m openBrowser() [49m [90mOpening browser: gl = angle, executable = C:\Users\Ali\Desktop\3D_Models\Ai Animation 2\zack d films\vault-short\node_modules\.remotion\chrome-headless-shell\158.0.8127.2-remotion-v3\win64\chrome-headless-shell-win64\chrome-headless-shell.exe, enableMultiProcessOnLinux = true[39m
+[90mAvailable memory: 4909.79 MiB (os.freemem())[39m
+[90mAvailable memory: 4808.23 MiB (os.freemem())[39m
+[40m chrome [49m [31m[1224/005605.565:INFO:CONSOLE:89111] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Loading root component - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 0ms", source: http://localhost:3000/bundle.js (89111)[39m
+[40m Tab 0, delayRender() [49m [90m[90m"Loading root component - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 0ms[39m[90m[39m
+[40m Tab 0, delayRender() [49m [90m[90m"Waiting for root component to load - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 3ms[39m[90m[39m
+[40m chrome [49m [31m[1224/005605.599:INFO:CONSOLE:89111] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Waiting for root component to load - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 3ms", source: http://localhost:3000/bundle.js (89111)[39m
+[40m selectComposition() [49m [90mRunning calculateMetadata()...[39m
+[40m chrome [49m [31m[1224/005605.618:INFO:CONSOLE:89111] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Running the calculateMetadata() function for composition lithium-battery-proof-v227" handle was cleared after 0ms", source: http://localhost:3000/bundle.js (89111)[39m
+[40m Tab 0, delayRender() [49m [90m[90m"Running the calculateMetadata() function for composition lithium-battery-proof-v227" handle was cleared after 0ms[39m[90m[39m
+[40m selectComposition() [49m [90mcalculateMetadata() took 4ms[39m
+[90mComposition = lithium-battery-proof-v227 (Passed as argument)[39m
+[90mFormat = png (Out name extension)[39m
+[90mOutput = production_v227\qa\diagnostic_stills\diag_f224.png[39m
+Rendered 0/1
+Rendered 0/1
+[90mAvailable memory: 4788.43 MiB (os.freemem())[39m
+[40m chrome [49m [31m[1224/005605.860:INFO:CONSOLE:89111] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Loading root component - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 1ms", source: http://localhost:3000/bundle.js (89111)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/005605.883:INFO:CONSOLE:89111] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Waiting for root component to load - See https://remotion.dev/docs/troubleshooting/loading-root-component if you experience a timeout" handle was cleared after 17ms", source: http://localhost:3000/bundle.js (89111)[39m
+Rendered 0/1
+Rendered 0/1
+[40m chrome [49m [31m[1224/005605.924:INFO:CONSOLE:89111] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Waiting for Composition "lithium-battery-proof-v227"" handle was cleared after 42ms", source: http://localhost:3000/bundle.js (89111)[39m
+[40m chrome [49m [31m[1224/005607.313:INFO:CONSOLE:81921] "[V227][RigAudit] tech: compatible=true, maxBindPos=17.5330m, maxBindRot=14.81deg, retargetEnabled=false | mentor: compatible=true, maxBindPos=15.2527m, maxBindRot=9.13deg | heights=1.95m/1.77m", source: http://localhost:3000/bundle.js (81921)[39m
+Rendered 0/1
+Rendered 0/1
+[40m chrome [49m [31m[1224/005607.313:INFO:CONSOLE:81962] "[V227][CharacterProductionGate] [{"characterId":"tech_repair","productionReady":false,"blockers":["Commercial-use rights for the variant and all embedded assets have not been cleared."]},{"characterId":"shop_mentor","productionReady":false,"blockers":["Commercial-use rights for the variant and all embedded assets have not been cleared."]}]", source: http://localhost:3000/bundle.js (81962)[39m
+[40m chrome [49m [31m[1224/005607.348:INFO:CONSOLE:82023] "[V227][RenderBudget] {"meshCount":230,"instancedMeshCount":0,"instanceCount":0,"triangles":105528,"uniqueTextures":35,"estimatedTextureMemoryMB":71.2,"lightCount":4,"shadowLightCount":1,"issues":[]}", source: http://localhost:3000/bundle.js (82023)[39m
+Rendered 0/1
+Rendered 0/1
+Rendered 0/1
+[40m chrome [49m [31m[1224/005607.348:INFO:CONSOLE:82024] "[V227][WorldEvidence] {"passed":true,"issues":[]}", source: http://localhost:3000/bundle.js (82024)[39m
+[31m[1224/005607.348:INFO:CONSOLE:82025] "[V227][AssetEvidence] {"passed":true,"issues":[]}", source: http://localhost:3000/bundle.js (82025)[39m
+[40m chrome [49m [31m[1224/005607.432:INFO:CONSOLE:82033] "[V227][FittedShots] [{"id":"shot-01-bench-establish","startPos":[-2.124,1.836,8.089],"startTarget":[0.003,0.056,-0.278],"fov":38},{"id":"shot-02-reach-spudger","startPos":[2.318,1.75,-2.741],"startTarget":[0.104,0.917,-0.142],"fov":34},{"id":"shot-03-puncture-insert","startPos":[-0.352,2.469,-1.782],"startTarget":[0.111,0.868,-0.379],"fov":28},{"id":"shot-04-shock-reaction","startPos":[0.67,1.4,-2.108],"startTarget":[0.023,1.189,0.257],"fov":30},{"id":"shot-05-workshop-context","startPos":[0.002,1.682,6.902],"startTarget":[-0.362,0.107,-0.356],"fov":38}]", source: http://localhost:3000/bundle.js (82033)[39m
+Rendered 0/1
+Rendered 0/1
+[40m chrome [49m [31m[1224/005607.432:INFO:CONSOLE:89111] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Loading LithiumBatteryProof v2.2.7 studio assets" handle was cleared after 1543ms", source: http://localhost:3000/bundle.js (89111)[39m
+[40m chrome [49m [31m[1224/005607.440:INFO:CONSOLE:82173] "[V227][PortraitSafeFrame] f224 (shot-05-workshop-context): insideSafe=true offending=0 overflow={"l":0,"r":0,"b":0,"t":0}", source: http://localhost:3000/bundle.js (82173)[39m
+Rendered 0/1
+Rendered 0/1
+[40m chrome [49m [31m[1224/005607.441:INFO:CONSOLE:82186] "[V227][CompositionAudit] f224 (shot-05-workshop-context) profile=wide passed=true metrics={"left":-0.8121898408768625,"right":0.8254113506435846,"bottom":-0.20380058798798456,"top":0.6256941083109939,"widthFill":0.8188005957602236,"heightFill":0.4147473481494892,"centerX":0.0066107548833610474,"centerY":0.21094676016150468,"headroom":0.18715294584450304,"bottomMargin":0.39809970600600775,"offscreenCornerCount":0} issues=[]", source: http://localhost:3000/bundle.js (82186)[39m
+[40m chrome [49m [31m[1224/005607.442:INFO:CONSOLE:82191] "[V227][SoleSurfaceAudit] f224 tech={"available":true,"passed":true,"minSoleY":4.44759583329013e-10,"floorY":0,"penetrationM":0,"floatM":4.44759583329013e-10,"maxPenetrationM":0.005,"maxFloatM":0.045,"detail":"Shoe sole is within tolerance (penetration 0.0000m, float 0.0000m)."} mentor={"available":true,"passed":true,"minSoleY":4.87985214736586e-10,"floorY":0,"penetrationM":0,"floatM":4.87985214736586e-10,"maxPenetrationM":0.005,"maxFloatM":0.045,"detail":"Shoe sole is within tolerance (penetration 0.0000m, float 0.0000m)."}", source: http://localhost:3000/bundle.js (82191)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/005607.445:INFO:CONSOLE:82224] "[V227][CriticalVisibility] f224 (shot-05-workshop-context) [{"id":"technician-head","required":true,"visible":true,"inFrame":true,"distanceToPointM":6.321139634800278,"detail":"Critical point is in frame with a clear camera line of sight."},{"id":"supervisor-head","required":true,"visible":true,"inFrame":true,"distanceToPointM":8.454088379086565,"detail":"Critical point is in frame with a clear camera line of sight."},{"id":"battery-target","required":true,"visible":true,"inFrame":true,"distanceToPointM":7.435654825201004,"detail":"Critical point is in frame with a clear camera line of sight."}]", source: http://localhost:3000/bundle.js (82224)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/005613.962:INFO:CONSOLE:89111] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Setting videoEnabled to true and audioEnabled to false" handle was cleared after 0ms", source: http://localhost:3000/bundle.js (89111)[39m
+Rendered 0/1
+[40m chrome [49m [31m[1224/005613.962:INFO:CONSOLE:89111] "Symbol(__remotion_tag_delayRender()) Symbol(__remotion_level_verbose) "Setting the current frame to 224" handle was cleared after 0ms", source: http://localhost:3000/bundle.js (89111)[39m
+Rendered 0/1
+Rendered 1/1
+[34m○                    production_v227\qa\diagnostic_stills\diag_f224.png[39m
+[90mCleaning up...[39m
+[90mCleanup job "Close server" done[39m
+[90mCleanup job "Cleanup bundle" done[39m
+[90mCleanup job "Close browser" done[39m
+[90mCleanup done in 7ms[39m

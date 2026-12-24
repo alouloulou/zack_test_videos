@@ -1,0 +1,593 @@
+
+=== python scripts/validate_suite.py ===
+OK: 8 runtime/integration contracts present; malformed grip/orientation data guarded; preserved v2.2.6 contracts and v2.2.7 package version consistent.
+NOTE: Static contract check only; it does not replace target-project TypeScript typecheck, runtime retarget validation or a Remotion render.
+PASS: 250 inverse-transform cases; max round-trip error 2.483e-16m
+PASS: 7 source contracts for target contact, spine pitch and blocking IK reach
+NOTE: This validates transform mathematics and source wiring only; target-project tsc and rendered contact still require Antigravity.
+PASS: composition occupancy/headroom/occlusion gates, character production gate, NLA/floor/hand-order fixes and unapproved-by-default character manifest are present.
+NOTE: static source checks only; Antigravity must run target-project TypeScript, actual camera audits and rendered visual review.
+OK: production-blueprint.template.json — 1 world(s), 2 assets, 2 beats, 4 shots, 1 references; all references, frames, IDs and quality evidence are coherent.
+PASS: provider-neutral 16-skill system, 17 runtime modules, deterministic terrain/scatter, procedural PBR maps, forest/railway templates, Blender audit/export helper, cross-genre blueprint and quality matrix.
+NOTE: static source contracts only; this does not prove rendered quality, Blender garment deformation, target-project semantic TypeScript or final Remotion playback.
+OK: 16 sub-skills, 4 schemas, 21 templates, 17 runtime modules, 8 character GLBs, 52-joint rig compatibility, 27 synchronized mocap clips, Blender audit/export helper, cross-genre blueprints, local imports, story manifest, video QA and regression validators.
+=== python scripts/validate_v227_system.py ===
+PASS: provider-neutral 16-skill system, 17 runtime modules, deterministic terrain/scatter, procedural PBR maps, forest/railway templates, Blender audit/export helper, cross-genre blueprint and quality matrix.
+NOTE: static source contracts only; this does not prove rendered quality, Blender garment deformation, target-project semantic TypeScript or final Remotion playback.
+=== python scripts/validate_production_blueprint.py examples/production-blueprint.template.json ===
+OK: production-blueprint.template.json — 1 world(s), 2 assets, 2 beats, 4 shots, 1 references; all references, frames, IDs and quality evidence are coherent.
+=== python scripts/validate_story_manifest.py examples/story-manifest.json ===
+OK: examples\story-manifest.json — 2 beats, 2 shots, 240 frames @ 30 fps
+=== python scripts/audit_character_pack.py --root . ===
+{
+  "version": "2.2",
+  "characterCount": 8,
+  "totalCharacterBytes": 8322228,
+  "sharedJointCount": 52,
+  "mocapTrackTargetCount": 52,
+  "mocapClipCount": 27,
+  "mocapClipNames": [
+    "Idle_Loop",
+    "Idle_Talking_Loop",
+    "Idle_Torch_Loop",
+    "Walk_Loop",
+    "Walk_Formal_Loop",
+    "Jog_Fwd_Loop",
+    "Sprint_Loop",
+    "Crouch_Idle_Loop",
+    "Crouch_Fwd_Loop",
+    "Fixing_Kneeling",
+    "Interact",
+    "PickUp_Table",
+    "Push_Loop",
+    "Sitting_Enter",
+    "Sitting_Idle_Loop",
+    "Sitting_Talking_Loop",
+    "Sitting_Exit",
+    "Driving_Loop",
+    "Hit_Chest",
+    "Hit_Head",
+    "Death01",
+    "Jump_Start",
+    "Jump_Loop",
+    "Jump_Land",
+    "Roll",
+    "Punch_Jab",
+    "Idle_Relaxed_Loop"
+  ],
+  "characters": [
+    {
+      "id": "male_exec_suit",
+      "file": "male_exec_suit.glb",
+      "sizeBytes": 864600,
+      "jointCount": 52,
+      "jointOrderMatches": true,
+      "meshNames": [
+        "base",
+        "eyebrow002",
+        "high-poly",
+        "male_elegantsuit01",
+        "shoes02",
+        "short02",
+        "teeth_base"
+      ],
+      "materialNames": [
+        "Human.body",
+        "Human.eyebrow002",
+        "Human.high-poly",
+        "Human.male_elegantsuit01",
+        "Human.shoes02",
+        "Human.short02",
+        "Human.teeth_base"
+      ],
+      "imageNames": [
+        "middleage_lightskinned_male_diffuse",
+        "eyebrow002",
+        "brown_eye",
+        "male_elegantsuit01_diffuse",
+        "shoes02_diffuse",
+        "short02_diffuse",
+        "teeth"
+      ],
+      "morphTargetCount": 21,
+      "morphTargets": [
+        "browDownLeft",
+        "browDownRight",
+        "browInnerUp",
+        "browOuterUpLeft",
+        "browOuterUpRight",
+        "eyeBlinkLeft",
+        "eyeBlinkRight",
+        "eyeSquintLeft",
+        "eyeSquintRight",
+        "eyeWideLeft",
+        "eyeWideRight",
+        "jawOpen",
+        "mouthFrownLeft",
+        "mouthFrownRight",
+        "mouthFunnel",
+        "mouthPressLeft",
+        "mouthPressRight",
+        "mouthSmileLeft",
+        "mouthSmileRight",
+        "noseSneerLeft",
+        "noseSneerRight"
+      ],
+      "hasStructuralMorphs": false,
+      "structuralMorphTargets": [],
+      "materialCount": 7,
+      "textureImageCount": 7,
+      "animationClipCount": 0
+    },
+    {
+      "id": "male_casual_african",
+      "file": "male_casual_african.glb",
+      "sizeBytes": 1298908,
+      "jointCount": 52,
+      "jointOrderMatches": true,
+      "meshNames": [
+        "base",
+        "eyebrow003",
+        "high-poly",
+        "male_casualsuit03",
+        "shoes01",
+        "short01",
+        "teeth_base"
+      ],
+      "materialNames": [
+        "Human.body",
+        "Human.eyebrow003",
+        "Human.high-poly",
+        "Human.male_casualsuit03",
+        "Human.shoes01",
+        "Human.short01",
+        "Human.teeth_base"
+      ],
+      "imageNames": [
+        "young_darkskinned_male_diffuse",
+        "eyebrow003",
+        "brown_eye",
+        "male_casualsuit03_normal",
+        "male_casualsuit03_diffuse",
+        "shoes01_normal",
+        "shoes01_diffuse",
+        "short01_diffuse",
+        "teeth"
+      ],
+      "morphTargetCount": 21,
+      "morphTargets": [
+        "browDownLeft",
+        "browDownRight",
+        "browInnerUp",
+        "browOuterUpLeft",
+        "browOuterUpRight",
+        "eyeBlinkLeft",
+        "eyeBlinkRight",
+        "eyeSquintLeft",
+        "eyeSquintRight",
+        "eyeWideLeft",
+        "eyeWideRight",
+        "jawOpen",
+        "mouthFrownLeft",
+        "mouthFrownRight",
+        "mouthFunnel",
+        "mouthPressLeft",
+        "mouthPressRight",
+        "mouthSmileLeft",
+        "mouthSmileRight",
+        "noseSneerLeft",
+        "noseSneerRight"
+      ],
+      "hasStructuralMorphs": false,
+      "structuralMorphTargets": [],
+      "materialCount": 7,
+      "textureImageCount": 9,
+      "animationClipCount": 0
+    },
+    {
+      "id": "male_worker_asian",
+      "file": "male_worker_asian.glb",
+      "sizeBytes": 1011648,
+      "jointCount": 52,
+      "jointOrderMatches": true,
+      "meshNames": [
+        "base",
+        "eyebrow005",
+        "high-poly",
+        "male_worksuit01",
+        "shoes04",
+        "short04",
+        "teeth_base"
+      ],
+      "materialNames": [
+        "Human.body",
+        "Human.eyebrow005",
+        "Human.high-poly",
+        "Human.male_worksuit01",
+        "Human.shoes04",
+        "Human.short04",
+        "Human.teeth_base"
+      ],
+      "imageNames": [
+        "middleage_lightskinned_male_diffuse2",
+        "eyebrow005",
+        "brown_eye",
+        "male_worksuit01_normal",
+        "male_worksuit01_diffuse",
+        "shoes04_normal",
+        "shoes04_diffuse",
+        "short04_diffuse",
+        "teeth"
+      ],
+      "morphTargetCount": 21,
+      "morphTargets": [
+        "browDownLeft",
+        "browDownRight",
+        "browInnerUp",
+        "browOuterUpLeft",
+        "browOuterUpRight",
+        "eyeBlinkLeft",
+        "eyeBlinkRight",
+        "eyeSquintLeft",
+        "eyeSquintRight",
+        "eyeWideLeft",
+        "eyeWideRight",
+        "jawOpen",
+        "mouthFrownLeft",
+        "mouthFrownRight",
+        "mouthFunnel",
+        "mouthPressLeft",
+        "mouthPressRight",
+        "mouthSmileLeft",
+        "mouthSmileRight",
+        "noseSneerLeft",
+        "noseSneerRight"
+      ],
+      "hasStructuralMorphs": false,
+      "structuralMorphTargets": [],
+      "materialCount": 7,
+      "textureImageCount": 9,
+      "animationClipCount": 0
+    },
+    {
+      "id": "male_elder_mentor",
+      "file": "male_elder_mentor.glb",
+      "sizeBytes": 1078224,
+      "jointCount": 52,
+      "jointOrderMatches": true,
+      "meshNames": [
+        "base",
+        "eyebrow006",
+        "high-poly",
+        "male_casualsuit05",
+        "shoes03",
+        "short01",
+        "teeth_base"
+      ],
+      "materialNames": [
+        "Human.body",
+        "Human.eyebrow006",
+        "Human.high-poly",
+        "Human.male_casualsuit05",
+        "Human.shoes03",
+        "Human.short01",
+        "Human.teeth_base"
+      ],
+      "imageNames": [
+        "old_lightskinned_male_diffuse",
+        "eyebrow006",
+        "brown_eye",
+        "male_casualsuit05_normal",
+        "male_casualsuit05_diffuse",
+        "shoes03_diffuse",
+        "short01_diffuse",
+        "teeth"
+      ],
+      "morphTargetCount": 21,
+      "morphTargets": [
+        "browDownLeft",
+        "browDownRight",
+        "browInnerUp",
+        "browOuterUpLeft",
+        "browOuterUpRight",
+        "eyeBlinkLeft",
+        "eyeBlinkRight",
+        "eyeSquintLeft",
+        "eyeSquintRight",
+        "eyeWideLeft",
+        "eyeWideRight",
+        "jawOpen",
+        "mouthFrownLeft",
+        "mouthFrownRight",
+        "mouthFunnel",
+        "mouthPressLeft",
+        "mouthPressRight",
+        "mouthSmileLeft",
+        "mouthSmileRight",
+        "noseSneerLeft",
+        "noseSneerRight"
+      ],
+      "hasStructuralMorphs": false,
+      "structuralMorphTargets": [],
+      "materialCount": 7,
+      "textureImageCount": 8,
+      "animationClipCount": 0
+    },
+    {
+      "id": "female_exec_asian",
+      "file": "female_exec_asian.glb",
+      "sizeBytes": 936924,
+      "jointCount": 52,
+      "jointOrderMatches": true,
+      "meshNames": [
+        "base",
+        "bob01",
+        "eyebrow008",
+        "female_elegantsuit01",
+        "high-poly",
+        "shoes05",
+        "teeth_base"
+      ],
+      "materialNames": [
+        "Human.body",
+        "Human.bob01",
+        "Human.eyebrow008",
+        "Human.female_elegantsuit01",
+        "Human.high-poly",
+        "Human.shoes05",
+        "Human.teeth_base"
+      ],
+      "imageNames": [
+        "young_lightskinned_female_diffuse3",
+        "bob01_diffuse",
+        "eyebrow008",
+        "female_elegantsuit01_normal",
+        "female_elegantsuit01_diffuse",
+        "brown_eye",
+        "shoes05_diffuse",
+        "teeth"
+      ],
+      "morphTargetCount": 21,
+      "morphTargets": [
+        "browDownLeft",
+        "browDownRight",
+        "browInnerUp",
+        "browOuterUpLeft",
+        "browOuterUpRight",
+        "eyeBlinkLeft",
+        "eyeBlinkRight",
+        "eyeSquintLeft",
+        "eyeSquintRight",
+        "eyeWideLeft",
+        "eyeWideRight",
+        "jawOpen",
+        "mouthFrownLeft",
+        "mouthFrownRight",
+        "mouthFunnel",
+        "mouthPressLeft",
+        "mouthPressRight",
+        "mouthSmileLeft",
+        "mouthSmileRight",
+        "noseSneerLeft",
+        "noseSneerRight"
+      ],
+      "hasStructuralMorphs": false,
+      "structuralMorphTargets": [],
+      "materialCount": 7,
+      "textureImageCount": 8,
+      "animationClipCount": 0
+    },
+    {
+      "id": "female_casual_caucasian",
+      "file": "female_casual_caucasian.glb",
+      "sizeBytes": 1031344,
+      "jointCount": 52,
+      "jointOrderMatches": true,
+      "meshNames": [
+        "base",
+        "bob02",
+        "eyebrow009",
+        "female_casualsuit01",
+        "high-poly",
+        "shoes01",
+        "teeth_base"
+      ],
+      "materialNames": [
+        "Human.body",
+        "Human.bob02",
+        "Human.eyebrow009",
+        "Human.female_casualsuit01",
+        "Human.high-poly",
+        "Human.shoes01",
+        "Human.teeth_base"
+      ],
+      "imageNames": [
+        "young_lightskinned_female_diffuse",
+        "bob02_diffuse",
+        "eyebrow009",
+        "female_casualsuit01_normal",
+        "female_casualsuit01_diffuse",
+        "brown_eye",
+        "shoes01_normal",
+        "shoes01_diffuse",
+        "teeth"
+      ],
+      "morphTargetCount": 21,
+      "morphTargets": [
+        "browDownLeft",
+        "browDownRight",
+        "browInnerUp",
+        "browOuterUpLeft",
+        "browOuterUpRight",
+        "eyeBlinkLeft",
+        "eyeBlinkRight",
+        "eyeSquintLeft",
+        "eyeSquintRight",
+        "eyeWideLeft",
+        "eyeWideRight",
+        "jawOpen",
+        "mouthFrownLeft",
+        "mouthFrownRight",
+        "mouthFunnel",
+        "mouthPressLeft",
+        "mouthPressRight",
+        "mouthSmileLeft",
+        "mouthSmileRight",
+        "noseSneerLeft",
+        "noseSneerRight"
+      ],
+      "hasStructuralMorphs": false,
+      "structuralMorphTargets": [],
+      "materialCount": 7,
+      "textureImageCount": 9,
+      "animationClipCount": 0
+    },
+    {
+      "id": "female_sport_african",
+      "file": "female_sport_african.glb",
+      "sizeBytes": 1178896,
+      "jointCount": 52,
+      "jointOrderMatches": true,
+      "meshNames": [
+        "base",
+        "afro01",
+        "eyebrow010",
+        "female_sportsuit01",
+        "high-poly",
+        "shoes06",
+        "teeth_base"
+      ],
+      "materialNames": [
+        "Human.body",
+        "Human.afro01",
+        "Human.eyebrow010",
+        "Human.female_sportsuit01",
+        "Human.high-poly",
+        "Human.shoes06",
+        "Human.teeth_base"
+      ],
+      "imageNames": [
+        "young_darkskinned_female_diffuse",
+        "afro_diffuse",
+        "eyebrow010",
+        "female_sportsuit01_normal",
+        "female_sportsuit01_diffuse",
+        "brown_eye",
+        "shoes06_diffuse",
+        "teeth"
+      ],
+      "morphTargetCount": 21,
+      "morphTargets": [
+        "browDownLeft",
+        "browDownRight",
+        "browInnerUp",
+        "browOuterUpLeft",
+        "browOuterUpRight",
+        "eyeBlinkLeft",
+        "eyeBlinkRight",
+        "eyeSquintLeft",
+        "eyeSquintRight",
+        "eyeWideLeft",
+        "eyeWideRight",
+        "jawOpen",
+        "mouthFrownLeft",
+        "mouthFrownRight",
+        "mouthFunnel",
+        "mouthPressLeft",
+        "mouthPressRight",
+        "mouthSmileLeft",
+        "mouthSmileRight",
+        "noseSneerLeft",
+        "noseSneerRight"
+      ],
+      "hasStructuralMorphs": false,
+      "structuralMorphTargets": [],
+      "materialCount": 7,
+      "textureImageCount": 8,
+      "animationClipCount": 0
+    },
+    {
+      "id": "kid_boy_casual",
+      "file": "kid_boy_casual.glb",
+      "sizeBytes": 921684,
+      "jointCount": 52,
+      "jointOrderMatches": true,
+      "meshNames": [
+        "base",
+        "eyebrow001",
+        "high-poly",
+        "male_casualsuit02",
+        "shoes01",
+        "short02",
+        "teeth_base"
+      ],
+      "materialNames": [
+        "Human.body",
+        "Human.eyebrow001",
+        "Human.high-poly",
+        "Human.male_casualsuit02",
+        "Human.shoes01",
+        "Human.short02",
+        "Human.teeth_base"
+      ],
+      "imageNames": [
+        "young_lightskinned_male_diffuse",
+        "eyebrow001",
+        "brown_eye",
+        "male_casualsuit02_normal",
+        "male_casualsuit02_diffuse",
+        "shoes01_normal",
+        "shoes01_diffuse",
+        "short02_diffuse",
+        "teeth"
+      ],
+      "morphTargetCount": 21,
+      "morphTargets": [
+        "browDownLeft",
+        "browDownRight",
+        "browInnerUp",
+        "browOuterUpLeft",
+        "browOuterUpRight",
+        "eyeBlinkLeft",
+        "eyeBlinkRight",
+        "eyeSquintLeft",
+        "eyeSquintRight",
+        "eyeWideLeft",
+        "eyeWideRight",
+        "jawOpen",
+        "mouthFrownLeft",
+        "mouthFrownRight",
+        "mouthFunnel",
+        "mouthPressLeft",
+        "mouthPressRight",
+        "mouthSmileLeft",
+        "mouthSmileRight",
+        "noseSneerLeft",
+        "noseSneerRight"
+      ],
+      "hasStructuralMorphs": false,
+      "structuralMorphTargets": [],
+      "materialCount": 7,
+      "textureImageCount": 9,
+      "animationClipCount": 0
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "status": "PASS"
+}
+=== python scripts/validate_motion_catalog_sync.py ===
+OK: 27 runtime clip definitions match the bundled mocap catalogue (durations, loop flags and stride metadata).
+=== python scripts/validate_prop_contact_math.py ===
+PASS: 250 inverse-transform cases; max round-trip error 2.483e-16m
+PASS: 7 source contracts for target contact, spine pitch and blocking IK reach
+NOTE: This validates transform mathematics and source wiring only; target-project tsc and rendered contact still require Antigravity.
+=== python scripts/validate_visual_quality_gates.py ===
+PASS: composition occupancy/headroom/occlusion gates, character production gate, NLA/floor/hand-order fixes and unapproved-by-default character manifest are present.
+NOTE: static source checks only; Antigravity must run target-project TypeScript, actual camera audits and rendered visual review.
+=== python scripts/validate_v226_upgrade.py ===
+PASS: v2.2.6 action phases, root/stride coupling, deterministic breathing, 48-step volume FX, hero-surface detail, Shot 4/5 fixes and unapproved PPE gate are present.
+NOTE: static source contracts only; this does not verify shader execution, semantic TypeScript, rendered animation or visual quality.
+=== python scripts/validate_steam_regression.py ===
+OK: 16 contiguous camera shots, 30 action segments across 3 characters, 1 authored facial tracks, clip references valid, narrow hand-contact exemptions and blocking per-frame physics audit.
+ALL_10_VALIDATORS_FAILED=0

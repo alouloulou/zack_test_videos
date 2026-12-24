@@ -1,0 +1,36 @@
+I  src/runtime_v227/video1ParityHelpers.ts (installed verbatim from v2.2.7)
+I  src/runtime_v227/zackActionDirector.ts (installed verbatim from v2.2.7)
+I  src/runtime_v227/zackCameraDirector.ts (installed verbatim from v2.2.7)
+I  src/runtime_v227/zackCharacterProductionGate.ts (installed verbatim from v2.2.7)
+I  src/runtime_v227/zackCharacterStudio.ts (installed verbatim from v2.2.7)
+I  src/runtime_v227/zackCinematicFraming.ts (installed verbatim from v2.2.7)
+I  src/runtime_v227/zackCinematicQualityGate.ts (installed verbatim from v2.2.7)
+I  src/runtime_v227/zackCompositionGate.ts (installed verbatim from v2.2.7)
+M  src/runtime_v227/zackDiegeticFX.ts
+I  src/runtime_v227/zackHDRILighting.ts (installed verbatim from v2.2.7)
+I  src/runtime_v227/zackMocapEngine.ts (installed verbatim from v2.2.7)
+I  src/runtime_v227/zackPhysicsGate.ts (installed verbatim from v2.2.7)
+I  src/runtime_v227/zackProceduralAssetForge.ts (installed verbatim from v2.2.7)
+I  src/runtime_v227/zackProceduralSurfaceLab.ts (installed verbatim from v2.2.7)
+I  src/runtime_v227/zackProceduralWorld.ts (installed verbatim from v2.2.7)
+I  src/runtime_v227/zackPropContact.ts (installed verbatim from v2.2.7)
+I  src/runtime_v227/zackSimReadyLoader.ts (installed verbatim from v2.2.7)
+I  src/templates_v227/assets/cinematicLighting.ts (installed verbatim from v2.2.7)
+I  src/templates_v227/assets/pbrMaterials.ts (installed verbatim from v2.2.7)
+I  src/templates_v227/assets/proceduralHeroProp.ts (installed verbatim from v2.2.7)
+I  src/templates_v227/assets/proceduralTree.ts (installed verbatim from v2.2.7)
+I  src/templates_v227/shared/frameMath.ts (installed verbatim from v2.2.7)
+I  src/templates_v227/world/proceduralArchitecture.ts (installed verbatim from v2.2.7)
+M  src/templates_v227/world/proceduralForestWorld.ts
+I  src/templates_v227/world/proceduralRailwayCorridor.ts (installed verbatim from v2.2.7)
+A  src/batteryLabWorldV227.ts
+A  src/LithiumBatteryProofV227.tsx
+A  src/CrossGenreWorldsV227.tsx
+M  src/Root.tsx
+A  public/assets/cast/variants/tech_repair_esd_v227.glb
+A  public/assets/cast/variants/shop_mentor_ppe_v227.glb
+A  production_v227/characters/variants/tech_repair_esd_v227.blend
+A  production_v227/characters/variants/shop_mentor_ppe_v227.blend
+A  production_v227/production-blueprint.json
+A  production_v227/story-manifest.json
+A  production_v227/lithium-battery-proof-v227.mp4

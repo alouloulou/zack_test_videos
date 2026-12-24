@@ -1,0 +1,678 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/zack-cinema/production-blueprint-v2.schema.json",
+  "title": "Story-independent cinematic 3D production blueprint",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "project",
+    "references",
+    "characters",
+    "worlds",
+    "assets",
+    "beats",
+    "shots",
+    "qualityPlan"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "2.0"
+    },
+    "project": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "genre",
+        "fps",
+        "width",
+        "height",
+        "durationFrames",
+        "worldSeed",
+        "styleIntent",
+        "qualityTarget"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "genre": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fps": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 120
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 64
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 64
+        },
+        "durationFrames": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "worldSeed": {
+          "type": "integer"
+        },
+        "styleIntent": {
+          "type": "string",
+          "minLength": 1
+        },
+        "qualityTarget": {
+          "enum": [
+            "cinematic-reference",
+            "stylized-premium",
+            "documentary-realism",
+            "photoreal-target",
+            "custom"
+          ]
+        },
+        "outputProfile": {
+          "type": "string"
+        },
+        "renderProfile": {
+          "type": "object",
+          "properties": {
+            "renderer": {
+              "type": "string"
+            },
+            "toneMapping": {
+              "type": "string"
+            },
+            "exposure": {
+              "type": "number"
+            },
+            "shadows": {
+              "type": "boolean"
+            },
+            "antialias": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "source",
+          "observations",
+          "confidence"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "video",
+              "image",
+              "text",
+              "real-world-research",
+              "user-description"
+            ]
+          },
+          "timestamps": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "observations": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "inferences": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "confidence": {
+            "enum": [
+              "observed",
+              "inferred",
+              "unverified"
+            ]
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "characters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "role",
+          "requiredWardrobe",
+          "productionReady"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "baseGlb": {
+            "type": "string"
+          },
+          "variantGlb": {
+            "type": "string"
+          },
+          "sourceTool": {
+            "enum": [
+              "blender",
+              "humanoit",
+              "mixamo",
+              "other",
+              "bundled-base"
+            ]
+          },
+          "requiredWardrobe": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "mocapProfile": {
+            "type": "string"
+          },
+          "productionReady": {
+            "type": "boolean"
+          },
+          "approvalEvidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "worlds": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "archetype",
+          "unitScale",
+          "axisConvention",
+          "depthLayers",
+          "continuityLandmarks",
+          "lightMotivations",
+          "cameraPreviewIds"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "archetype": {
+            "type": "string"
+          },
+          "unitScale": {
+            "const": "metres"
+          },
+          "axisConvention": {
+            "type": "string"
+          },
+          "origin": {
+            "$ref": "#/$defs/vec3"
+          },
+          "boundsM": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 6,
+            "maxItems": 6
+          },
+          "depthLayers": {
+            "type": "object",
+            "required": [
+              "foreground",
+              "midground",
+              "background"
+            ],
+            "properties": {
+              "foreground": {
+                "$ref": "#/$defs/stringArray"
+              },
+              "midground": {
+                "$ref": "#/$defs/stringArray"
+              },
+              "background": {
+                "$ref": "#/$defs/stringArray"
+              }
+            },
+            "additionalProperties": true
+          },
+          "continuityLandmarks": {
+            "$ref": "#/$defs/stringArray"
+          },
+          "lightMotivations": {
+            "$ref": "#/$defs/stringArray"
+          },
+          "practicalLightIds": {
+            "$ref": "#/$defs/stringArray"
+          },
+          "cameraPreviewIds": {
+            "$ref": "#/$defs/stringArray"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "tier",
+          "sourceKind",
+          "dimensionsM",
+          "heroViews",
+          "geometryFeatures",
+          "materialChannels",
+          "semanticParts"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "tier": {
+            "enum": [
+              "hero",
+              "supporting",
+              "background"
+            ]
+          },
+          "sourceKind": {
+            "enum": [
+              "original-procedural",
+              "project-owned",
+              "licensed",
+              "temporary-blockout"
+            ]
+          },
+          "assetFile": {
+            "type": "string"
+          },
+          "dimensionsM": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "heroViews": {
+            "$ref": "#/$defs/stringArray"
+          },
+          "geometryFeatures": {
+            "$ref": "#/$defs/stringArray"
+          },
+          "materialChannels": {
+            "$ref": "#/$defs/stringArray"
+          },
+          "semanticParts": {
+            "$ref": "#/$defs/stringArray"
+          },
+          "interactive": {
+            "type": "boolean"
+          },
+          "contactAnchors": {
+            "$ref": "#/$defs/stringArray"
+          },
+          "licenseId": {
+            "type": "string"
+          },
+          "replacementTask": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "beats": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "startFrame",
+          "endFrame",
+          "narration",
+          "visibleAction",
+          "emotionalIntent"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "startFrame": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "endFrame": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "narration": {
+            "type": "string"
+          },
+          "visibleAction": {
+            "type": "string"
+          },
+          "characterIds": {
+            "$ref": "#/$defs/stringArray"
+          },
+          "propIds": {
+            "$ref": "#/$defs/stringArray"
+          },
+          "locationId": {
+            "type": "string"
+          },
+          "emotionalIntent": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "shots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "startFrame",
+          "endFrame",
+          "shotSize",
+          "angle",
+          "move",
+          "subjectIds",
+          "beatIds",
+          "camera"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "startFrame": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "endFrame": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "shotSize": {
+            "type": "string"
+          },
+          "angle": {
+            "type": "string"
+          },
+          "move": {
+            "type": "string"
+          },
+          "subjectIds": {
+            "$ref": "#/$defs/stringArray"
+          },
+          "beatIds": {
+            "$ref": "#/$defs/stringArray"
+          },
+          "camera": {
+            "type": "object",
+            "required": [
+              "position",
+              "target",
+              "fov"
+            ],
+            "properties": {
+              "position": {
+                "$ref": "#/$defs/vec3"
+              },
+              "target": {
+                "$ref": "#/$defs/vec3"
+              },
+              "fov": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 179
+              },
+              "focusTarget": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true
+          },
+          "lightingPreset": {
+            "type": "string"
+          },
+          "fxIds": {
+            "$ref": "#/$defs/stringArray"
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "look": {
+      "type": "object",
+      "properties": {
+        "palette": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "materialFamilies": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "lightingIntent": {
+          "type": "string"
+        },
+        "atmosphere": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "postProfile": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "effects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "source",
+          "startFrame",
+          "endFrame"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "startFrame": {
+            "type": "integer"
+          },
+          "endFrame": {
+            "type": "integer"
+          },
+          "simulationMode": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "audio": {
+      "type": "object",
+      "properties": {
+        "voice": {
+          "type": "string"
+        },
+        "music": {
+          "type": "string"
+        },
+        "soundDesign": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "mixNotes": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "continuity": {
+      "type": "object",
+      "properties": {
+        "propStates": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "landmarks": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "wardrobeRules": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "colorRules": {
+          "$ref": "#/$defs/stringArray"
+        }
+      },
+      "additionalProperties": true
+    },
+    "budgets": {
+      "type": "object",
+      "properties": {
+        "maxMeshes": {
+          "type": "integer"
+        },
+        "maxTriangles": {
+          "type": "integer"
+        },
+        "maxTextureMemoryMB": {
+          "type": "number"
+        },
+        "maxShadowLights": {
+          "type": "integer"
+        },
+        "maxProofRenders": {
+          "type": "integer",
+          "maximum": 2
+        },
+        "paidApiBudget": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": true
+    },
+    "qualityPlan": {
+      "type": "object",
+      "required": [
+        "assetEvidence",
+        "worldEvidence",
+        "animationReview",
+        "cameraReview",
+        "lookdevReview",
+        "technicalChecks",
+        "renderProofs"
+      ],
+      "properties": {
+        "assetEvidence": {
+          "type": "boolean"
+        },
+        "worldEvidence": {
+          "type": "boolean"
+        },
+        "animationReview": {
+          "type": "boolean"
+        },
+        "cameraReview": {
+          "type": "boolean"
+        },
+        "lookdevReview": {
+          "type": "boolean"
+        },
+        "technicalChecks": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "renderProofs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2
+        },
+        "reviewOwner": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "$defs": {
+    "vec3": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "stringArray": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,223 @@
+{
+  "source": "Quaternius Universal Animation Library (CC0 1.0 Public Domain)",
+  "rig": "MPFB2 Mixamo 52-joint (mixamorig:*)",
+  "fps": 30,
+  "clips": {
+    "Idle_Loop": {
+      "frames": 76,
+      "durationSec": 2.5,
+      "loop": true,
+      "strideMetersPerCycle": 0.0,
+      "naturalSpeedMps": 0.0,
+      "minFloorClearanceM": 0.0
+    },
+    "Idle_Talking_Loop": {
+      "frames": 89,
+      "durationSec": 2.933,
+      "loop": true,
+      "strideMetersPerCycle": 0.0,
+      "naturalSpeedMps": 0.0,
+      "minFloorClearanceM": 0.0
+    },
+    "Idle_Torch_Loop": {
+      "frames": 39,
+      "durationSec": 1.267,
+      "loop": true,
+      "strideMetersPerCycle": 0.0,
+      "naturalSpeedMps": 0.0,
+      "minFloorClearanceM": 0.0
+    },
+    "Walk_Loop": {
+      "frames": 41,
+      "durationSec": 1.333,
+      "loop": true,
+      "strideMetersPerCycle": 1.475,
+      "naturalSpeedMps": 1.107,
+      "minFloorClearanceM": 0.0
+    },
+    "Walk_Formal_Loop": {
+      "frames": 41,
+      "durationSec": 1.333,
+      "loop": true,
+      "strideMetersPerCycle": 1.514,
+      "naturalSpeedMps": 1.136,
+      "minFloorClearanceM": 0.0
+    },
+    "Jog_Fwd_Loop": {
+      "frames": 29,
+      "durationSec": 0.933,
+      "loop": true,
+      "strideMetersPerCycle": 2.534,
+      "naturalSpeedMps": 2.716,
+      "minFloorClearanceM": 0.0
+    },
+    "Sprint_Loop": {
+      "frames": 21,
+      "durationSec": 0.667,
+      "loop": true,
+      "strideMetersPerCycle": 2.319,
+      "naturalSpeedMps": 3.477,
+      "minFloorClearanceM": 0.0
+    },
+    "Crouch_Idle_Loop": {
+      "frames": 89,
+      "durationSec": 2.933,
+      "loop": true,
+      "strideMetersPerCycle": 0.0,
+      "naturalSpeedMps": 0.0,
+      "minFloorClearanceM": 0.0
+    },
+    "Crouch_Fwd_Loop": {
+      "frames": 61,
+      "durationSec": 2.0,
+      "loop": true,
+      "strideMetersPerCycle": 1.654,
+      "naturalSpeedMps": 0.827,
+      "minFloorClearanceM": 0.0
+    },
+    "Fixing_Kneeling": {
+      "frames": 156,
+      "durationSec": 5.167,
+      "loop": false,
+      "strideMetersPerCycle": 0.0,
+      "naturalSpeedMps": 0.0,
+      "minFloorClearanceM": 0.0
+    },
+    "Interact": {
+      "frames": 61,
+      "durationSec": 2.0,
+      "loop": false,
+      "strideMetersPerCycle": 0.0,
+      "naturalSpeedMps": 0.0,
+      "minFloorClearanceM": 0.0
+    },
+    "PickUp_Table": {
+      "frames": 26,
+      "durationSec": 0.833,
+      "loop": false,
+      "strideMetersPerCycle": 0.0,
+      "naturalSpeedMps": 0.0,
+      "minFloorClearanceM": 0.0
+    },
+    "Push_Loop": {
+      "frames": 81,
+      "durationSec": 2.667,
+      "loop": true,
+      "strideMetersPerCycle": 0.0,
+      "naturalSpeedMps": 0.0,
+      "minFloorClearanceM": 0.006
+    },
+    "Sitting_Enter": {
+      "frames": 40,
+      "durationSec": 1.3,
+      "loop": false,
+      "strideMetersPerCycle": 0.0,
+      "naturalSpeedMps": 0.0,
+      "minFloorClearanceM": 0.0
+    },
+    "Sitting_Idle_Loop": {
+      "frames": 51,
+      "durationSec": 1.667,
+      "loop": true,
+      "strideMetersPerCycle": 0.0,
+      "naturalSpeedMps": 0.0,
+      "minFloorClearanceM": 0.0
+    },
+    "Sitting_Talking_Loop": {
+      "frames": 89,
+      "durationSec": 2.933,
+      "loop": true,
+      "strideMetersPerCycle": 0.0,
+      "naturalSpeedMps": 0.0,
+      "minFloorClearanceM": 0.0
+    },
+    "Sitting_Exit": {
+      "frames": 31,
+      "durationSec": 1.0,
+      "loop": false,
+      "strideMetersPerCycle": 0.0,
+      "naturalSpeedMps": 0.0,
+      "minFloorClearanceM": 0.0
+    },
+    "Driving_Loop": {
+      "frames": 51,
+      "durationSec": 1.667,
+      "loop": true,
+      "strideMetersPerCycle": 0.0,
+      "naturalSpeedMps": 0.0,
+      "minFloorClearanceM": 0.0
+    },
+    "Hit_Chest": {
+      "frames": 11,
+      "durationSec": 0.333,
+      "loop": false,
+      "strideMetersPerCycle": 0.0,
+      "naturalSpeedMps": 0.0,
+      "minFloorClearanceM": 0.0
+    },
+    "Hit_Head": {
+      "frames": 13,
+      "durationSec": 0.4,
+      "loop": false,
+      "strideMetersPerCycle": 0.0,
+      "naturalSpeedMps": 0.0,
+      "minFloorClearanceM": 0.0
+    },
+    "Death01": {
+      "frames": 72,
+      "durationSec": 2.367,
+      "loop": false,
+      "strideMetersPerCycle": 0.0,
+      "naturalSpeedMps": 0.0,
+      "minFloorClearanceM": 0.0
+    },
+    "Jump_Start": {
+      "frames": 41,
+      "durationSec": 1.333,
+      "loop": false,
+      "strideMetersPerCycle": 0.0,
+      "naturalSpeedMps": 0.0,
+      "minFloorClearanceM": 0.0
+    },
+    "Jump_Loop": {
+      "frames": 76,
+      "durationSec": 2.5,
+      "loop": true,
+      "strideMetersPerCycle": 0.0,
+      "naturalSpeedMps": 0.0,
+      "minFloorClearanceM": 0.0
+    },
+    "Jump_Land": {
+      "frames": 39,
+      "durationSec": 1.267,
+      "loop": false,
+      "strideMetersPerCycle": 0.0,
+      "naturalSpeedMps": 0.0,
+      "minFloorClearanceM": 0.0
+    },
+    "Roll": {
+      "frames": 45,
+      "durationSec": 1.467,
+      "loop": false,
+      "strideMetersPerCycle": 0.0,
+      "naturalSpeedMps": 0.0,
+      "minFloorClearanceM": 0.0
+    },
+    "Punch_Jab": {
+      "frames": 26,
+      "durationSec": 0.833,
+      "loop": false,
+      "strideMetersPerCycle": 0.0,
+      "naturalSpeedMps": 0.0,
+      "minFloorClearanceM": 0.0
+    },
+    "Idle_Relaxed_Loop": {
+      "frames": 76,
+      "durationSec": 2.5,
+      "loop": true,
+      "strideMetersPerCycle": 0.0,
+      "naturalSpeedMps": 0.0,
+      "minFloorClearanceM": 0.0
+    }
+  }
+}

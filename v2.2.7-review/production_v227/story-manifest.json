@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "1.0",
+  "project": {
+    "title": "The Acorn That Found a Home",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920,
+    "durationFrames": 240,
+    "styleIntent": "A tactile, cinematic short with clear action coverage, rich forest depth, restrained camera moves and natural light; this is a woodland story, not an airport shot template."
+  },
+  "narration": {
+    "transcript": "An acorn is swept from a branch by the wind. It tumbles through the leaves and finds a pocket of damp soil, where a new tree begins."
+  },
+  "characters": [],
+  "locations": [
+    {
+      "id": "forest-floor",
+      "name": "Mossy woodland floor beneath an old oak",
+      "continuityNotes": ["Keep the same oak root, moss-covered stone and fallen branch as landmarks across the scene.", "The soil pocket remains beside the large exposed root."]
+    }
+  ],
+  "props": [
+    {
+      "id": "acorn-hero",
+      "name": "Hero acorn",
+      "stateNotes": ["Begins attached to a twig", "Falls and rolls into the soil pocket", "Ends partly covered with soil; tiny sprout appears in final beat"]
+    }
+  ],
+  "beats": [
+    {
+      "id": "beat-wind-release",
+      "startFrame": 0,
+      "endFrame": 104,
+      "narration": "An acorn is swept from a branch by the wind.",
+      "visibleAction": "A gust flexes a twig; the acorn detaches, spins once and drops through foreground leaves.",
+      "characterIds": [],
+      "propIds": ["acorn-hero"],
+      "locationId": "forest-floor",
+      "emotionalIntent": "Small, vulnerable, surprising"
+    },
+    {
+      "id": "beat-new-life",
+      "startFrame": 105,
+      "endFrame": 239,
+      "narration": "It tumbles through the leaves and finds a pocket of damp soil, where a new tree begins.",
+      "visibleAction": "The acorn rolls to a stop beside an oak root, settles into damp soil; a subtle time-lapse reveals a sprout emerging.",
+      "characterIds": [],
+      "propIds": ["acorn-hero"],
+      "locationId": "forest-floor",
+      "emotionalIntent": "Quiet discovery and hope"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot-acorn-release",
+      "sceneId": "forest-floor",
+      "startFrame": 0,
+      "endFrame": 104,
+      "subjectIds": ["acorn-hero"],
+      "actionBeatIds": ["beat-wind-release"],
+      "shotSize": "close-up",
+      "angle": "low",
+      "move": "track",
+      "camera": {
+        "position": [0.35, 1.65, 3.2],
+        "target": [0, 1.2, 0],
+        "endPosition": [-0.2, 0.62, 1.4],
+        "endTarget": [0, 0.48, 0],
+        "fov": 38,
+        "easing": "smooth",
+        "focusDistance": 1.8
+      },
+      "transitionIn": "cut",
+      "notes": "Follow the falling acorn only enough to preserve readability; foreground leaves create parallax."
+    },
+    {
+      "id": "shot-seedling-reveal",
+      "sceneId": "forest-floor",
+      "startFrame": 105,
+      "endFrame": 239,
+      "subjectIds": ["acorn-hero"],
+      "actionBeatIds": ["beat-new-life"],
+      "shotSize": "medium-close",
+      "angle": "ground",
+      "move": "crane",
+      "camera": {
+        "position": [0.2, 0.24, 1.5],
+        "target": [0, 0.18, 0],
+        "endPosition": [0.2, 0.72, 1.8],
+        "endTarget": [0, 0.48, 0],
+        "fov": 42,
+        "easing": "ease-in-out",
+        "craneHeight": 0.18
+      },
+      "transitionIn": "match-cut",
+      "transitionFrames": 5,
+      "notes": "Hold the acorn readable at the start; lift only as the sprout becomes visible."
+    }
+  ]
+}

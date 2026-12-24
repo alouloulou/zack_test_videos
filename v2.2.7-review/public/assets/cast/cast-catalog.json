@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "1.0",
+  "license": "CC0 1.0 Universal (MakeHuman System Assets via MPFB 2.0.18 + Blender 5.2)",
+  "totalSizeMB": 8.42,
+  "rig": "Mixamo 52 joints (mixamorig:Hips .. ToeBase, full 24-bone finger chains)",
+  "facialMorphs": 21,
+  "compression": "gltf-transform meshopt + WebP 1024px (--simplify false)",
+  "characters": [
+    {
+      "id": "male_exec_suit",
+      "file": "male_exec_suit.glb",
+      "sizeMB": 0.86,
+      "gender": "male",
+      "age": "adult_38",
+      "ethnicity": "caucasian",
+      "outfit": "navy business suit + tie"
+    },
+    {
+      "id": "male_casual_african",
+      "file": "male_casual_african.glb",
+      "sizeMB": 1.3,
+      "gender": "male",
+      "age": "young_28",
+      "ethnicity": "african",
+      "outfit": "striped shirt + jeans"
+    },
+    {
+      "id": "male_worker_asian",
+      "file": "male_worker_asian.glb",
+      "sizeMB": 1.01,
+      "gender": "male",
+      "age": "adult_34",
+      "ethnicity": "asian",
+      "outfit": "white tee + denim work overalls"
+    },
+    {
+      "id": "male_elder_mentor",
+      "file": "male_elder_mentor.glb",
+      "sizeMB": 1.08,
+      "gender": "male",
+      "age": "elder_68",
+      "ethnicity": "caucasian",
+      "outfit": "utility jacket + jeans"
+    },
+    {
+      "id": "female_exec_asian",
+      "file": "female_exec_asian.glb",
+      "sizeMB": 0.94,
+      "gender": "female",
+      "age": "adult_30",
+      "ethnicity": "asian",
+      "outfit": "striped blouse + skirt"
+    },
+    {
+      "id": "female_casual_caucasian",
+      "file": "female_casual_caucasian.glb",
+      "sizeMB": 1.03,
+      "gender": "female",
+      "age": "young_26",
+      "ethnicity": "caucasian",
+      "outfit": "casual tee + jeans"
+    },
+    {
+      "id": "female_sport_african",
+      "file": "female_sport_african.glb",
+      "sizeMB": 1.18,
+      "gender": "female",
+      "age": "young_29",
+      "ethnicity": "african",
+      "outfit": "athletic top + leggings + sneakers"
+    },
+    {
+      "id": "kid_boy_casual",
+      "file": "kid_boy_casual.glb",
+      "sizeMB": 0.92,
+      "gender": "male",
+      "age": "child_10",
+      "ethnicity": "caucasian",
+      "outfit": "long-sleeve tee + jeans"
+    }
+  ]
+}

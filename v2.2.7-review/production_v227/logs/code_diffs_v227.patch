@@ -1,0 +1,2757 @@
+--- a/zack-cinema-master-v2.2.7/runtime/zackDiegeticFX.ts
++++ b/src/runtime_v227/zackDiegeticFX.ts
+@@ -110,12 +110,13 @@
+       float lateral = p.x - sway;
+       float depthDrift = p.z - 0.035 * sin(time * 0.8 + h * 7.0);
+       float radial = length(vec2(lateral * 0.92, depthDrift));
+-      float plumeWidth = mix(0.09, 0.40 + uBurst * 0.10, smoothstep(0.02, 0.92, h));
+-      float plumeShape = 1.0 - smoothstep(plumeWidth * 0.48, plumeWidth, radial);
+-      float baseFade = smoothstep(0.015, 0.16, h) * (1.0 - smoothstep(0.90, 1.0, h));
++      float plumeWidth = mix(0.08, 0.36 + uBurst * 0.06, smoothstep(0.02, 0.85, h));
++      float plumeShape = 1.0 - smoothstep(plumeWidth * 0.42, plumeWidth, radial);
+       vec3 noiseP = p * vec3(8.0, 5.2, 8.0) + vec3(0.0, -time * 0.54, time * 0.12);
+       float densityNoise = fbm3(noiseP);
+-      float wisps = smoothstep(0.20, 0.78, densityNoise + uBurst * 0.08);
++      float topDissolve = 1.0 - smoothstep(0.50 + 0.16 * densityNoise, 0.96, h);
++      float baseFade = smoothstep(0.015, 0.16, h) * topDissolve;
++      float wisps = smoothstep(0.22, 0.78, densityNoise + uBurst * 0.08);
+       float density = plumeShape * baseFade * wisps * (0.72 + uBurst * 0.28) * uIntensity;
+       float sampleAlpha = 1.0 - exp(-density * stepLen * 18.0);
+       vec3 litSmoke = uColor * (0.88 + 0.20 * densityNoise + 0.08 * (1.0 - h));
+@@ -164,7 +165,7 @@
+   const volume = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), material);
+   volume.name = "SteamDensityVolume";
+   volume.position.y = lengthM * 0.5;
+-  volume.scale.set(0.92, lengthM, 0.92);
++  volume.scale.set(0.66, lengthM, 0.66);
+   group.add(volume);
+   group.updateMatrixWorld(true);
+   uniforms.uWorldToLocal.value.copy(volume.matrixWorld).invert();
+--- a/zack-cinema-master-v2.2.7/templates/world/proceduralForestWorld.ts
++++ b/src/templates_v227/world/proceduralForestWorld.ts
+@@ -4,11 +4,11 @@
+   sampleProceduralTerrainHeight,
+   createInstancedScatterMesh,
+   generatePoissonScatter,
+-} from '../../runtime/zackProceduralWorld';
++} from '../../runtime_v227/zackProceduralWorld';
+ import {
+   createProceduralPbrMaterial,
+   createProceduralSurfaceMaps,
+-} from '../../runtime/zackProceduralSurfaceLab';
++} from '../../runtime_v227/zackProceduralSurfaceLab';
+ import { createProceduralTree } from '../assets/proceduralTree';
+ 
+ export interface ForestWorldOptions {
+--- /dev/null
++++ b/src/batteryLabWorldV227.ts
+@@ -0,0 +1,772 @@
++import * as THREE from "three";
++import { createBoxFromObject, type StaticObstacleCollider } from "./runtime_v227/zackPhysicsGate";
++import { createProceduralPbrMaterial, createProceduralSurfaceMaps } from "./runtime_v227/zackProceduralSurfaceLab";
++
++/**
++ * Zack Cinema Master v2.2.6 — `batteryLabWorld.ts`
++ *
++ * Original dark-toned ESD electronics repair workshop built from detailed multi-part
++ * procedural geometry + PBR Canvas maps (no flat white walls, no primitive placeholders):
++ *  - Dark weathered concrete floor + industrial plaster/brick walls + perforated steel pegboard
++ *  - Heavy bolted steel-and-oak workbench (0.86m real height) with dark teal ESD grid mat
++ *  - Hero Open Smartphone Chassis (anodized aluminum frame, camera lenses, green PCB, IC chips)
++ *    + physically puffed foil Lithium-Ion Pouch Battery with glowing puncture seam
++ *  - Knurled stainless steel pry spudger tool (animated independently with hand contact)
++ *  - Bench DC Power Supply / Oscilloscope with live dynamic voltage/short-circuit screen
++ *  - Articulated gooseneck LED bench lamp casting warm practical pool on the hero phone
++ */
++
++export interface BatteryLabHandles {
++  group: THREE.Group;
++  lamp: THREE.Group;
++  /** Explicit non-target scene occluders (walls, bench, storage rack) for auditCriticalPointVisibility(). */
++  occluders: THREE.Object3D[];
++  obstacles: StaticObstacleCollider[];
++  phoneGroup: THREE.Group;
++  pouchMesh: THREE.Mesh;
++  punctureGlow: THREE.Mesh;
++  spudgerGroup: THREE.Group;
++  spudgerGripAnchor: THREE.Object3D;
++  spudgerTipAnchor: THREE.Object3D;
++  screenCanvas: HTMLCanvasElement;
++  screenTexture: THREE.CanvasTexture;
++  updateScopeScreen: (shorted: boolean, frame: number) => void;
++  batteryWorldPos: [number, number, number];
++  /** World position of the authored visual puncture point on the swollen pouch. */
++  batteryPunctureTargetWorld: [number, number, number];
++  spudgerRestPos: [number, number, number];
++}
++
++function makeMicroRoughnessTexture(size = 512): THREE.CanvasTexture {
++  const c = document.createElement("canvas");
++  c.width = c.height = size;
++  const ctx = c.getContext("2d")!;
++  ctx.fillStyle = "rgb(104,104,104)";
++  ctx.fillRect(0, 0, size, size);
++  // Deterministic brushed-metal micrograin: fine directional hairlines plus sparse soft pits.
++  for (let i = 0; i < 520; i++) {
++    const x = (i * 197 + 31) % size;
++    const y = (i * 113 + 79) % size;
++    const len = 5 + ((i * 17) % 42);
++    const shade = i % 3 === 0 ? 176 : (i % 3 === 1 ? 76 : 132);
++    ctx.strokeStyle = `rgba(${shade},${shade},${shade},${i % 4 === 0 ? 0.28 : 0.14})`;
++    ctx.lineWidth = i % 7 === 0 ? 1.5 : 0.7;
++    ctx.beginPath();
++    ctx.moveTo(x, y);
++    ctx.lineTo((x + len) % size, y + ((i % 5) - 2) * 0.35);
++    ctx.stroke();
++  }
++  for (let i = 0; i < 900; i++) {
++    const x = (i * 73 + 19) % size;
++    const y = (i * 151 + 47) % size;
++    const r = 0.4 + (i % 4) * 0.35;
++    const shade = i % 2 === 0 ? 188 : 66;
++    ctx.fillStyle = `rgba(${shade},${shade},${shade},0.18)`;
++    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
++  }
++  const tex = new THREE.CanvasTexture(c);
++  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
++  tex.repeat.set(1.0, 1.0);
++  tex.anisotropy = 8;
++  return tex;
++}
++
++function makeWorkshopConcreteTextures(): { map: THREE.CanvasTexture; roughnessMap: THREE.CanvasTexture } {
++  const size = 512;
++  const col = document.createElement("canvas");
++  col.width = size;
++  col.height = size;
++  const ctx = col.getContext("2d")!;
++  ctx.fillStyle = "#363b42";
++  ctx.fillRect(0, 0, size, size);
++
++  const step = 256;
++  for (let y = 0; y < 2; y++) {
++    for (let x = 0; x < 2; x++) {
++      const shade = 54 + ((x * 9 + y * 13) % 8);
++      ctx.fillStyle = `rgb(${shade},${shade + 4},${shade + 9})`;
++      ctx.fillRect(x * step + 3, y * step + 3, step - 6, step - 6);
++      for (let i = 0; i < 360; i++) {
++        const px = x * step + 4 + ((i * 83 + x * 47) % (step - 8));
++        const py = y * step + 4 + ((i * 137 + y * 53) % (step - 8));
++        ctx.fillStyle = i % 2 === 0 ? "rgba(255,255,255,0.025)" : "rgba(10,12,15,0.045)";
++        ctx.fillRect(px, py, 3, 3);
++      }
++    }
++  }
++  ctx.strokeStyle = "#1f2328";
++  ctx.lineWidth = 4;
++  ctx.strokeRect(0, 0, size, size);
++  ctx.beginPath();
++  ctx.moveTo(256, 0); ctx.lineTo(256, 512);
++  ctx.moveTo(0, 256); ctx.lineTo(512, 256);
++  ctx.stroke();
++
++  const rC = document.createElement("canvas");
++  rC.width = size;
++  rC.height = size;
++  const rctx = rC.getContext("2d")!;
++  rctx.fillStyle = "#b8b8b8";
++  rctx.fillRect(0, 0, size, size);
++  for (let i = 0; i < 420; i++) {
++    const px = (i * 97) % size;
++    const py = (i * 163) % size;
++    const rad = 14 + (i % 24);
++    const g = rctx.createRadialGradient(px, py, 2, px, py, rad);
++    g.addColorStop(0, i % 2 === 0 ? "rgba(145,145,145,0.16)" : "rgba(220,220,220,0.14)");
++    g.addColorStop(1, "rgba(184,184,184,0)");
++    rctx.fillStyle = g;
++    rctx.fillRect(px - rad, py - rad, rad * 2, rad * 2);
++  }
++
++  const map = new THREE.CanvasTexture(col);
++  map.wrapS = map.wrapT = THREE.RepeatWrapping;
++  map.repeat.set(7, 7);
++  map.colorSpace = THREE.SRGBColorSpace;
++  map.anisotropy = 8;
++
++  const roughnessMap = new THREE.CanvasTexture(rC);
++  roughnessMap.wrapS = roughnessMap.wrapT = THREE.RepeatWrapping;
++  roughnessMap.repeat.set(7, 7);
++  return { map, roughnessMap };
++}
++
++function makeEsdMatTexture(): THREE.CanvasTexture {
++  const c = document.createElement("canvas");
++  c.width = 512;
++  c.height = 384;
++  const ctx = c.getContext("2d")!;
++  ctx.fillStyle = "#1d3a45";
++  ctx.fillRect(0, 0, 512, 384);
++  ctx.strokeStyle = "rgba(140, 212, 232, 0.24)";
++  ctx.lineWidth = 1.5;
++  for (let x = 24; x < 512; x += 24) {
++    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 384); ctx.stroke();
++  }
++  for (let y = 24; y < 384; y += 24) {
++    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(512, y); ctx.stroke();
++  }
++  ctx.strokeStyle = "rgba(165, 228, 245, 0.55)";
++  ctx.lineWidth = 3;
++  ctx.strokeRect(10, 10, 492, 364);
++  ctx.fillStyle = "rgba(180, 235, 248, 0.72)";
++  ctx.font = "bold 16px monospace";
++  ctx.fillText("ESD SAFE WORKSURFACE · 10^6 OHM", 22, 356);
++  const tex = new THREE.CanvasTexture(c);
++  tex.colorSpace = THREE.SRGBColorSpace;
++  return tex;
++}
++
++function makeWoodBenchTexture(): THREE.CanvasTexture {
++  const c = document.createElement("canvas");
++  c.width = 512;
++  c.height = 256;
++  const ctx = c.getContext("2d")!;
++  ctx.fillStyle = "#6c4f37";
++  ctx.fillRect(0, 0, 512, 256);
++  for (let y = 0; y < 256; y += 2) {
++    const delta = Math.sin(y * 0.22) * 8 + ((y * 37) % 11) - 5;
++    ctx.fillStyle = `rgb(${108 + delta}, ${79 + delta * 0.75}, ${55 + delta * 0.5})`;
++    ctx.fillRect(0, y, 512, 2);
++  }
++  // Butcher-block plank seams
++  ctx.strokeStyle = "rgba(32,20,12,0.45)";
++  ctx.lineWidth = 2;
++  for (let y = 32; y < 256; y += 32) {
++    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(512, y); ctx.stroke();
++  }
++  const tex = new THREE.CanvasTexture(c);
++  tex.colorSpace = THREE.SRGBColorSpace;
++  return tex;
++}
++
++function makePegboardTexture(): THREE.CanvasTexture {
++  const c = document.createElement("canvas");
++  c.width = 512;
++  c.height = 256;
++  const ctx = c.getContext("2d")!;
++  ctx.fillStyle = "#2b3138";
++  ctx.fillRect(0, 0, 512, 256);
++  ctx.fillStyle = "#121519";
++  for (let y = 16; y < 250; y += 18) {
++    for (let x = 16; x < 504; x += 18) {
++      ctx.beginPath();
++      ctx.arc(x, y, 3.2, 0, Math.PI * 2);
++      ctx.fill();
++    }
++  }
++  const tex = new THREE.CanvasTexture(c);
++  tex.colorSpace = THREE.SRGBColorSpace;
++  return tex;
++}
++
++function makePcbTexture(): THREE.CanvasTexture {
++  const c = document.createElement("canvas");
++  c.width = 256;
++  c.height = 512;
++  const ctx = c.getContext("2d")!;
++  ctx.fillStyle = "#14472c";
++  ctx.fillRect(0, 0, 256, 512);
++  ctx.strokeStyle = "#3ba364";
++  ctx.lineWidth = 2;
++  for (let i = 0; i < 28; i++) {
++    const x = 16 + ((i * 23) % 220);
++    ctx.beginPath();
++    ctx.moveTo(x, 20);
++    ctx.lineTo(x, 120 + (i % 5) * 65);
++    ctx.lineTo(x + 20, 140 + (i % 5) * 65);
++    ctx.stroke();
++  }
++  // Gold contact pads
++  ctx.fillStyle = "#d9b04c";
++  for (let i = 0; i < 12; i++) {
++    ctx.fillRect(28 + i * 16, 448, 9, 26);
++  }
++  const tex = new THREE.CanvasTexture(c);
++  tex.colorSpace = THREE.SRGBColorSpace;
++  return tex;
++}
++
++function makeLithiumFoilTexture(): THREE.CanvasTexture {
++  const c = document.createElement("canvas");
++  c.width = 256;
++  c.height = 256;
++  const ctx = c.getContext("2d")!;
++  const g = ctx.createLinearGradient(0, 0, 256, 256);
++  g.addColorStop(0, "#aeb6be");
++  g.addColorStop(0.5, "#cfd6dd");
++  g.addColorStop(1, "#8e969e");
++  ctx.fillStyle = g;
++  ctx.fillRect(0, 0, 256, 256);
++  ctx.fillStyle = "#22262b";
++  ctx.font = "bold 20px Arial";
++  ctx.fillText("Li-Ion 3.85V", 36, 86);
++  ctx.font = "bold 16px Arial";
++  ctx.fillText("4500mAh · 17.3Wh", 36, 114);
++  ctx.fillStyle = "#b52020";
++  ctx.font = "bold 17px Arial";
++  ctx.fillText("DO NOT PUNCTURE", 36, 168);
++  const tex = new THREE.CanvasTexture(c);
++  tex.colorSpace = THREE.SRGBColorSpace;
++  return tex;
++}
++
++export function buildBatteryWorkshop(): BatteryLabHandles {
++  const group = new THREE.Group();
++  group.name = "ElectronicsRepairWorkshop";
++  const obstacles: StaticObstacleCollider[] = [];
++
++  // 1. Dark weathered workshop concrete floor (generous 18x18m workshop bay so wide portrait cameras never see outside walls!)
++  const { map: floorMap, roughnessMap: floorRough } = makeWorkshopConcreteTextures();
++  floorMap.repeat.set(11, 11);
++  floorRough.repeat.set(11, 11);
++  const floor = new THREE.Mesh(
++    new THREE.PlaneGeometry(18, 18),
++    new THREE.MeshStandardMaterial({
++      map: floorMap,
++      roughnessMap: floorRough,
++      roughness: 0.78,
++      metalness: 0.06,
++    })
++  );
++  floor.rotation.x = -Math.PI / 2;
++  floor.receiveShadow = true;
++  group.add(floor);
++
++  // 2. Dark moody workshop walls + industrial paneling, conduit, safety signage, and pegboard tool wall
++  const wallMat = new THREE.MeshStandardMaterial({ color: 0x383f48, roughness: 0.88, metalness: 0.05 });
++  const dadoMat = new THREE.MeshStandardMaterial({ color: 0x262c33, roughness: 0.78, metalness: 0.14 });
++  const panelMat = new THREE.MeshStandardMaterial({ color: 0x434b56, roughness: 0.72, metalness: 0.22 });
++  const labSteelMaps = createProceduralSurfaceMaps({ size: 512, seed: 2271, baseColor: "#323942", roughness: 0.42, variation: 0.16, repeat: [2, 2] });
++  const labConcreteMaps = createProceduralSurfaceMaps({ size: 512, seed: 2273, baseColor: "#3a4048", roughness: 0.88, variation: 0.18, repeat: [4, 4] });
++  const darkSteel = createProceduralPbrMaterial("painted-metal", labSteelMaps, { color: "#272d35", roughness: 0.44, metalness: 0.76, clearcoat: 0.12 });
++  const chromeSteel = new THREE.MeshStandardMaterial({ color: 0xc8d0d8, roughness: 0.22, metalness: 0.92 });
++  const copperMat = new THREE.MeshStandardMaterial({ color: 0xc27b3c, roughness: 0.32, metalness: 0.86 });
++  const yellowAccent = new THREE.MeshStandardMaterial({ color: 0xd9a01e, roughness: 0.46, metalness: 0.18 });
++  const microFinish = makeMicroRoughnessTexture();
++  const brushedStainless = new THREE.MeshStandardMaterial({ color: 0xc8d0d8, roughness: 0.24, metalness: 0.94, roughnessMap: microFinish, bumpMap: microFinish, bumpScale: 0.00055, envMapIntensity: 1.35 });
++  const occluders: THREE.Object3D[] = [];
++
++  const addWall = (id: string, w: number, h: number, d: number, x: number, y: number, z: number) => {
++    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), wallMat);
++    m.name = id;
++    m.position.set(x, y, z);
++    m.receiveShadow = true;
++    group.add(m);
++    occluders.push(m);
++    obstacles.push({ id, box: createBoxFromObject(m, 0), role: "wall" });
++  };
++  addWall("wall_back", 14.5, 4.4, 0.24, 0, 2.2, -3.8);
++  addWall("wall_left", 0.24, 4.4, 16, -6.8, 2.2, 1.5);
++  addWall("wall_right", 0.24, 4.4, 16, 6.8, 2.2, 1.5);
++
++  // Industrial dado wainscot + hazard trim rail along back wall (eliminates blank gray void!)
++  const backDado = new THREE.Mesh(new THREE.BoxGeometry(13.4, 1.12, 0.04), dadoMat);
++  backDado.position.set(0, 0.56, -3.67);
++  backDado.receiveShadow = true;
++  const trimRail = new THREE.Mesh(new THREE.BoxGeometry(13.4, 0.055, 0.055), yellowAccent);
++  trimRail.position.set(0, 1.13, -3.66);
++  group.add(backDado, trimRail);
++
++  // Vertical wall pilasters & electrical conduit pipes along back wall for architectural rhythm
++  for (const px of [-3.1, -1.46, 1.65, 3.1]) {
++    const pilaster = new THREE.Mesh(new THREE.BoxGeometry(0.16, 3.6, 0.10), panelMat);
++    pilaster.position.set(px, 1.8, -3.64);
++    pilaster.receiveShadow = true;
++    group.add(pilaster);
++  }
++  const conduitH = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 7.2, 10), chromeSteel);
++  conduitH.rotation.z = Math.PI / 2;
++  conduitH.position.set(0, 2.86, -3.63);
++  const conduitV = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 1.74, 10), chromeSteel);
++  conduitV.position.set(1.42, 1.99, -3.63);
++  const breakerBox = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.52, 0.11), panelMat);
++  breakerBox.position.set(1.42, 1.78, -3.62);
++  breakerBox.castShadow = true;
++  group.add(conduitH, conduitV, breakerBox);
++
++  // Motivated ESD & Li-Ion Thermal Hazard workshop safety posters on back wall
++  const makePosterTex = (title: string, line1: string, line2: string, accent: string) => {
++    const c = document.createElement("canvas");
++    c.width = 512; c.height = 320;
++    const ctx = c.getContext("2d")!;
++    ctx.fillStyle = "#1b2028"; ctx.fillRect(0, 0, 512, 320);
++    ctx.fillStyle = accent; ctx.fillRect(14, 14, 484, 72);
++    ctx.fillStyle = "#111318"; ctx.font = "bold 36px Arial";
++    ctx.fillText(title, 34, 62);
++    ctx.fillStyle = "#e8edf3"; ctx.font = "bold 28px Arial";
++    ctx.fillText(line1, 30, 148);
++    ctx.fillStyle = "#aeb8c4"; ctx.font = "bold 23px monospace";
++    ctx.fillText(line2, 30, 206);
++    ctx.strokeStyle = accent; ctx.lineWidth = 6; ctx.strokeRect(10, 10, 492, 300);
++    const tex = new THREE.CanvasTexture(c);
++    tex.colorSpace = THREE.SRGBColorSpace;
++    return tex;
++  };
++  const liPoster = new THREE.Mesh(
++    new THREE.PlaneGeometry(0.84, 0.54),
++    new THREE.MeshStandardMaterial({ map: makePosterTex("CAUTION · LI-ION", "DO NOT PRY SWOLLEN CELLS", "USE PLASTIC SPUDGER ONLY", "#f59e0b"), roughness: 0.55 })
++  );
++  liPoster.position.set(-1.98, 2.42, -3.65);
++  const esdPoster = new THREE.Mesh(
++    new THREE.PlaneGeometry(0.92, 0.58),
++    new THREE.MeshStandardMaterial({ map: makePosterTex("ESD PROTECTED AREA", "GROUNDED WORKSTATION 04", "THERMAL CONTAINMENT READY", "#38bdf8"), roughness: 0.55 })
++  );
++  esdPoster.position.set(2.32, 1.88, -3.66);
++  group.add(liPoster, esdPoster);
++
++  // Heavy industrial steel storage rack with labeled ESD component bins (x=-2.25, z=-2.75 — clear of actor paths!)
++  const rack = new THREE.Group();
++  rack.name = "WorkshopStorageRack";
++  rack.position.set(-2.25, 0, -2.75);
++  rack.rotation.y = 0.16;
++  for (const [rx, rz] of [[-0.52, -0.22], [0.52, -0.22], [-0.52, 0.22], [0.52, 0.22]]) {
++    const post = new THREE.Mesh(new THREE.BoxGeometry(0.036, 2.05, 0.036), darkSteel);
++    post.position.set(rx, 1.025, rz);
++    post.castShadow = true;
++    rack.add(post);
++  }
++  const binBlue = new THREE.MeshStandardMaterial({ color: 0x226699, roughness: 0.52, metalness: 0.08 });
++  const binAmber = new THREE.MeshStandardMaterial({ color: 0xc2811c, roughness: 0.52, metalness: 0.08 });
++  for (const sy of [0.35, 0.92, 1.48, 2.0]) {
++    const shelf = new THREE.Mesh(new THREE.BoxGeometry(1.08, 0.028, 0.46), panelMat);
++    shelf.position.y = sy;
++    shelf.receiveShadow = true;
++    rack.add(shelf);
++    if (sy < 1.9) {
++      for (let bi = 0; bi < 4; bi++) {
++        const bin = new THREE.Mesh(new THREE.BoxGeometry(0.21, 0.15, 0.34), bi % 2 === 0 ? binBlue : binAmber);
++        bin.position.set(-0.36 + bi * 0.24, sy + 0.09, 0.02);
++        bin.castShadow = true;
++        rack.add(bin);
++      }
++    }
++  }
++  group.add(rack);
++  occluders.push(rack);
++  obstacles.push({ id: "workshop_storage_rack", box: createBoxFromObject(rack, 0.02), role: "furniture" });
++
++  // Overhead suspended LED linear shop light fixture motivating the workshop key light
++  const fixture = new THREE.Group();
++  fixture.position.set(0, 2.78, -0.55);
++  const housing = new THREE.Mesh(new THREE.BoxGeometry(1.55, 0.055, 0.18), darkSteel);
++  const diffuser = new THREE.Mesh(
++    new THREE.PlaneGeometry(1.46, 0.13),
++    new THREE.MeshStandardMaterial({ color: 0xfff8eb, emissive: 0xffefd2, emissiveIntensity: 2.2 })
++  );
++  diffuser.rotation.x = Math.PI / 2;
++  diffuser.position.y = -0.029;
++  for (const sx of [-0.62, 0.62]) {
++    const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 1.4, 8), chromeSteel);
++    rod.position.set(sx, 0.72, 0);
++    fixture.add(rod);
++  }
++  fixture.add(housing, diffuser);
++  group.add(fixture);
++
++  // Pegboard mounted on back wall with hanging workshop tools for rich background depth
++  const pegboard = new THREE.Mesh(
++    new THREE.BoxGeometry(2.6, 1.15, 0.03),
++    new THREE.MeshStandardMaterial({ map: makePegboardTexture(), roughness: 0.65, metalness: 0.35 })
++  );
++  pegboard.position.set(0, 1.72, -3.66);
++  pegboard.receiveShadow = true;
++  group.add(pegboard);
++
++  // Hanging screwdrivers on pegboard
++  const handleColors = [0xc93b2b, 0x2e77b8, 0xd49a24, 0x2a8c55];
++  for (let i = 0; i < 4; i++) {
++    const sx = -0.75 + i * 0.16;
++    const hMesh = new THREE.Mesh(
++      new THREE.CylinderGeometry(0.016, 0.014, 0.11, 12),
++      new THREE.MeshStandardMaterial({ color: handleColors[i], roughness: 0.45 })
++    );
++    hMesh.position.set(sx, 1.88, -3.62);
++    const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.16, 8), chromeSteel);
++    shaft.position.set(sx, 1.74, -3.62);
++    group.add(hMesh, shaft);
++  }
++
++  // 3. HEAVY ESD ELECTRONICS WORKBENCH (centered at x=0, z=-0.55, top height = 0.86m!)
++  const bench = new THREE.Group();
++  bench.name = "ESD_Workbench";
++  bench.position.set(0, 0, -0.55);
++
++  const benchW = 1.65;
++  const benchD = 0.78;
++  const benchH = 0.86;
++  const topThickness = 0.048;
++
++  const tabletop = new THREE.Mesh(
++    new THREE.BoxGeometry(benchW, topThickness, benchD),
++    new THREE.MeshStandardMaterial({ map: makeWoodBenchTexture(), roughness: 0.62, metalness: 0.04 })
++  );
++  tabletop.position.y = benchH - topThickness * 0.5;
++  tabletop.castShadow = true;
++  tabletop.receiveShadow = true;
++  bench.add(tabletop);
++
++  // Steel edge apron & 4 bolted square legs + lower storage shelf
++  const apron = new THREE.Mesh(new THREE.BoxGeometry(benchW - 0.06, 0.055, benchD - 0.06), darkSteel);
++  apron.position.y = benchH - topThickness - 0.028;
++  bench.add(apron);
++
++  const legOffsets: Array<[number, number]> = [
++    [-benchW * 0.46, -benchD * 0.42],
++    [benchW * 0.46, -benchD * 0.42],
++    [-benchW * 0.46, benchD * 0.42],
++    [benchW * 0.46, benchD * 0.42],
++  ];
++  for (const [lx, lz] of legOffsets) {
++    const leg = new THREE.Mesh(new THREE.BoxGeometry(0.055, benchH - topThickness, 0.055), darkSteel);
++    leg.position.set(lx, (benchH - topThickness) * 0.5, lz);
++    leg.castShadow = true;
++    leg.receiveShadow = true;
++    bench.add(leg);
++    const footPad = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.042, 0.014, 14), darkSteel);
++    footPad.position.set(lx, 0.007, lz);
++    bench.add(footPad);
++  }
++  const lowerShelf = new THREE.Mesh(new THREE.BoxGeometry(benchW - 0.14, 0.028, benchD - 0.16), darkSteel);
++  lowerShelf.position.y = 0.24;
++  lowerShelf.receiveShadow = true;
++  bench.add(lowerShelf);
++
++  // Anti-static ESD mat resting flush on tabletop (`y = 0.862`)
++  const esdMat = new THREE.Mesh(
++    new THREE.BoxGeometry(0.84, 0.006, 0.54),
++    new THREE.MeshStandardMaterial({ map: makeEsdMatTexture(), roughness: 0.68, metalness: 0.04 })
++  );
++  esdMat.position.set(0.06, benchH + 0.003, 0.05);
++  esdMat.receiveShadow = true;
++  bench.add(esdMat);
++
++  group.add(bench);
++  occluders.push(bench);
++  obstacles.push({ id: "esd_workbench", box: createBoxFromObject(bench, 0.015), role: "furniture" });
++
++  // Secondary motivated bench detail: compact solder reel & ESD mat grounding snap (rear-right, clear of phone/spudger!)
++  const solderBase = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.052, 0.012, 16), darkSteel);
++  solderBase.position.set(0.62, benchH + 0.006, -0.34);
++  const solderSpool = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.056, 16), chromeSteel);
++  solderSpool.position.set(0.62, benchH + 0.038, -0.34);
++  const esdSnap = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.008, 12), yellowAccent);
++  esdSnap.position.set(-0.32, benchH + 0.009, -0.27);
++  group.add(solderBase, solderSpool, esdSnap);
++  // v2.2.7 procedural workshop detail: coiled ESD grounding cord + magnetic stainless screw tray + precision tweezers
++  const cordPts: THREE.Vector3[] = [];
++  for (let i = 0; i <= 32; i++) {
++    const t = i / 32;
++    const coil = Math.sin(t * Math.PI * 10) * 0.008;
++    cordPts.push(new THREE.Vector3(-0.32 - t * 0.22 + coil * 0.4, benchH + 0.011 + Math.abs(coil) * 0.5, -0.27 - t * 0.24));
++  }
++  const esdCord = new THREE.Mesh(
++    new THREE.TubeGeometry(new THREE.CatmullRomCurve3(cordPts), 40, 0.0035, 8, false),
++    createProceduralPbrMaterial("rubber", labConcreteMaps, { color: "#1c2228", roughness: 0.85 })
++  );
++  const screwTray = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.044, 0.014, 24), brushedStainless);
++  screwTray.position.set(0.46, benchH + 0.007, -0.52);
++  screwTray.castShadow = true;
++  const tweezerA = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.003, 0.006), chromeSteel);
++  tweezerA.position.set(0.50, benchH + 0.004, -0.30);
++  tweezerA.rotation.y = 0.52;
++  group.add(esdCord, screwTray, tweezerA);
++
++  // 4. BENCH DC POWER SUPPLY / OSCILLOSCOPE (`x = -0.52, y = 0.86, z = -0.72`)
++  const scope = new THREE.Group();
++  scope.position.set(-0.52, benchH, -0.70);
++  scope.rotation.y = 0.28;
++
++  const scopeBody = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.20, 0.24), darkSteel);
++  scopeBody.position.y = 0.10;
++  scopeBody.castShadow = true;
++  scope.add(scopeBody);
++
++  const bezel = new THREE.Mesh(
++    new THREE.BoxGeometry(0.30, 0.18, 0.015),
++    new THREE.MeshStandardMaterial({ color: 0x3b434d, roughness: 0.5, metalness: 0.4 })
++  );
++  bezel.position.set(0, 0.10, 0.12);
++  scope.add(bezel);
++
++  // Live dynamic oscilloscope / DC supply readout canvas
++  const screenCanvas = document.createElement("canvas");
++  screenCanvas.width = 256;
++  screenCanvas.height = 128;
++  const screenTexture = new THREE.CanvasTexture(screenCanvas);
++  screenTexture.colorSpace = THREE.SRGBColorSpace;
++  const screenMat = new THREE.MeshBasicMaterial({ map: screenTexture });
++  const screenMesh = new THREE.Mesh(new THREE.PlaneGeometry(0.18, 0.10), screenMat);
++  screenMesh.position.set(-0.04, 0.115, 0.129);
++  scope.add(screenMesh);
++
++  for (let k = 0; k < 2; k++) {
++    const knob = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.018, 0.018, 16), chromeSteel);
++    knob.rotation.x = Math.PI / 2;
++    knob.position.set(0.095, 0.13 - k * 0.055, 0.132);
++    scope.add(knob);
++  }
++  const redPost = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.01, 0.02, 12), new THREE.MeshStandardMaterial({ color: 0xd12828 }));
++  redPost.rotation.x = Math.PI / 2;
++  redPost.position.set(0.07, 0.038, 0.132);
++  const blkPost = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.01, 0.02, 12), darkSteel);
++  blkPost.rotation.x = Math.PI / 2;
++  blkPost.position.set(0.11, 0.038, 0.132);
++  scope.add(redPost, blkPost);
++  group.add(scope);
++
++  // 5. ARTICULATED GOOSENECK LED BENCH LAMP (`x = 0.56, y = 0.86, z = -0.74`)
++  const lamp = new THREE.Group();
++  lamp.name = "gooseneck_bench_lamp_geometry";
++  lamp.position.set(0.56, benchH, -0.74);
++  const lampBase = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.095, 0.028, 20), darkSteel);
++  lampBase.position.y = 0.014;
++  lamp.add(lampBase);
++  const neckCurve = new THREE.CatmullRomCurve3([
++    new THREE.Vector3(0, 0.028, 0),
++    new THREE.Vector3(0.02, 0.34, 0.02),
++    new THREE.Vector3(-0.18, 0.56, 0.14),
++    new THREE.Vector3(-0.34, 0.52, 0.22),
++  ]);
++  const neck = new THREE.Mesh(new THREE.TubeGeometry(neckCurve, 24, 0.011, 10, false), darkSteel);
++  lamp.add(neck);
++  const lampHead = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.026, 0.075), darkSteel);
++  lampHead.position.set(-0.36, 0.51, 0.23);
++  lampHead.rotation.z = 0.18;
++  lamp.add(lampHead);
++  const ledStrip = new THREE.Mesh(
++    new THREE.PlaneGeometry(0.21, 0.055),
++    new THREE.MeshStandardMaterial({ color: 0xfff3d8, emissive: 0xffdf9e, emissiveIntensity: 3.2 })
++  );
++  ledStrip.rotation.x = Math.PI / 2;
++  ledStrip.position.set(-0.36, 0.495, 0.23);
++  lamp.add(ledStrip);
++  group.add(lamp);
++
++  // 6. HERO PROP: OPEN SMARTPHONE CHASSIS + SWOLLEN LITHIUM-ION POUCH BATTERY (`0.02, 0.866, -0.34`, comfortably in natural arm reach!)
++  const batteryWorldPos: [number, number, number] = [0.02, benchH + 0.028, -0.34];
++  const phoneGroup = new THREE.Group();
++  phoneGroup.name = "HeroOpenSmartphoneAndBattery";
++  phoneGroup.position.set(0.02, benchH + 0.006, -0.34);
++  phoneGroup.rotation.y = 0.14;
++
++  // Anodized titanium smartphone chassis frame (scaled cleanly ~1.4x for crisp 9:16 macro legibility!)
++  const phoneBody = new THREE.Mesh(
++    new THREE.BoxGeometry(0.145, 0.012, 0.265),
++    new THREE.MeshStandardMaterial({ color: 0x2c323b, roughness: 0.32, metalness: 0.86, roughnessMap: microFinish, bumpMap: microFinish, bumpScale: 0.0012, envMapIntensity: 1.2 })
++  );
++  phoneBody.position.y = 0.006;
++  phoneBody.castShadow = true;
++  phoneBody.receiveShadow = true;
++  phoneGroup.add(phoneBody);
++
++  // Green silkscreened logic board along right side of chassis
++  const pcb = new THREE.Mesh(
++    new THREE.BoxGeometry(0.044, 0.005, 0.22),
++    new THREE.MeshStandardMaterial({ map: makePcbTexture(), roughness: 0.48, metalness: 0.18 })
++  );
++  pcb.position.set(0.042, 0.014, 0.0);
++  phoneGroup.add(pcb);
++
++  // IC chips & gold camera connector on PCB
++  for (const cz of [-0.055, 0.015, 0.072]) {
++    const ic = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.006, 0.024), darkSteel);
++    ic.position.set(0.042, 0.018, cz);
++    phoneGroup.add(ic);
++  }
++  const flexRibbon = new THREE.Mesh(new THREE.BoxGeometry(0.024, 0.003, 0.018), copperMat);
++  flexRibbon.position.set(0.012, 0.016, 0.032);
++  phoneGroup.add(flexRibbon);
++
++  // Four miniature Torx chassis fasteners add mechanically plausible scale cues to the hero insert.
++  const fastenerMat = new THREE.MeshStandardMaterial({ color: 0x87919b, roughness: 0.28, metalness: 0.94, roughnessMap: microFinish });
++  const fastenerSlotMat = new THREE.MeshStandardMaterial({ color: 0x303943, roughness: 0.42, metalness: 0.72 });
++  for (const sx of [-0.064, 0.064]) {
++    for (const sz of [-0.119, 0.119]) {
++      const head = new THREE.Mesh(new THREE.CylinderGeometry(0.0042, 0.0042, 0.0022, 12), fastenerMat);
++      head.position.set(sx, 0.0132, sz);
++      phoneGroup.add(head);
++      const slot = new THREE.Mesh(new THREE.BoxGeometry(0.0048, 0.0008, 0.0009), fastenerSlotMat);
++      slot.position.set(sx, 0.0145, sz);
++      phoneGroup.add(slot);
++    }
++  }
++
++  // Physically swollen puffed foil Lithium-Ion Pouch Battery!
++  const pouchGeo = new THREE.SphereGeometry(0.055, 28, 20);
++  pouchGeo.scale(0.76, 0.34, 1.65); // Puffed pillow-shaped foil pouch!
++  const pouchMesh = new THREE.Mesh(
++    pouchGeo,
++    new THREE.MeshPhysicalMaterial({
++      map: makeLithiumFoilTexture(),
++      roughness: 0.30,
++      metalness: 0.66,
++      roughnessMap: microFinish,
++      bumpMap: microFinish,
++      bumpScale: 0.00075,
++      clearcoat: 0.12,
++      clearcoatRoughness: 0.42,
++      envMapIntensity: 1.15,
++    })
++  );
++  pouchMesh.position.set(-0.022, 0.022, 0.005);
++  pouchMesh.castShadow = true;
++  phoneGroup.add(pouchMesh);
++
++  // Foil crimp edges around battery pouch
++  const crimpMat = new THREE.MeshStandardMaterial({ color: 0x9aa2ab, roughness: 0.25, metalness: 0.85 });
++  const crimpTop = new THREE.Mesh(new THREE.BoxGeometry(0.078, 0.003, 0.012), crimpMat);
++  crimpTop.position.set(-0.022, 0.014, -0.092);
++  const crimpBot = new THREE.Mesh(new THREE.BoxGeometry(0.078, 0.003, 0.012), crimpMat);
++  crimpBot.position.set(-0.022, 0.014, 0.102);
++  phoneGroup.add(crimpTop, crimpBot);
++
++  // Glowing incandescent puncture slit (activates at exact puncture frame f156!)
++  const punctureGlow = new THREE.Mesh(
++    new THREE.SphereGeometry(0.016, 14, 12),
++    new THREE.MeshBasicMaterial({ color: 0xff6b1a, transparent: true, opacity: 0 })
++  );
++  punctureGlow.position.set(0.008, 0.032, 0.015);
++  phoneGroup.add(punctureGlow);
++
++  group.add(phoneGroup);
++
++  // 7. HERO PROP: KNURLED STAINLESS STEEL PRY SPUDGER TOOL
++  const spudgerRestPos: [number, number, number] = [0.24, benchH + 0.014, -0.30];
++  const spudgerGroup = new THREE.Group();
++  spudgerGroup.name = "HeroSteelPrySpudger";
++  spudgerGroup.position.set(...spudgerRestPos);
++
++  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.18, 20), brushedStainless);
++  shaft.rotation.z = Math.PI / 2;
++  shaft.castShadow = true;
++  spudgerGroup.add(shaft);
++
++  // Knurled grip band in center
++  const grip = new THREE.Mesh(
++    new THREE.CylinderGeometry(0.0085, 0.0085, 0.068, 16),
++    new THREE.MeshStandardMaterial({ color: 0x3b444e, roughness: 0.55, metalness: 0.72 })
++  );
++  grip.rotation.z = Math.PI / 2;
++  spudgerGroup.add(grip);
++
++  // Tapered flat metal chisel tip at -X end (`local x = -0.105..-0.129`)
++  const tip = new THREE.Mesh(new THREE.BoxGeometry(0.048, 0.0025, 0.015), brushedStainless);
++  tip.position.set(-0.105, 0, 0);
++  spudgerGroup.add(tip);
++
++  // Explicit authored DCC/scene locators for v2.2.6 deterministic prop contact & auditGripContact()
++  const spudgerGripAnchor = new THREE.Object3D();
++  spudgerGripAnchor.name = "spudger_grip_anchor";
++  spudgerGripAnchor.position.set(0.02, 0.0, 0.0); // Measured center of knurled grip sleeve
++  spudgerGroup.add(spudgerGripAnchor);
++
++  const spudgerTipAnchor = new THREE.Object3D();
++  spudgerTipAnchor.name = "spudger_tip_anchor";
++  spudgerTipAnchor.position.set(-0.129, 0.0, 0.0); // Exact chisel puncture tip
++  spudgerGroup.add(spudgerTipAnchor);
++
++  group.add(spudgerGroup);
++
++  // Dynamic scope readout updater (normal 4.20V -> red SHORT 18.4A 420°C at puncture!)
++  function updateScopeScreen(shorted: boolean, frame: number) {
++    const ctx = screenCanvas.getContext("2d")!;
++    ctx.fillStyle = shorted ? "#290909" : "#071a20";
++    ctx.fillRect(0, 0, 256, 128);
++
++    ctx.strokeStyle = shorted ? "rgba(255,70,50,0.28)" : "rgba(40,210,235,0.2)";
++    ctx.lineWidth = 1;
++    for (let x = 0; x < 256; x += 32) {
++      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 128); ctx.stroke();
++    }
++    for (let y = 0; y < 128; y += 32) {
++      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(256, y); ctx.stroke();
++    }
++
++    // Waveform trace
++    ctx.strokeStyle = shorted ? "#ff4026" : "#38e8ff";
++    ctx.lineWidth = 3;
++    ctx.beginPath();
++    for (let x = 0; x < 256; x += 4) {
++      const amp = shorted ? 24 : 4;
++      const freq = shorted ? 0.32 : 0.08;
++      const y = 92 + Math.sin(x * freq + frame * 0.65) * amp;
++      if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
++    }
++    ctx.stroke();
++
++    ctx.fillStyle = shorted ? "#ff5238" : "#5ef2ff";
++    ctx.font = "bold 24px monospace";
++    ctx.fillText(shorted ? "SHORT 18.4A" : "4.20V  0.02A", 14, 34);
++    ctx.font = "bold 18px monospace";
++    ctx.fillStyle = shorted ? "#ffd166" : "#9be8f2";
++    ctx.fillText(shorted ? "TEMP: 420°C !" : "CELL: SWOLLEN", 14, 62);
++    screenTexture.needsUpdate = true;
++  }
++  updateScopeScreen(false, 0);
++
++  // Use the actual authored puncture-glow locator on the pouch, not the phone/battery group origin.
++  // This keeps contact QA tied to the visible target surface rather than an approximate center point.
++  group.updateMatrixWorld(true);
++  const batteryPunctureTarget = new THREE.Vector3();
++  punctureGlow.getWorldPosition(batteryPunctureTarget);
++
++  return {
++    group,
++    lamp,
++    occluders,
++    obstacles,
++    phoneGroup,
++    pouchMesh,
++    punctureGlow,
++    spudgerGroup,
++    spudgerGripAnchor,
++    spudgerTipAnchor,
++    screenCanvas,
++    screenTexture,
++    updateScopeScreen,
++    batteryWorldPos,
++    batteryPunctureTargetWorld: [batteryPunctureTarget.x, batteryPunctureTarget.y, batteryPunctureTarget.z],
++    spudgerRestPos,
++  };
++}
+--- /dev/null
++++ b/src/LithiumBatteryProofV227.tsx
+@@ -0,0 +1,1375 @@
++import React, { useEffect, useRef, useState } from "react";
++import * as THREE from "three";
++import { Audio, cancelRender, continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
++import voMeta from "./battery_proof_beats.json";
++import { buildBatteryWorkshop, type BatteryLabHandles } from "./batteryLabWorldV227";
++import {
++  createMocapActor,
++  loadCharacterGLB,
++  loadMocapPackWithRig,
++  type ZackFacialExpression,
++  type ZackMocapActor,
++  type ZackMocapClipName,
++} from "./runtime_v227/zackMocapEngine";
++import { compareCharacterRigs, inspectCharacterObject } from "./runtime_v227/zackCharacterStudio";
++import {
++  BUNDLED_MOTION_CLIP_INFO,
++  resolveActionAtFrame,
++  validateActionTimeline,
++  type ZackActionSegment,
++} from "./runtime_v227/zackActionDirector";
++import {
++  auditZackCameraGrammar,
++  evaluateZackShotCamera,
++  type CameraImpactEvent,
++  type ZackCameraShotSpec,
++} from "./runtime_v227/zackCameraDirector";
++import {
++  applyZackHDRILighting,
++  fitPropToRealWorldHeight,
++  fitPropToRealWorldMaxDim,
++  REAL_WORLD_SCALE_M,
++} from "./runtime_v227/zackHDRILighting";
++import {
++  createBurstParticles,
++  createSteamJetEmitter,
++  projectWorldToScreen,
++  type BurstParticlesHandle,
++  type SteamJetHandle,
++} from "./runtime_v227/zackDiegeticFX";
++import {
++  auditFullScenePhysics,
++  auditSoleSurfaceContact,
++  assertSoleSurfaceContact,
++  createBoxFromObject,
++  type StaticObstacleCollider,
++} from "./runtime_v227/zackPhysicsGate";
++import { createDetailedIndustrialProp } from "./runtime_v227/zackProceduralAssetForge";
++import {
++  assertGripContact,
++  assertPropPointContact,
++  auditGripContact,
++  auditPropPointContact,
++  computePropAnchorWorldFromHandPose,
++  evaluatePropAttachmentFrame,
++  solveHandPivotForPropAnchor,
++  type BoneGripPose,
++  type PropWorldPose,
++} from "./runtime_v227/zackPropContact";
++import {
++  auditPortraitFrame,
++  fitCameraToBounds,
++  mergeCinematicBounds,
++} from "./runtime_v227/zackCinematicFraming";
++import {
++  PORTRAIT_COMPOSITION_POLICIES,
++  auditPortraitComposition,
++  assertPortraitComposition,
++  auditCriticalPointVisibility,
++  assertCriticalPointsVisible,
++} from "./runtime_v227/zackCompositionGate";
++import { validateCharacterProductionApproval } from "./runtime_v227/zackCharacterProductionGate";
++import { auditAssetQualityEvidence, auditSceneRenderBudget, auditWorldLayerEvidence } from "./runtime_v227/zackCinematicQualityGate";
++
++/**
++ * Zack Cinema Master v2.2.7 — Bounded 8.0-Second Proof Scene: "The Lithium Battery Puncture"
++ * (240 frames @ 30fps, 1080x1920 vertical 9:16)
++ *
++ * Full v2.2.7 integration per TRY_THIS_PROMPT_V2.2.6.md:
++ *  1. Mocap retargeting test via loadMocapPackWithRig() + compareCharacterRigs() + opt-in
++ *     mocapSourceSkeleton on Devon (toggleable via TEST_RETARGET_DEVON after visual inspection).
++ *  2. Measured palm/tool locators (`palm_contact_anchor` on mixamorigRightHand, `spudger_grip_anchor`
++ *     on spudgerGroup) + deterministic absolute-frame evaluatePropAttachmentFrame() (f96..f167 held,
++ *     f168 released) + blocking assertGripContact() audited across 7 hold frames.
++ *  3. Authored world-space wrist orientation track (`handOrientationTracks.right`) sampled via
++ *     resolveActionAtFrame() and passed to rightHandQuaternionWorld after arm IK.
++ *  4. Shot-bounds portrait camera fitting via mergeCinematicBounds() + fitCameraToBounds() once at
++ *     scene setup (stable per shot, separate macro battery/tool bounds for Shot 3) + auditPortraitFrame()
++ *     logged on anticipation/contact/peak/recovery QA frames.
++ *  5. Role-based physical lookdev pass enabled on base GLBs (no fabricated structural/clothing edits).
++ */
++
++/**
++ * Reverted to `false` (direct binding) after visual testing with `TEST_RETARGET_DEVON = true`
++ * (`production_v223/qa/stills_retarget_test/f020_est.png..f224_context.png`):
++ * SkeletonUtils.retargetClip() twisted Devon's neck, shoulders, and arms because zack_mocap_pack.glb
++ * is already pre-retargeted 1:1 in Blender onto the MPFB2 Mixamo rig while Three.js's helper drops the
++ * Blender Z-up root orientation. Direct binding preserves exact anatomy (see Arthur vs Devon in test stills).
++ */
++const TEST_RETARGET_DEVON = false;
++
++const ATTACH_START_FRAME = 96;  // First held frame (exact pickup contact!)
++const PUNCTURE_FRAME = voMeta.punctureFrame; // 156
++const RELEASE_FRAME = 167;      // First detached frame inside tech-reach-and-pry (last held frame = f166!)
++const PROP_POINT_QA_FRAMES = new Set([96, 120, 138, 150, 156]);
++// Switched to "blocking" mode after diagnostic still verification — all composition, visibility, sole, grip, tip, and physics gates block delivery!
++const VISUAL_QA_MODE = "blocking" as "diagnostic" | "blocking";
++
++// Measured on male_casual_african.glb mixamorigRightHand: +Y = distal, +X = dorsal (back of hand), -X = palm.
++// Place palm anchor on the true palmar side (-X) so the spudger sits inside the closed palm and fingers curl over it.
++const PALM_ANCHOR_LOCAL: [number, number, number] = [-0.016, 0.088, 0.012];
++const SPUDGER_GRIP_ANCHOR_LOCAL: [number, number, number] = [0.02, 0.0, 0.0];
++const SPUDGER_TIP_ANCHOR_LOCAL: [number, number, number] = [-0.129, 0.0, 0.0];
++// Rotate spudger -90 deg around Z so spudger's -X chisel tip points cleanly along RightHand's +Y finger axis!
++const GRIP_ROT_Z_NEG90: [number, number, number, number] = [0, 0, -Math.SQRT1_2, Math.SQRT1_2];
++const SPUDGER_GRIP_POSE: BoneGripPose = {
++  // q(-90Z) * [0.02, 0, 0] = [0, -0.02, 0]; offset position by +0.02 in Y so anchors coincide at 0.000m!
++  position: [-0.016, 0.108, 0.012],
++  quaternion: GRIP_ROT_Z_NEG90,
++  scale: [1, 1, 1],
++};
++
++// Precompute authored world-space wrist quaternions so RightHand's +Y axis aims straight along the tool tip
++// AND +X (dorsal / back of hand on Mixamo RightHand) faces UPWARD so the palm faces DOWNWARD over the bench!
++function makeWristWorldQuat(aimDir: [number, number, number], dorsalDirHint: [number, number, number] = [0, 1, 0]): [number, number, number, number] {
++  const yAxis = new THREE.Vector3(...aimDir).normalize();
++  const dorsalHint = new THREE.Vector3(...dorsalDirHint).normalize();
++  // Project dorsalHint orthogonal to yAxis -> becomes +X (dorsal upward -> palm downward over spudger!)
++  const xAxis = dorsalHint.clone().addScaledVector(yAxis, -dorsalHint.dot(yAxis));
++  if (xAxis.lengthSq() < 1e-5) xAxis.set(0, 1, 0);
++  xAxis.normalize();
++  const zAxis = new THREE.Vector3().crossVectors(xAxis, yAxis).normalize();
++  const m = new THREE.Matrix4().makeBasis(xAxis, yAxis, zAxis);
++  const q = new THREE.Quaternion().setFromRotationMatrix(m).normalize();
++  return [q.x, q.y, q.z, q.w];
++}
++
++// Overhand palm-down grip orientations aiming spudger chisel tip (+Y) straight into swollen battery seam!
++const WRIST_Q_APPROACH = makeWristWorldQuat([-0.35, -0.78, -0.52], [0, 1, 0]);
++const WRIST_Q_PICKUP   = makeWristWorldQuat([-0.76, -0.48, -0.44], [0, 1, 0]);
++const WRIST_Q_AIM      = makeWristWorldQuat([-0.82, -0.46, -0.34], [0, 1, 0]);
++const WRIST_Q_PUNCTURE = makeWristWorldQuat([-0.80, -0.48, -0.36], [0, 1, 0]);
++const WRIST_Q_RELEASE  = makeWristWorldQuat([-0.45, -0.25, -0.85], [0, 1, 0]);
++// Left-hand palm-down bench-stabilization orientation (replaces Interact generic pointing gesture!)
++const LEFT_WRIST_Q_STABILIZE = makeWristWorldQuat([0.38, -0.42, -0.82], [0, 1, 0]);
++
++const IMPACT_EVENTS: CameraImpactEvent[] = [
++  { frame: PUNCTURE_FRAME, strengthM: 0.026, decayFrames: 10, fovPunchDeg: 1.0 },
++];
++
++// Authored action segments with world-space wrist orientation tracks + frame-authored facial morph tracks!
++const TECH_ACTIONS: ZackActionSegment[] = [
++  {
++    id: "tech-walk-to-bench",
++    characterId: "tech_repair",
++    startFrame: 0,
++    endFrame: 59,
++    clip: "Walk_Loop",
++    speed: 1.0,
++    blendInFrames: 0,
++    expression: "focused",
++  },
++  {
++    id: "tech-reach-and-pry",
++    characterId: "tech_repair",
++    startFrame: 60,
++    endFrame: 167,
++    // Interact is a catalogued 2.0s full-body action. At 0.55x it spans this 3.6s task window,
++    // replacing the old frozen Idle_Relaxed_Loop while retaining the audited hand/tool IK.
++    clip: "Interact",
++    speed: 0.55,
++    blendInFrames: 10,
++    expression: "focused",
++    handOrientationTracks: {
++      right: [
++        { frame: 72, quaternion: WRIST_Q_APPROACH },
++        { frame: ATTACH_START_FRAME, quaternion: WRIST_Q_PICKUP },
++        { frame: 120, quaternion: WRIST_Q_AIM },
++        { frame: PUNCTURE_FRAME, quaternion: WRIST_Q_PUNCTURE },
++        { frame: RELEASE_FRAME, quaternion: WRIST_Q_RELEASE },
++      ],
++    },
++    handheldProps: [
++      {
++        propId: "steel-spudger",
++        hand: "right",
++        attachStartFrame: ATTACH_START_FRAME,
++        releaseFrame: RELEASE_FRAME,
++        gripPose: SPUDGER_GRIP_POSE,
++      },
++    ],
++    facialMorphTrack: [
++      { frame: 60, weights: { eyeBlinkLeft: 0, eyeBlinkRight: 0, browDownLeft: 0.24, browDownRight: 0.24, eyeSquintLeft: 0.16, eyeSquintRight: 0.16 } },
++      { frame: 96, weights: { eyeBlinkLeft: 0, eyeBlinkRight: 0, browDownLeft: 0.44, browDownRight: 0.44, eyeSquintLeft: 0.30, eyeSquintRight: 0.30, mouthPressLeft: 0.26, mouthPressRight: 0.26 } },
++      { frame: 155, weights: { eyeBlinkLeft: 0, eyeBlinkRight: 0, browDownLeft: 0.56, browDownRight: 0.56, eyeSquintLeft: 0.36, eyeSquintRight: 0.36, mouthPressLeft: 0.32, mouthPressRight: 0.32 } },
++      { frame: 156, weights: { eyeBlinkLeft: 0, eyeBlinkRight: 0, eyeWideLeft: 0.78, eyeWideRight: 0.78, browInnerUp: 0.72, jawOpen: 0.40 } },
++      { frame: 167, weights: { eyeBlinkLeft: 0, eyeBlinkRight: 0, eyeWideLeft: 0.94, eyeWideRight: 0.94, browInnerUp: 0.90, jawOpen: 0.60, mouthFrownLeft: 0.38, mouthFrownRight: 0.38 } },
++    ],
++  },
++  {
++    id: "tech-puncture-recoil",
++    characterId: "tech_repair",
++    startFrame: 168,
++    endFrame: 181,
++    clip: "Hit_Chest",
++    blendInFrames: 3,
++    holdAfter: "hold-last-frame",
++    expression: "shocked",
++    facialMorphTrack: [
++      { frame: 168, weights: { eyeBlinkLeft: 0, eyeBlinkRight: 0, eyeWideLeft: 0.94, eyeWideRight: 0.94, browInnerUp: 0.90, browOuterUpLeft: 0.78, browOuterUpRight: 0.78, jawOpen: 0.62, mouthFrownLeft: 0.40, mouthFrownRight: 0.40 } },
++      { frame: 181, weights: { eyeBlinkLeft: 0, eyeBlinkRight: 0, eyeWideLeft: 0.90, eyeWideRight: 0.90, browInnerUp: 0.84, jawOpen: 0.50, mouthFrownLeft: 0.42, mouthFrownRight: 0.42 } },
++    ],
++  },
++  {
++    id: "tech-turn-and-retreat",
++    characterId: "tech_repair",
++    startFrame: 182,
++    endFrame: 209,
++    clip: "Walk_Loop",
++    speed: 1.0,
++    blendInFrames: 8,
++    expression: "shocked",
++    facialMorphTrack: [
++      { frame: 182, weights: { eyeBlinkLeft: 0, eyeBlinkRight: 0, eyeWideLeft: 0.88, eyeWideRight: 0.88, browInnerUp: 0.82, jawOpen: 0.46, mouthFrownLeft: 0.38, mouthFrownRight: 0.38 } },
++      { frame: 198, weights: { eyeBlinkLeft: 0, eyeBlinkRight: 0, eyeWideLeft: 0.78, eyeWideRight: 0.78, browInnerUp: 0.72, jawOpen: 0.30, mouthFrownLeft: 0.34, mouthFrownRight: 0.34 } },
++      { frame: 209, weights: { eyeBlinkLeft: 0, eyeBlinkRight: 0, eyeWideLeft: 0.70, eyeWideRight: 0.70, browInnerUp: 0.64, jawOpen: 0.22, mouthFrownLeft: 0.30, mouthFrownRight: 0.30 } },
++    ],
++  },
++  {
++    id: "tech-final-alert",
++    characterId: "tech_repair",
++    startFrame: 210,
++    endFrame: 239,
++    clip: "Idle_Relaxed_Loop",
++    blendInFrames: 8,
++    expression: "shocked",
++    facialMorphTrack: [
++      { frame: 210, weights: { eyeBlinkLeft: 0, eyeBlinkRight: 0, eyeWideLeft: 0.70, eyeWideRight: 0.70, browInnerUp: 0.64, jawOpen: 0.22, mouthFrownLeft: 0.30, mouthFrownRight: 0.30 } },
++      { frame: 239, weights: { eyeBlinkLeft: 0, eyeBlinkRight: 0, eyeWideLeft: 0.56, eyeWideRight: 0.56, browInnerUp: 0.48, jawOpen: 0.12, mouthFrownLeft: 0.25, mouthFrownRight: 0.25 } },
++    ],
++  },
++];
++
++const MENTOR_ACTIONS: ZackActionSegment[] = [
++  {
++    id: "mentor-observe-calm",
++    characterId: "shop_mentor",
++    startFrame: 0,
++    endFrame: 155,
++    clip: "Idle_Relaxed_Loop",
++    blendInFrames: 0,
++    expression: "focused",
++  },
++  {
++    id: "mentor-startle",
++    characterId: "shop_mentor",
++    startFrame: 156,
++    endFrame: 195,
++    clip: "Hit_Chest",
++    blendInFrames: 2,
++    holdAfter: "hold-last-frame",
++    expression: "shocked",
++  },
++  {
++    id: "mentor-side-step",
++    characterId: "shop_mentor",
++    startFrame: 196,
++    endFrame: 221,
++    clip: "Walk_Loop",
++    speed: 1.0,
++    blendInFrames: 6,
++    expression: "shocked",
++  },
++  {
++    id: "mentor-alert-hold",
++    characterId: "shop_mentor",
++    startFrame: 222,
++    endFrame: 239,
++    clip: "Idle_Relaxed_Loop",
++    blendInFrames: 6,
++    expression: "shocked",
++  },
++];
++
++const GRIP_QA_FRAMES = new Set([96, 108, 122, 138, 150, 156, 165]);
++const PORTRAIT_QA_FRAMES = new Set([20, 82, 108, 148, 156, 178, 224]);
++
++interface CalloutState {
++  visible: boolean;
++  x: number;
++  y: number;
++  tag: string;
++  sub: string;
++  accent: string;
++}
++
++interface SceneHandles {
++  renderer: THREE.WebGLRenderer;
++  scene: THREE.Scene;
++  camera: THREE.PerspectiveCamera;
++  world: BatteryLabHandles;
++  smokeJet: SteamJetHandle;
++  sparkBurst: BurstParticlesHandle;
++  sparkBurst2: BurstParticlesHandle;
++  tech: ZackMocapActor;
++  mentor: ZackMocapActor;
++  obstacles: StaticObstacleCollider[];
++  fittedShots: ZackCameraShotSpec[];
++}
++
++/** Pure frame-derived detached world pose for the spudger (before f96 and from f168 onward). */
++function detachedSpudgerPoseAtFrame(frame: number, restPos: [number, number, number]): PropWorldPose {
++  if (frame < ATTACH_START_FRAME) {
++    const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0.22, 0));
++    return { position: [...restPos], quaternion: [q.x, q.y, q.z, q.w], scale: [1, 1, 1] };
++  }
++  // Released at f167: falls cleanly onto ESD mat beside phone!
++  const dropU = THREE.MathUtils.clamp((frame - RELEASE_FRAME) / 8, 0, 1);
++  const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, THREE.MathUtils.lerp(0.18, 0.56, dropU), THREE.MathUtils.lerp(0.28, 0, dropU)));
++  return {
++    position: [
++      THREE.MathUtils.lerp(0.18, 0.25, dropU),
++      THREE.MathUtils.lerp(0.95, 0.874, dropU * dropU),
++      THREE.MathUtils.lerp(-0.32, -0.28, dropU),
++    ],
++    quaternion: [q.x, q.y, q.z, q.w],
++    scale: [1, 1, 1],
++  };
++}
++
++/** Shortest-arc angular lerp so characters never spin 270 deg across the ±π boundary! */
++function lerpAngleShortest(a: number, b: number, t: number): number {
++  let diff = ((b - a + Math.PI) % (Math.PI * 2)) - Math.PI;
++  if (diff < -Math.PI) diff += Math.PI * 2;
++  return a + diff * t;
++}
++
++/** Pure deterministic character & prop poser used BOTH for one-time shot-bounds fitting and live frame evaluation! */
++function poseSceneAtFrame(
++  frame: number,
++  fps: number,
++  scene: THREE.Scene,
++  world: BatteryLabHandles,
++  tech: ZackMocapActor,
++  mentor: ZackMocapActor
++) {
++  const techAct = resolveActionAtFrame(TECH_ACTIONS, "tech_repair", frame, BUNDLED_MOTION_CLIP_INFO, fps);
++  const mentorAct = resolveActionAtFrame(MENTOR_ACTIONS, "shop_mentor", frame, BUNDLED_MOTION_CLIP_INFO, fps);
++
++  // Technician walks smoothly straight toward the bench using shortest-arc yaw!
++  let techPos: [number, number, number];
++  let techYaw: number;
++  let techDistM: number | undefined;
++  if (frame < 60) {
++    const u = frame / 59;
++    const e = u * u * (3 - 2 * u);
++    const p0 = new THREE.Vector3(0.46, 0, 0.50);
++    const p1 = new THREE.Vector3(0.06, 0, 0.22);
++    const cur = p0.clone().lerp(p1, e);
++    techPos = [cur.x, 0, cur.z];
++    techYaw = lerpAngleShortest(Math.atan2(p1.x - p0.x, p1.z - p0.z), Math.PI + 0.06, Math.pow(e, 2.2));
++    techDistM = p0.distanceTo(cur);
++  } else if (frame <= RELEASE_FRAME) {
++    // Keep the body planted until the tool is released at f167 (zero retreat before release!).
++    const settleU = THREE.MathUtils.smoothstep(frame, 68, 92);
++    techPos = [0.06, 0, THREE.MathUtils.lerp(0.22, 0.14, settleU)];
++    techYaw = THREE.MathUtils.lerp(Math.PI + 0.06, Math.PI + 0.12, settleU);
++  } else if (frame < 182) {
++    // Natural post-release recoil weight shift during Hit_Chest (f168..f181) clearing the bench front edge.
++    const recoilU = THREE.MathUtils.smoothstep(frame, 168, 181);
++    techPos = [0.06, 0, THREE.MathUtils.lerp(0.14, 0.32, recoilU)];
++    techYaw = lerpAngleShortest(Math.PI + 0.12, Math.PI - 0.22, recoilU);
++  } else {
++    // One authored brisk turn-and-step away from the workbench, phase-locked to the root travel distance.
++    const retreatU = THREE.MathUtils.clamp((frame - 182) / 28, 0, 1);
++    const e = 1 - Math.pow(1 - retreatU, 1.8);
++    const p0 = new THREE.Vector3(0.06, 0, 0.32);
++    const p1 = new THREE.Vector3(0.15, 0, 0.72);
++    const cur = p0.clone().lerp(p1, e);
++    techPos = [cur.x, 0, cur.z];
++    techDistM = p0.distanceTo(cur);
++    const turn = THREE.MathUtils.smoothstep(frame, 182, 191);
++    techYaw = lerpAngleShortest(Math.PI - 0.22, 0.24, turn);
++  }
++
++  // Solve the hand pivot from the desired *tool-tip* path, not from a guessed wrist coordinate.
++  // The pickup pose defines a continuous starting point; the final frame lands the actual tip on
++  // the visual puncture locator exposed by batteryLabWorld. This separates grip QA from task contact QA.
++  let rightHandTarget: [number, number, number] | undefined;
++  let propTipTargetWorld: [number, number, number] | undefined;
++  let spinePitchRad = 0;
++  const handQTuple = techAct?.handOrientationWorld?.right ?? WRIST_Q_PUNCTURE;
++  const handWorldQ = new THREE.Quaternion(...handQTuple).normalize();
++  const handWorldScale: [number, number, number] = [tech.heightScale, tech.heightScale, tech.heightScale];
++
++  if (frame >= 72 && frame < ATTACH_START_FRAME) {
++    const pickWrist: [number, number, number] = [0.25, 1.01, -0.17];
++    const u = THREE.MathUtils.smoothstep(frame, 72, ATTACH_START_FRAME);
++    rightHandTarget = [
++      THREE.MathUtils.lerp(0.24, pickWrist[0], u),
++      THREE.MathUtils.lerp(1.06, pickWrist[1], u),
++      THREE.MathUtils.lerp(0.06, pickWrist[2], u),
++    ];
++  } else if (frame >= ATTACH_START_FRAME && frame <= PUNCTURE_FRAME) {
++    const pickWrist: [number, number, number] = [0.25, 1.01, -0.17];
++    const pickupTipWorld = computePropAnchorWorldFromHandPose({
++      handPivotWorld: pickWrist,
++      handWorldQuaternion: WRIST_Q_PICKUP,
++      gripPose: SPUDGER_GRIP_POSE,
++      propAnchorLocal: SPUDGER_TIP_ANCHOR_LOCAL,
++      handWorldScale,
++    });
++    const u = THREE.MathUtils.smoothstep(frame, ATTACH_START_FRAME, PUNCTURE_FRAME);
++    const tipTarget = new THREE.Vector3(...pickupTipWorld).lerp(
++      new THREE.Vector3(...world.batteryPunctureTargetWorld),
++      u,
++    );
++    propTipTargetWorld = [tipTarget.x, tipTarget.y, tipTarget.z];
++    rightHandTarget = solveHandPivotForPropAnchor({
++      targetWorldPoint: propTipTargetWorld,
++      handWorldQuaternion: handQTuple,
++      gripPose: SPUDGER_GRIP_POSE,
++      propAnchorLocal: SPUDGER_TIP_ANCHOR_LOCAL,
++      handWorldScale,
++    });
++  } else if (frame > PUNCTURE_FRAME && frame < RELEASE_FRAME) {
++    const retractU = THREE.MathUtils.smoothstep(frame, PUNCTURE_FRAME, RELEASE_FRAME);
++    const toolAxisWorld = new THREE.Vector3(0, 1, 0).applyQuaternion(handWorldQ).normalize();
++    const tipTarget = new THREE.Vector3(...world.batteryPunctureTargetWorld)
++      .addScaledVector(toolAxisWorld, -0.11 * retractU);
++    propTipTargetWorld = [tipTarget.x, tipTarget.y, tipTarget.z];
++    rightHandTarget = solveHandPivotForPropAnchor({
++      targetWorldPoint: propTipTargetWorld,
++      handWorldQuaternion: handQTuple,
++      gripPose: SPUDGER_GRIP_POSE,
++      propAnchorLocal: SPUDGER_TIP_ANCHOR_LOCAL,
++      handWorldScale,
++    });
++  }
++
++  // Distribute a 30-degree forward bend across the spine to achieve the calibrated overhand tool-tip target
++  // while the full-body Interact clip is active.
++  if (frame >= 64 && frame <= PUNCTURE_FRAME) {
++    spinePitchRad = THREE.MathUtils.degToRad(30) * THREE.MathUtils.smoothstep(frame, 64, 144);
++  } else if (frame > PUNCTURE_FRAME && frame < RELEASE_FRAME) {
++    spinePitchRad = THREE.MathUtils.degToRad(30) * (1 - THREE.MathUtils.smoothstep(frame, PUNCTURE_FRAME, RELEASE_FRAME));
++  }
++
++  // v2.2.7: Replace Interact generic pointing gesture (f60..112) with task-correct left-hand
++  // stabilization poised cleanly beside the smartphone chassis on the ESD mat (f64..f166).
++  let leftHandTarget: [number, number, number] | undefined;
++  let leftHandWeight = 0;
++  if (frame >= 64 && frame < RELEASE_FRAME) {
++    const enterW = THREE.MathUtils.smoothstep(frame, 64, 78);
++    const exitW = 1 - THREE.MathUtils.smoothstep(frame, PUNCTURE_FRAME, RELEASE_FRAME);
++    leftHandWeight = enterW * exitW;
++    leftHandTarget = [-0.17, 0.945, -0.20];
++  }
++
++  const techFloor = tech.applyFrame({
++    pos: techPos,
++    yawRad: techYaw,
++    clip: (techAct?.clip ?? "Idle_Relaxed_Loop") as ZackMocapClipName,
++    frame,
++    fps,
++    distanceTraveledM: techDistM,
++    clipTimeSecOverride: techDistM === undefined ? techAct?.clipTimeSec : undefined,
++    loopOverride: techAct?.loop,
++    blendFromClip: techAct?.blendFromClip as ZackMocapClipName | undefined,
++    blendFromTimeSec: techAct?.blendFromTimeSec,
++    blendAlpha01: techAct?.blendAlpha01,
++    expression: (techAct?.expression ?? "focused") as ZackFacialExpression,
++    facialMorphWeights: techAct?.facialMorphWeights,
++    lookAtWorld: world.batteryWorldPos,
++    spinePitchRad,
++    breathIntensity: frame >= PUNCTURE_FRAME ? 0.92 : 0.48,
++    breathCycleSec: frame >= PUNCTURE_FRAME ? 2.1 : 3.4,
++    leftHandTargetWorld: leftHandTarget,
++    leftHandTargetWeight: leftHandWeight,
++    leftHandQuaternionWorld: leftHandTarget ? LEFT_WRIST_Q_STABILIZE : undefined,
++    leftHandOrientationWeight: leftHandWeight,
++    rightHandTargetWorld: rightHandTarget,
++    rightHandQuaternionWorld: handQTuple,
++    rightHandOrientationWeight: rightHandTarget ? 1.0 : 0,
++    requireRightHandTargetReach: frame === PUNCTURE_FRAME,
++    maxRightHandTargetErrorM: 0.008,
++    floorMode: "stick-support",
++  });
++
++  // Mentor gives a readable diagonal step-back away from the bench/hazard; root travel and Walk_Loop share phase.
++  const mentorRetreatU = THREE.MathUtils.clamp((frame - 196) / 25, 0, 1);
++  const mentorRetreatE = THREE.MathUtils.smoothstep(0, 1, mentorRetreatU);
++  const mentorP0 = new THREE.Vector3(-0.72, 0, -1.42);
++  const mentorP1 = new THREE.Vector3(-1.14, 0, -1.58);
++  const mentorCur = mentorP0.clone().lerp(mentorP1, mentorRetreatE);
++  const mentorDistM = frame >= 196 ? mentorP0.distanceTo(mentorCur) : undefined;
++  const mentorTurn = THREE.MathUtils.smoothstep(frame, 196, 218);
++  const mentorYaw = lerpAngleShortest(0.52, -0.45, mentorTurn);
++  const mentorFloor = mentor.applyFrame({
++    pos: [mentorCur.x, 0, mentorCur.z],
++    yawRad: mentorYaw,
++    clip: (mentorAct?.clip ?? "Idle_Relaxed_Loop") as ZackMocapClipName,
++    frame,
++    fps,
++    distanceTraveledM: mentorDistM,
++    clipTimeSecOverride: mentorDistM === undefined ? mentorAct?.clipTimeSec : undefined,
++    loopOverride: mentorAct?.loop,
++    blendFromClip: mentorAct?.blendFromClip as ZackMocapClipName | undefined,
++    blendFromTimeSec: mentorAct?.blendFromTimeSec,
++    blendAlpha01: mentorAct?.blendAlpha01,
++    expression: (mentorAct?.expression ?? "focused") as ZackFacialExpression,
++    lookAtWorld: world.batteryWorldPos,
++    breathIntensity: frame >= PUNCTURE_FRAME ? 0.82 : 0.42,
++    breathCycleSec: frame >= PUNCTURE_FRAME ? 2.3 : 3.6,
++    floorMode: "stick-support",
++  });
++
++  // Override Interact's baked left-hand pointing gesture with a natural open-cupped palm-down
++  // stabilizing hand posture across f64..f166 so all 4 fingers steady the chassis edge cleanly.
++  if (leftHandWeight > 0.01) {
++    for (const finger of ["Index", "Middle", "Ring", "Pinky"]) {
++      for (const [seg, ang] of [[1, -0.18], [2, -0.26], [3, -0.16]] as const) {
++        const b = tech.bones[`mixamorigLeftHand${finger}${seg}`];
++        if (b) {
++          const targetQ = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, ang));
++          b.quaternion.slerp(targetQ, leftHandWeight);
++        }
++      }
++    }
++    const lThumb2 = tech.bones.mixamorigLeftHandThumb2;
++    const lThumb3 = tech.bones.mixamorigLeftHandThumb3;
++    if (lThumb2) lThumb2.quaternion.slerp(new THREE.Quaternion().setFromEuler(new THREE.Euler(0.08, 0.14, -0.22)), leftHandWeight);
++    if (lThumb3) lThumb3.quaternion.slerp(new THREE.Quaternion().setFromEuler(new THREE.Euler(0.04, 0.10, -0.18)), leftHandWeight);
++  }
++
++  // Close Devon's right fingers naturally around the knurled spudger handle during the held window (f96..f166)!
++  // Measured on male_casual_african.glb: +Z rotation curls finger bones (+Y) into the palm (-X).
++  // Slerp to authored grip pose so Interact's finger track never fights or hyperextends the grip.
++  if (frame >= ATTACH_START_FRAME && frame < RELEASE_FRAME) {
++    const gripCurl = THREE.MathUtils.smoothstep(frame, ATTACH_START_FRAME - 4, ATTACH_START_FRAME + 4);
++    for (const finger of ["Index", "Middle", "Ring", "Pinky"]) {
++      for (const [seg, ang] of [[1, 0.92], [2, 1.15], [3, 0.78]] as const) {
++        const b = tech.bones[`mixamorigRightHand${finger}${seg}`];
++        if (b) {
++          const targetQ = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, ang));
++          b.quaternion.slerp(targetQ, gripCurl);
++        }
++      }
++    }
++    const thumb2 = tech.bones.mixamorigRightHandThumb2;
++    const thumb3 = tech.bones.mixamorigRightHandThumb3;
++    if (thumb2) thumb2.quaternion.slerp(new THREE.Quaternion().setFromEuler(new THREE.Euler(0.12, -0.18, 0.42)), gripCurl);
++    if (thumb3) thumb3.quaternion.slerp(new THREE.Quaternion().setFromEuler(new THREE.Euler(0.05, -0.15, 0.38)), gripCurl);
++  }
++
++  // Deterministic absolute-frame prop parenting & release (`zackPropContact.ts`)!
++  const propState = evaluatePropAttachmentFrame({
++    frame,
++    attachStartFrame: ATTACH_START_FRAME,
++    releaseFrame: RELEASE_FRAME,
++    prop: world.spudgerGroup,
++    worldRoot: scene,
++    actorRoot: tech.root,
++    handBoneName: "mixamorigRightHand",
++    gripPose: SPUDGER_GRIP_POSE,
++    detachedWorldPose: detachedSpudgerPoseAtFrame(frame, world.spudgerRestPos),
++  });
++
++  return { techFloor, mentorFloor, propState, propTipTargetWorld, rightHandTarget };
++}
++
++/**
++ * Fits every shot's camera ONCE from merged real animated bounds (`zackCinematicFraming.ts`),
++ * keeping cameras rock-stable inside each shot and framing Shot 3 macro from battery+tool bounds alone!
++ */
++function buildFittedShotsFromActionBounds(
++  fps: number,
++  scene: THREE.Scene,
++  world: BatteryLabHandles,
++  tech: ZackMocapActor,
++  mentor: ZackMocapActor
++): ZackCameraShotSpec[] {
++  const sampleMergedBounds = (frames: number[], mode: "full_room" | "reach_action" | "macro" | "shock_face" | "context") => {
++    const boxes: THREE.Box3[] = [];
++    for (const f of frames) {
++      poseSceneAtFrame(f, fps, scene, world, tech, mentor);
++      scene.updateMatrixWorld(true);
++      const phoneBox = new THREE.Box3().setFromObject(world.phoneGroup);
++      const spudgerBox = new THREE.Box3().setFromObject(world.spudgerGroup);
++      if (mode === "macro") {
++        const handP = new THREE.Vector3();
++        tech.bones.mixamorigRightHand.getWorldPosition(handP);
++        const handBox = new THREE.Box3().setFromCenterAndSize(handP, new THREE.Vector3(0.20, 0.20, 0.20));
++        boxes.push(phoneBox, spudgerBox, handBox);
++      } else if (mode === "shock_face") {
++        // Portrait-aspect close-up bounds (head + upper chest/shoulders) for dramatic shock reaction
++        const headP = new THREE.Vector3();
++        const chestP = new THREE.Vector3();
++        tech.bones.mixamorigHead.getWorldPosition(headP);
++        tech.bones.mixamorigSpine2.getWorldPosition(chestP);
++        const faceBox = new THREE.Box3();
++        faceBox.expandByPoint(headP.clone().add(new THREE.Vector3(0.20, 0.18, 0.18)));
++        faceBox.expandByPoint(headP.clone().add(new THREE.Vector3(-0.20, -0.14, -0.18)));
++        faceBox.expandByPoint(chestP.clone().add(new THREE.Vector3(0.24, -0.34, 0.16)));
++        faceBox.expandByPoint(chestP.clone().add(new THREE.Vector3(-0.24, 0.08, -0.16)));
++        boxes.push(faceBox);
++      } else if (mode === "reach_action") {
++        // Devon head + upper torso + working right hand + spudger + open phone battery (medium 3/4 shot!)
++        const handP = new THREE.Vector3();
++        const headP = new THREE.Vector3();
++        tech.bones.mixamorigRightHand.getWorldPosition(handP);
++        tech.bones.mixamorigHead.getWorldPosition(headP);
++        const handBox = new THREE.Box3().setFromCenterAndSize(handP, new THREE.Vector3(0.22, 0.22, 0.22));
++        const upperBox = new THREE.Box3().setFromCenterAndSize(
++          headP.clone().add(new THREE.Vector3(0, -0.36, 0)),
++          new THREE.Vector3(0.48, 0.98, 0.40)
++        );
++        boxes.push(phoneBox, spudgerBox, handBox, upperBox);
++      } else {
++        // Full actors + bench action (establishing & context pull-out)
++        boxes.push(tech.getWorldBounds(), mentor.getWorldBounds(), phoneBox, spudgerBox);
++      }
++    }
++    return mergeCinematicBounds(boxes);
++  };
++
++  // Helper: apply clean post-fit target shift along camera-down/right WITHOUT inflating fitCameraToBounds() distance!
++  const aimForHeadroom = (
++    fit: ReturnType<typeof fitCameraToBounds>,
++    shiftDownFractionOfHalfHeight: number,
++    shiftRightFractionOfHalfWidth = 0
++  ): [number, number, number] => {
++    const p = new THREE.Vector3(...fit.position);
++    const t = new THREE.Vector3(...fit.target);
++    const fwd = t.clone().sub(p).normalize();
++    const right = new THREE.Vector3().crossVectors(fwd, new THREE.Vector3(0, 1, 0)).normalize();
++    const camUp = new THREE.Vector3().crossVectors(right, fwd).normalize();
++    t.addScaledVector(camUp, -shiftDownFractionOfHalfHeight * fit.halfHeightM);
++    t.addScaledVector(right, shiftRightFractionOfHalfWidth * fit.halfWidthM);
++    return [t.x, t.y, t.z];
++  };
++
++  // Shot 1: Tight Portrait Establishing from open front (+Z -> -Z, well inside ±6.8m side walls; >= 35% height, <= 20% headroom!)
++  const b1 = sampleMergedBounds([0, 30, 59], "full_room");
++  const fit1 = fitCameraToBounds(b1, {
++    aspect: 9 / 16,
++    fovDeg: 38,
++    fill: 0.92,
++    viewDirection: [0.24, -0.11, -0.96],
++    targetOffset: [0, 0, 0],
++    breathingRoomM: 0.0,
++  });
++  const t1 = aimForHeadroom(fit1, 0.27, 0.02);
++
++  // Shot 2: Front-Right 3/4 Medium Reach & Tool Grip (viewDirection z=+0.76 keeps camera on actor's front-right -Z side!)
++  const b2 = sampleMergedBounds([60, 82, 96, 118], "reach_action");
++  const fit2 = fitCameraToBounds(b2, {
++    aspect: 9 / 16,
++    fovDeg: 34,
++    fill: 0.90,
++    viewDirection: [-0.62, -0.18, 0.76],
++    targetOffset: [0, 0, 0],
++    breathingRoomM: 0.0,
++  });
++  const t2 = aimForHeadroom(fit2, 0.19, 0.12);
++
++  // Shot 3: Tight Locked Macro Insert from -Z side (ACROSS bench facing battery + spudger tip + gripping hand — lamp hidden!)
++  const b3 = sampleMergedBounds([144, 156, 162], "macro");
++  const fit3 = fitCameraToBounds(b3, {
++    aspect: 9 / 16,
++    fovDeg: 28,
++    fill: 0.91,
++    minDistanceM: 0.36,
++    viewDirection: [0.22, -0.68, 0.70],
++    targetOffset: [0, 0, 0],
++    breathingRoomM: 0.0,
++  });
++  const t3 = aimForHeadroom(fit3, 0.315, -0.07);
++
++  // Shot 4: Tight Portrait Close-Up Shock Reaction (open +X/-Z front-3/4 across bench — clear of Arthur's shoulder & lamp!)
++  const b4 = sampleMergedBounds([168, 178, 184], "shock_face");
++  const fit4 = fitCameraToBounds(b4, {
++    aspect: 9 / 16,
++    fovDeg: 30,
++    fill: 0.90,
++    viewDirection: [-0.26, -0.04, 0.96],
++    targetOffset: [0, 0, 0],
++    breathingRoomM: 0.0,
++  });
++  const t4 = aimForHeadroom(fit4, 0.17, 0.015);
++
++  // Shot 5: Tight Wide Context Pull-Out from open front (+Z -> -Z, inside walls; >= 42% height, <= 17% headroom!)
++  const b5 = sampleMergedBounds([204, 224, 239], "context");
++  const fit5 = fitCameraToBounds(b5, {
++    aspect: 9 / 16,
++    fovDeg: 38,
++    fill: 0.90,
++    viewDirection: [-0.04, -0.11, -0.99],
++    targetOffset: [0, 0, 0],
++    breathingRoomM: 0.0,
++  });
++  const t5 = aimForHeadroom(fit5, 0.30, -0.05);
++
++  // Gentle restrained end positions derived directly from each fitted base pose (keeping safe frame!)
++  const shiftPos = (p: [number, number, number], t: [number, number, number], deltaAlongViewM: number): [number, number, number] => {
++    const pv = new THREE.Vector3(...p);
++    const tv = new THREE.Vector3(...t);
++    const dir = tv.clone().sub(pv).normalize();
++    pv.addScaledVector(dir, deltaAlongViewM);
++    return [pv.x, pv.y, pv.z];
++  };
++
++  return [
++    {
++      id: "shot-01-bench-establish",
++      beatId: "beat-01-approach",
++      startFrame: 0,
++      endFrame: 59,
++      scale: "establishing",
++      move: "dolly-track",
++      startPos: fit1.position,
++      endPos: shiftPos(fit1.position, t1, 0.18),
++      startTarget: t1,
++      endTarget: t1,
++      fovStart: fit1.fovDeg,
++      fovEnd: fit1.fovDeg,
++      easing: "smooth",
++    },
++    {
++      id: "shot-02-reach-spudger",
++      beatId: "beat-02-reach-contact",
++      startFrame: 60,
++      endFrame: 119,
++      scale: "medium",
++      move: "push-in",
++      startPos: fit2.position,
++      endPos: shiftPos(fit2.position, t2, 0.10),
++      startTarget: t2,
++      endTarget: t2,
++      fovStart: fit2.fovDeg,
++      fovEnd: fit2.fovDeg,
++      easing: "ease-in-out",
++    },
++    {
++      id: "shot-03-puncture-insert",
++      beatId: "beat-03-puncture-short",
++      startFrame: 120,
++      endFrame: 167,
++      scale: "macro_insert",
++      move: "locked",
++      startPos: fit3.position,
++      startTarget: t3,
++      fovStart: fit3.fovDeg,
++      fovEnd: fit3.fovDeg,
++    },
++    {
++      id: "shot-04-shock-reaction",
++      beatId: "beat-04-shock-reaction",
++      startFrame: 168,
++      endFrame: 203,
++      scale: "medium-close",
++      move: "handheld",
++      startPos: shiftPos(fit4.position, t4, 0.32),
++      startTarget: t4,
++      handheldAmpM: 0.004,
++      handheldSeed: 17,
++      fovStart: fit4.fovDeg,
++      fovEnd: fit4.fovDeg,
++    },
++    {
++      id: "shot-05-workshop-context",
++      beatId: "beat-05-context-pullout",
++      startFrame: 204,
++      endFrame: 239,
++      scale: "wide",
++      move: "pull-out",
++      startPos: fit5.position,
++      endPos: shiftPos(fit5.position, t5, -0.18),
++      startTarget: t5,
++      endTarget: t5,
++      fovStart: fit5.fovDeg,
++      fovEnd: fit5.fovDeg,
++      easing: "out-cubic",
++    },
++  ];
++}
++
++export const LithiumBatteryProofV227: React.FC = () => {
++  const frame = useCurrentFrame();
++  const { width, height, fps } = useVideoConfig();
++  const canvasRef = useRef<HTMLCanvasElement | null>(null);
++  const handlesRef = useRef<SceneHandles | null>(null);
++  const [ready, setReady] = useState(false);
++  const [callout, setCallout] = useState<CalloutState>({
++    visible: false,
++    x: 540,
++    y: 540,
++    tag: "",
++    sub: "",
++    accent: "#ff4b2b",
++  });
++  const [delayHandle] = useState(() => delayRender("Loading LithiumBatteryProof v2.2.7 studio assets"));
++
++  useEffect(() => {
++    let cancelled = false;
++    (async () => {
++      const canvas = canvasRef.current;
++      if (!canvas) return;
++
++      // 1. Validate action timelines (including handOrientationTracks & handheldProps!)
++      const actionIssues = validateActionTimeline([...TECH_ACTIONS, ...MENTOR_ACTIONS], BUNDLED_MOTION_CLIP_INFO, 30);
++      const actionErrors = actionIssues.filter((i) => i.severity === "error");
++      if (actionErrors.length > 0) {
++        throw new Error(`[LithiumBatteryProofV226] Action timeline invalid:\n${actionErrors.map((e) => `${e.segmentId}: ${e.detail}`).join("\n")}`);
++      }
++
++      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
++      renderer.setSize(width, height, false);
++      renderer.setPixelRatio(1);
++
++      const scene = new THREE.Scene();
++      scene.background = new THREE.Color(0x1b2026);
++      scene.fog = new THREE.Fog(0x1b2026, 8, 22);
++
++      const camera = new THREE.PerspectiveCamera(40, width / height, 0.06, 45);
++
++      await applyZackHDRILighting(renderer, scene, {
++        preset: "dramatic_explainer",
++        hdriUrl: staticFile("assets/hdri/interior_warm_1k.hdr"),
++        envIntensity: 0.36,
++        keyIntensity: 2.35,
++        rimIntensity: 1.75,
++        keyPosition: [4.2, 6.4, 3.8],
++        rimPosition: [-4.2, 4.2, -4.4],
++        shadowBoundsM: 6.5,
++      });
++
++      const benchSpot = new THREE.PointLight(0xffe1ad, 0.72, 3.0, 1.8);
++      benchSpot.position.set(0.16, 1.36, -0.48);
++      scene.add(benchSpot);
++
++      const world = buildBatteryWorkshop();
++      scene.add(world.group);
++      const obstacles: StaticObstacleCollider[] = [...world.obstacles];
++
++      const toolbox = createDetailedIndustrialProp("hard-toolbox");
++      fitPropToRealWorldMaxDim(toolbox, REAL_WORLD_SCALE_M.toolboxMaxDim, 0);
++      toolbox.position.set(-1.95, toolbox.position.y, -1.92);
++      toolbox.rotation.y = 0.42;
++      scene.add(toolbox);
++      obstacles.push({ id: "workshop_toolbox", box: createBoxFromObject(toolbox, 0.01), role: "prop" });
++
++      const exting = createDetailedIndustrialProp("fire-extinguisher");
++      fitPropToRealWorldHeight(exting, REAL_WORLD_SCALE_M.fireExtinguisherHeight, 0);
++      exting.position.set(1.55, exting.position.y, -2.05);
++      scene.add(exting);
++      obstacles.push({ id: "workshop_extinguisher", box: createBoxFromObject(exting, 0.01), role: "prop" });
++
++      const smokeJet = createSteamJetEmitter({
++        origin: [0.025, 0.905, -0.33],
++        direction: [-0.28, 0.95, -0.14],
++        count: 36,
++        lengthM: 1.08,
++        startVisibleDistM: 0.02,
++        colorHex: 0xd0d8e2,
++      });
++      scene.add(smokeJet.group);
++
++      const sparkBurst = createBurstParticles({
++        origin: [0.025, 0.905, -0.33],
++        kind: "sparks",
++        count: 30,
++        spreadM: 0.95,
++      });
++      sparkBurst.group.scale.setScalar(0.28);
++      scene.add(sparkBurst.group);
++
++      const sparkBurst2 = createBurstParticles({
++        origin: [0.025, 0.905, -0.33],
++        kind: "sparks",
++        count: 22,
++        spreadM: 0.78,
++      });
++      sparkBurst2.group.scale.setScalar(0.24);
++      scene.add(sparkBurst2.group);
++
++      // 2. Load mocap WITH source rig + compare against both characters (`zackCharacterStudio.ts`)!
++      const [mocap, techBase, mentorBase] = await Promise.all([
++        loadMocapPackWithRig(staticFile("assets/mocap/zack_mocap_pack.glb")),
++        loadCharacterGLB(staticFile("assets/cast/variants/tech_repair_esd_v227.glb")),
++        loadCharacterGLB(staticFile("assets/cast/variants/shop_mentor_ppe_v227.glb")),
++      ]);
++      if (cancelled) return;
++
++      const techRigCmp = compareCharacterRigs(mocap.sourceRoot, techBase);
++      const mentorRigCmp = compareCharacterRigs(mocap.sourceRoot, mentorBase);
++      const techCap = inspectCharacterObject(techBase, 1.78);
++      const mentorCap = inspectCharacterObject(mentorBase, 1.76);
++      console.log(
++        `[V227][RigAudit] tech: compatible=${techRigCmp.compatible}, maxBindPos=${techRigCmp.maxBindPositionDeltaM.toFixed(4)}m, maxBindRot=${techRigCmp.maxBindOrientationDeltaDeg.toFixed(2)}deg, retargetEnabled=${TEST_RETARGET_DEVON} | mentor: compatible=${mentorRigCmp.compatible}, maxBindPos=${mentorRigCmp.maxBindPositionDeltaM.toFixed(4)}m, maxBindRot=${mentorRigCmp.maxBindOrientationDeltaDeg.toFixed(2)}deg | heights=${techCap.heightM.toFixed(2)}m/${mentorCap.heightM.toFixed(2)}m`
++      );
++
++      // v2.2.7 Blender-authored PPE character production gate audit (commercialRightsCleared=false pending external sign-off)
++      const castApproval = [
++        validateCharacterProductionApproval({
++          characterId: "tech_repair",
++          role: "battery maintenance technician",
++          baseGlbPath: "assets/cast/male_casual_african.glb",
++          variantGlbPath: "assets/cast/variants/tech_repair_esd_v227.glb",
++          sourceProjectPath: "production_v227/characters/variants/tech_repair_esd_v227.blend",
++          sha256: "02f7f72e0df98c03ce26d5042b22e915b44dd74de8e6f6d8e9409ac5eaa9b514",
++          authoringTool: "Blender",
++          variantExported: true,
++          requiredWardrobeItems: ["ESD work coat or fitted ESD coverall", "ESD-safe gloves", "protective eyewear", "closed safety footwear"],
++          wardrobeItems: ["ESD work coat or fitted ESD coverall", "ESD-safe gloves", "protective eyewear", "closed safety footwear"],
++          approvedViews: ["front", "three-quarter", "profile", "back", "face-closeup", "full-body"],
++          approvedActionPoses: ["standing", "walk", "turn", "crouch", "reach", "grip", "hero-action"],
++          rigAuditPassed: true,
++          appearanceReviewPassed: true,
++          continuityReviewPassed: true,
++          commercialRightsCleared: false,
++        }),
++        validateCharacterProductionApproval({
++          characterId: "shop_mentor",
++          role: "workshop supervisor",
++          baseGlbPath: "assets/cast/male_elder_mentor.glb",
++          variantGlbPath: "assets/cast/variants/shop_mentor_ppe_v227.glb",
++          sourceProjectPath: "production_v227/characters/variants/shop_mentor_ppe_v227.blend",
++          sha256: "1099ed9fae80e1e48dc1be75487a46e69015913f94930745d965492453fdc5b0",
++          authoringTool: "Blender",
++          variantExported: true,
++          requiredWardrobeItems: ["work jacket or plant uniform", "protective eyewear", "closed safety footwear"],
++          wardrobeItems: ["work jacket or plant uniform", "protective eyewear", "closed safety footwear"],
++          approvedViews: ["front", "three-quarter", "profile", "back", "face-closeup", "full-body"],
++          approvedActionPoses: ["standing", "walk", "turn", "crouch", "reach", "grip", "hero-action"],
++          rigAuditPassed: true,
++          appearanceReviewPassed: true,
++          continuityReviewPassed: true,
++          commercialRightsCleared: false,
++        }),
++      ];
++      console.log("[V227][CharacterProductionGate]", JSON.stringify(castApproval));
++
++      // Direct binding preserved; higher skin roughness + zero clearcoat eliminates Shot 3 right-hand specular hotspot while keeping metal tool shine!
++      const tech = createMocapActor(techBase, mocap.clips, {
++        id: "tech_repair",
++        heightScale: 0.95,
++        mocapSourceSkeleton: TEST_RETARGET_DEVON ? mocap.sourceSkeleton : undefined,
++        applyPhysicalLookdev: true,
++        characterLookdev: {
++          skin: { roughness: 0.84, clearcoat: 0, ior: 1.24 },
++        },
++      });
++      const mentor = createMocapActor(mentorBase, mocap.clips, {
++        id: "shop_mentor",
++        heightScale: 0.99,
++        applyPhysicalLookdev: true,
++        characterLookdev: {
++          skin: { roughness: 0.78, clearcoat: 0, ior: 1.28 },
++        },
++      });
++
++      // Attach explicit palm_contact_anchor locator onto Devon's RightHand bone
++      if (tech.bones.mixamorigRightHand) {
++        const palmAnchor = new THREE.Object3D();
++        palmAnchor.name = "palm_contact_anchor";
++        palmAnchor.position.set(...PALM_ANCHOR_LOCAL);
++        palmAnchor.quaternion.set(...GRIP_ROT_Z_NEG90);
++        tech.bones.mixamorigRightHand.add(palmAnchor);
++      }
++
++      scene.add(tech.root, mentor.root);
++
++      // v2.2.7 Render Budget, World Depth Layer, and Hero Asset Quality Evidence audits
++      const renderBudget = auditSceneRenderBudget(scene, { maxMeshes: 350, maxTriangles: 1000000, maxTextureMemoryMB: 96, maxShadowLights: 3 });
++      const worldEvidence = auditWorldLayerEvidence([{
++        id: "esd_battery_repair_workshop",
++        unitScale: "metres",
++        foregroundAssetIds: ["ESD_Workbench", "HeroOpenSmartphoneAndBattery", "HeroSteelPrySpudger"],
++        midgroundAssetIds: ["DC_PowerSupply_Scope", "gooseneck_bench_lamp_geometry", "workshop_extinguisher"],
++        backgroundAssetIds: ["WorkshopStorageRack", "wall_back", "PegboardTools", "LiIonSafetyPoster"],
++        continuityLandmarks: ["ESD_Workbench", "WorkshopStorageRack", "LiIonSafetyPoster"],
++        motivatedLightIds: ["OverheadLinearShopFixture", "InteriorWarmHDRI"],
++        practicalLightIds: ["BenchGooseneckPointLight", "OscilloscopeScreen"],
++        cameraPreviewIds: ["shot-01-bench-establish", "shot-02-reach-spudger", "shot-03-puncture-insert", "shot-04-shock-reaction", "shot-05-workshop-context"],
++      }]);
++      const assetEvidence = auditAssetQualityEvidence([{
++        id: "hero_open_smartphone_and_swollen_pouch",
++        tier: "hero",
++        sourceKind: "original-procedural",
++        dimensionsM: [0.145, 0.042, 0.265],
++        heroViews: ["establishing", "medium_reach", "macro_insert"],
++        geometryFeatures: ["anodized_chassis_frame", "silkscreened_pcb_with_ics", "torx_corner_fasteners", "puffed_foil_pouch_and_crimps", "flex_ribbon_connector"],
++        materialChannels: ["baseColor", "roughness", "normal"],
++        semanticParts: ["chassis", "pcb", "swollen_pouch", "fasteners"],
++        interactive: true,
++        contactAnchors: ["battery_puncture_target_world"],
++      }, {
++        id: "hero_steel_pry_spudger",
++        tier: "hero",
++        sourceKind: "original-procedural",
++        dimensionsM: [0.18, 0.017, 0.017],
++        heroViews: ["medium_reach", "macro_insert", "shock_drop"],
++        geometryFeatures: ["brushed_stainless_shaft", "knurled_grip_sleeve", "tapered_chisel_tip", "explicit_grip_and_tip_locators"],
++        materialChannels: ["baseColor", "roughness", "normal"],
++        semanticParts: ["shaft", "grip_sleeve", "chisel_tip"],
++        interactive: true,
++        contactAnchors: ["spudger_grip_anchor", "spudger_tip_anchor"],
++      }]);
++      console.log("[V227][RenderBudget]", JSON.stringify(renderBudget));
++      console.log("[V227][WorldEvidence]", JSON.stringify(worldEvidence));
++      console.log("[V227][AssetEvidence]", JSON.stringify(assetEvidence));
++
++      // 3. Fit all 5 shot cameras ONCE from real animated bounds (`zackCinematicFraming.ts`)!
++      const fittedShots = buildFittedShotsFromActionBounds(fps, scene, world, tech, mentor);
++      const camIssues = auditZackCameraGrammar(fittedShots);
++      const camErrors = camIssues.filter((i) => i.severity === "error");
++      if (camErrors.length > 0) {
++        throw new Error(`[LithiumBatteryProofV223] Fitted camera grammar invalid:\n${camErrors.map((e) => `${e.shotId}: ${e.detail}`).join("\n")}`);
++      }
++      console.log(
++        "[V227][FittedShots]",
++        JSON.stringify(
++          fittedShots.map((s) => ({
++            id: s.id,
++            startPos: s.startPos.map((n) => Number(n.toFixed(3))),
++            startTarget: s.startTarget.map((n) => Number(n.toFixed(3))),
++            fov: s.fovStart,
++          }))
++        )
++      );
++
++      handlesRef.current = {
++        renderer,
++        scene,
++        camera,
++        world,
++        smokeJet,
++        sparkBurst,
++        sparkBurst2,
++        tech,
++        mentor,
++        obstacles,
++        fittedShots,
++      };
++      setReady(true);
++      continueRender(delayHandle);
++    })().catch((err) => {
++      console.error("[LithiumBatteryProofV223] Init error:", err);
++      cancelRender(err);
++    });
++
++    return () => {
++      cancelled = true;
++    };
++  }, [width, height, fps, delayHandle]);
++
++  useEffect(() => {
++    const h = handlesRef.current;
++    if (!ready || !h) return;
++
++    const { renderer, scene, camera, world, smokeJet, sparkBurst, sparkBurst2, tech, mentor, obstacles, fittedShots } = h;
++
++    // 1. Update battery pouch swell, puncture glow, DC supply screen, and sparks/smoke
++    const shorted = frame >= PUNCTURE_FRAME;
++    world.updateScopeScreen(shorted, frame);
++    const swell = shorted
++      ? 1.08 + Math.min(0.18, (frame - PUNCTURE_FRAME) * 0.008)
++      : 1.0 + Math.sin(frame * 0.12) * 0.015;
++    world.pouchMesh.scale.set(1, swell, 1);
++
++    const glowMat = world.punctureGlow.material as THREE.MeshBasicMaterial;
++    glowMat.opacity = shorted ? Math.max(0.25, Math.exp(-(frame - PUNCTURE_FRAME) / 28) * 0.95) : 0;
++
++    const smokeInt = shorted ? THREE.MathUtils.smoothstep(frame, PUNCTURE_FRAME, PUNCTURE_FRAME + 10) * 1.45 : 0;
++    const smokeBurst = shorted ? Math.exp(-(frame - PUNCTURE_FRAME) / 22) * 1.15 : 0;
++    smokeJet.update(frame, fps, smokeInt, smokeBurst);
++    sparkBurst.update(frame, fps, PUNCTURE_FRAME);
++    sparkBurst2.update(frame, fps, PUNCTURE_FRAME + 8);
++
++    // 2. Pose actors & deterministic prop attachment (`evaluatePropAttachmentFrame`)
++    const { techFloor, mentorFloor, propState, propTipTargetWorld, rightHandTarget } = poseSceneAtFrame(frame, fps, scene, world, tech, mentor);
++
++    // 3. BLOCKING GRIP CONTACT AUDIT at 7 frames across the hold window (`zackPropContact.ts`)!
++    if (propState === "held" && GRIP_QA_FRAMES.has(frame) && tech.bones.mixamorigRightHand) {
++      const grip = auditGripContact({
++        frame,
++        handBone: tech.bones.mixamorigRightHand,
++        prop: world.spudgerGroup,
++        handAnchorLocal: PALM_ANCHOR_LOCAL,
++        propAnchorLocal: SPUDGER_GRIP_ANCHOR_LOCAL,
++        handAnchorQuaternion: GRIP_ROT_Z_NEG90,
++        propAnchorQuaternion: [0, 0, 0, 1],
++        maxPositionErrorM: 0.025,
++        maxAngularErrorRad: THREE.MathUtils.degToRad(15),
++      });
++      console.log(
++        `[V227][GripAudit] f${frame}: passed=${grip.passed} posErr=${grip.positionErrorM.toFixed(4)}m angErr=${THREE.MathUtils.radToDeg(grip.angularErrorRad).toFixed(2)}deg`
++      );
++      if (frame === PUNCTURE_FRAME) {
++        const tipW = new THREE.Vector3();
++        world.spudgerTipAnchor.getWorldPosition(tipW);
++        const punctureTarget = new THREE.Vector3(...world.batteryPunctureTargetWorld);
++        console.log(
++          `[V227][TipToPunctureTarget] f156: tipWorld=[${tipW.x.toFixed(3)},${tipW.y.toFixed(3)},${tipW.z.toFixed(3)}] targetWorld=[${punctureTarget.x.toFixed(3)},${punctureTarget.y.toFixed(3)},${punctureTarget.z.toFixed(3)}] dist=${tipW.distanceTo(punctureTarget).toFixed(4)}m`
++        );
++      }
++      assertGripContact(grip);
++    }
++
++    // 4. Independent task-contact audit: a correct hand/tool grip is not proof that the tool tip
++    // reaches the battery. The contact frame is blocking at 8mm; approach samples are telemetry.
++    if (propState === "held" && propTipTargetWorld && PROP_POINT_QA_FRAMES.has(frame)) {
++      const pointContact = auditPropPointContact({
++        frame,
++        propAnchor: world.spudgerTipAnchor,
++        targetWorldPoint: propTipTargetWorld,
++        maxDistanceM: frame === PUNCTURE_FRAME ? 0.008 : 0.018,
++      });
++      console.log(`[V227][PropPointAudit] f${frame}: passed=${pointContact.passed} error=${pointContact.distanceM.toFixed(4)}m target=[${pointContact.targetWorld.map(v => v.toFixed(3)).join(",")}] actual=[${pointContact.anchorWorld.map(v => v.toFixed(3)).join(",")}]`);
++      if (rightHandTarget && tech.bones.mixamorigRightHand) {
++        const handActual = new THREE.Vector3();
++        tech.bones.mixamorigRightHand.getWorldPosition(handActual);
++        const postFloorHandErr = handActual.distanceTo(new THREE.Vector3(...rightHandTarget));
++        console.log(`[V227][HandIKAudit] f${frame}: solverResidual=${(techFloor.rightHandResidualM ?? -1).toFixed(4)}m postFloorHandErr=${postFloorHandErr.toFixed(4)}m floorCorrY=${techFloor.floorCorrectionM.toFixed(4)}m`);
++      }
++      if (frame === PUNCTURE_FRAME) assertPropPointContact(pointContact);
++    }
++
++    // 5. Evaluate shot-fitted camera
++    const activeShot = fittedShots.find((s) => frame >= s.startFrame && frame <= s.endFrame) ?? fittedShots[fittedShots.length - 1];
++    const camPose = evaluateZackShotCamera(activeShot, frame, fps, undefined, IMPACT_EVENTS);
++    camera.fov = camPose.fov;
++    camera.position.set(...camPose.position);
++    camera.lookAt(...camPose.target);
++    if (Math.abs(camPose.rollRad) > 1e-4) camera.rotateZ(camPose.rollRad);
++    camera.updateProjectionMatrix();
++    camera.updateMatrixWorld(true);
++    // Remove the gooseneck arm from action-critical views; the bench practical light remains active.
++    world.lamp.visible = !["shot-02-reach-spudger", "shot-03-puncture-insert", "shot-04-shock-reaction"].includes(activeShot.id);
++
++    // 6. PORTRAIT SAFE-FRAME AUDIT (`auditPortraitFrame`) at anticipation / contact / peak / recovery frames!
++    if (PORTRAIT_QA_FRAMES.has(frame)) {
++      const phoneBox = new THREE.Box3().setFromObject(world.phoneGroup);
++      const spudgerBox = new THREE.Box3().setFromObject(world.spudgerGroup);
++      let subjectBox: THREE.Box3;
++      if (activeShot.scale === "macro_insert") {
++        const handP = new THREE.Vector3();
++        tech.bones.mixamorigRightHand.getWorldPosition(handP);
++        subjectBox = mergeCinematicBounds([
++          phoneBox,
++          spudgerBox,
++          new THREE.Box3().setFromCenterAndSize(handP, new THREE.Vector3(0.20, 0.20, 0.20)),
++        ]);
++      } else if (activeShot.scale === "medium-close") {
++        const headP = new THREE.Vector3();
++        const chestP = new THREE.Vector3();
++        tech.bones.mixamorigHead.getWorldPosition(headP);
++        tech.bones.mixamorigSpine2.getWorldPosition(chestP);
++        subjectBox = new THREE.Box3();
++        subjectBox.expandByPoint(headP.clone().add(new THREE.Vector3(0.20, 0.18, 0.18)));
++        subjectBox.expandByPoint(headP.clone().add(new THREE.Vector3(-0.20, -0.14, -0.18)));
++        subjectBox.expandByPoint(chestP.clone().add(new THREE.Vector3(0.24, -0.34, 0.16)));
++        subjectBox.expandByPoint(chestP.clone().add(new THREE.Vector3(-0.24, 0.08, -0.16)));
++      } else if (activeShot.scale === "medium") {
++        const handP = new THREE.Vector3();
++        const headP = new THREE.Vector3();
++        tech.bones.mixamorigRightHand.getWorldPosition(handP);
++        tech.bones.mixamorigHead.getWorldPosition(headP);
++        subjectBox = mergeCinematicBounds([
++          phoneBox,
++          spudgerBox,
++          new THREE.Box3().setFromCenterAndSize(handP, new THREE.Vector3(0.22, 0.22, 0.22)),
++          new THREE.Box3().setFromCenterAndSize(
++            headP.clone().add(new THREE.Vector3(0, -0.36, 0)),
++            new THREE.Vector3(0.48, 0.98, 0.40)
++          ),
++        ]);
++      } else {
++        subjectBox = mergeCinematicBounds([tech.getWorldBounds(), mentor.getWorldBounds(), phoneBox, spudgerBox]);
++      }
++      const pAudit = auditPortraitFrame(subjectBox, camera, 0.08);
++      console.log(
++        `[V227][PortraitSafeFrame] f${frame} (${activeShot.id}): insideSafe=${pAudit.insideSafeFrame} offending=${pAudit.offendingCorners} overflow=${JSON.stringify({
++          l: Number(pAudit.overflow.left.toFixed(3)), r: Number(pAudit.overflow.right.toFixed(3)),
++          b: Number(pAudit.overflow.bottom.toFixed(3)), t: Number(pAudit.overflow.top.toFixed(3)),
++        })}`
++      );
++      if (VISUAL_QA_MODE === "blocking" && !pAudit.insideSafeFrame) {
++        throw new Error(`[V227][PortraitSafeFrame] ${activeShot.id} failed safe-frame containment at frame ${frame}.`);
++      }
++      const profile = activeShot.scale === "macro_insert" ? "macro"
++        : activeShot.scale === "medium-close" ? "closeup"
++        : activeShot.scale === "medium" ? "medium"
++        : activeShot.scale === "wide" ? "wide" : "establishing";
++      const composition = auditPortraitComposition(subjectBox, camera, PORTRAIT_COMPOSITION_POLICIES[profile]);
++      console.log(`[V227][CompositionAudit] f${frame} (${activeShot.id}) profile=${profile} passed=${composition.passed} metrics=${JSON.stringify(composition.projected)} issues=${JSON.stringify(composition.issues)}`);
++      if (VISUAL_QA_MODE === "blocking") assertPortraitComposition(composition, activeShot.id);
++
++      // Inspect deformed shoe vertices at grounded action/context frames; the normal floor gate
++      // uses bone support proxies, so this independent check catches visible sole mesh penetration.
++      if (frame === 82 || frame === 224) {
++        const techSole = auditSoleSurfaceContact(tech.getWorldSoleMinY(), 0, 0.005, 0.045);
++        const mentorSole = auditSoleSurfaceContact(mentor.getWorldSoleMinY(), 0, 0.005, 0.045);
++        console.log(`[V227][SoleSurfaceAudit] f${frame} tech=${JSON.stringify(techSole)} mentor=${JSON.stringify(mentorSole)}`);
++        if (VISUAL_QA_MODE === "blocking") {
++          assertSoleSurfaceContact(techSole, "tech_repair", frame);
++          assertSoleSurfaceContact(mentorSole, "shop_mentor", frame);
++        }
++      }
++
++      const criticalPoints: Array<{ id: string; world: [number, number, number]; required?: boolean }> = [];
++      if (activeShot.scale === "medium" || activeShot.scale === "medium-close") {
++        const face = new THREE.Vector3(); tech.bones.mixamorigHead.getWorldPosition(face);
++        criticalPoints.push({ id: "technician-face", world: [face.x, face.y, face.z], required: true });
++      }
++      if (activeShot.scale === "medium" || activeShot.scale === "macro_insert") {
++        const hand = new THREE.Vector3(); tech.bones.mixamorigRightHand.getWorldPosition(hand);
++        const tip = new THREE.Vector3(); world.spudgerTipAnchor.getWorldPosition(tip);
++        criticalPoints.push({ id: "working-hand", world: [hand.x, hand.y, hand.z] });
++        criticalPoints.push({ id: "spudger-tip", world: [tip.x, tip.y, tip.z] });
++        criticalPoints.push({ id: "battery-target", world: world.batteryPunctureTargetWorld });
++      }
++      if (activeShot.scale === "establishing" || activeShot.scale === "wide") {
++        const techHead = new THREE.Vector3(); tech.bones.mixamorigHead.getWorldPosition(techHead);
++        const mentorHead = new THREE.Vector3(); mentor.bones.mixamorigHead.getWorldPosition(mentorHead);
++        criticalPoints.push({ id: "technician-head", world: [techHead.x, techHead.y, techHead.z], required: true });
++        criticalPoints.push({ id: "supervisor-head", world: [mentorHead.x, mentorHead.y, mentorHead.z], required: true });
++        criticalPoints.push({ id: "battery-target", world: world.batteryPunctureTargetWorld, required: true });
++      }
++      if (criticalPoints.length) {
++        // Test against real scene occluders (walls, bench, storage rack, plus lamp when visible), excluding phone/battery/spudger targets!
++        const sceneOccluders = [...world.occluders, ...(world.lamp.visible ? [world.lamp] : [])];
++        const visible = auditCriticalPointVisibility(camera, criticalPoints, sceneOccluders);
++        console.log(`[V227][CriticalVisibility] f${frame} (${activeShot.id}) ${JSON.stringify(visible)}`);
++        if (VISUAL_QA_MODE === "blocking") assertCriticalPointsVisible(visible);
++      }
++    }
++
++    // 7. Diegetic 3D callout pin during macro puncture insert
++    if (frame >= 126 && frame <= 166) {
++      const pt = projectWorldToScreen(world.batteryPunctureTargetWorld, camera, width, height);
++      setCallout({
++        visible: pt.visible,
++        x: pt.x,
++        y: pt.y,
++        tag: shorted ? "INTERNAL SHORT · 420°C" : "SWOLLEN Li-ION POUCH",
++        sub: shorted ? "SEPARATOR BREACHED" : "PRESSURIZED FLAMMABLE GAS",
++        accent: shorted ? "#ff3b1f" : "#f59e0b",
++      });
++    } else {
++      setCallout((prev) => (prev.visible ? { ...prev, visible: false } : prev));
++    }
++
++    // 7. BLOCKING PER-FRAME NARROW-PHASE CAPSULE + FLOOR + CAMERA PHYSICS AUDIT!
++    const narrowHandContact =
++      frame >= 72 && frame < RELEASE_FRAME
++        ? {
++            esd_workbench: [
++              "tech_repair:mixamorigRightForeArm->mixamorigRightHand",
++              "tech_repair:mixamorigRightHand->mixamorigRightHand",
++            ],
++          }
++        : undefined;
++
++    auditFullScenePhysics({
++      items: [
++        {
++          id: "tech_repair",
++          kind: "character",
++          frame,
++          box: tech.getWorldBounds(),
++          supportMinY: techFloor.minSurfaceY,
++          capsules: tech.getWorldCapsules(),
++          floorY: 0,
++          allowedCapsuleContacts: narrowHandContact,
++        },
++        {
++          id: "shop_mentor",
++          kind: "character",
++          frame,
++          box: mentor.getWorldBounds(),
++          supportMinY: mentorFloor.minSurfaceY,
++          capsules: mentor.getWorldCapsules(),
++          floorY: 0,
++        },
++      ],
++      obstacles,
++      cameras: [
++        {
++          frame,
++          shotId: activeShot.id,
++          position: camPose.position,
++          target: camPose.target,
++          isMacroOrCutaway: activeShot.scale === "macro_insert",
++          allowedObstacleIds: activeShot.scale === "macro_insert" ? ["esd_workbench"] : undefined,
++        },
++      ],
++      throwOnError: true,
++    });
++
++    renderer.render(scene, camera);
++  }, [frame, fps, width, height, ready]);
++
++  const activeCap = voMeta.captions.find((c) => frame >= c.startFrame && frame <= c.endFrame);
++  const badgeX = Math.max(210, Math.min(width - 210, callout.x + 125));
++  const badgeY = Math.max(190, Math.min(height - 460, callout.y + 235));
++
++  return (
++    <div style={{ width, height, position: "relative", backgroundColor: "#181c22", overflow: "hidden" }}>
++      <Audio src={staticFile("assets/battery_proof_mix.wav")} />
++      <canvas ref={canvasRef} style={{ width: "100%", height: "100%", display: "block" }} />
++
++      <div
++        style={{
++          position: "absolute",
++          inset: 0,
++          pointerEvents: "none",
++          background: "radial-gradient(ellipse at 50% 48%, rgba(0,0,0,0) 56%, rgba(8,10,14,0.46) 100%)",
++        }}
++      />
++
++      {callout.visible && (
++        <>
++          <svg width={width} height={height} style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
++            <circle cx={callout.x} cy={callout.y} r={14} fill="none" stroke={callout.accent} strokeWidth={3} />
++            <circle cx={callout.x} cy={callout.y} r={5} fill={callout.accent} />
++            <line x1={callout.x} y1={callout.y} x2={badgeX} y2={badgeY + 42} stroke={callout.accent} strokeWidth={2.5} strokeDasharray="6 4" />
++          </svg>
++          <div
++            style={{
++              position: "absolute",
++              left: badgeX - 185,
++              top: badgeY - 18,
++              width: 370,
++              padding: "13px 16px",
++              borderRadius: 12,
++              background: "rgba(12, 16, 22, 0.86)",
++              border: `2.5px solid ${callout.accent}`,
++              boxShadow: "0 10px 26px rgba(0,0,0,0.55)",
++              pointerEvents: "none",
++            }}
++          >
++            <div style={{ fontFamily: "Impact, Arial Black, sans-serif", fontSize: 28, color: callout.accent, letterSpacing: 1 }}>
++              {callout.tag}
++            </div>
++            <div style={{ fontFamily: "Arial, Helvetica, sans-serif", fontWeight: 700, fontSize: 18, color: "#eef2f7", marginTop: 4 }}>
++              {callout.sub}
++            </div>
++          </div>
++        </>
++      )}
++
++      {activeCap && (
++        <div
++          style={{
++            position: "absolute",
++            left: 52,
++            right: 52,
++            bottom: 145,
++            textAlign: "center",
++            fontFamily: "Impact, Arial Black, sans-serif",
++            fontSize: 62,
++            lineHeight: 1.08,
++            color: "#ffffff",
++            WebkitTextStroke: "3.5px #090a0d",
++            textShadow: "0 7px 20px rgba(0,0,0,0.78)",
++            letterSpacing: 1.0,
++          }}
++        >
++          {activeCap.text}
++        </div>
++      )}
++    </div>
++  );
++};
+--- /dev/null
++++ b/src/CrossGenreWorldsV227.tsx
+@@ -0,0 +1,478 @@
++import React, { useEffect, useRef, useState } from "react";
++import * as THREE from "three";
++import { cancelRender, continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
++import { applyZackHDRILighting } from "./runtime_v227/zackHDRILighting";
++import { createProceduralForestWorld, type ForestWorldHandles } from "./templates_v227/world/proceduralForestWorld";
++import { createProceduralRailwayCorridor } from "./templates_v227/world/proceduralRailwayCorridor";
++import { createProceduralTerrainGeometry, sampleProceduralTerrainHeight, generatePoissonScatter, createInstancedScatterMesh } from "./runtime_v227/zackProceduralWorld";
++import { createProceduralPbrMaterial, createProceduralSurfaceMaps, type ProceduralSurfaceMaps } from "./runtime_v227/zackProceduralSurfaceLab";
++import { createProceduralTree } from "./templates_v227/assets/proceduralTree";
++import {
++  auditAssetQualityEvidence,
++  auditSceneRenderBudget,
++  auditWorldLayerEvidence,
++} from "./runtime_v227/zackCinematicQualityGate";
++import { loadCharacterGLB, createMocapActor, loadMocapPackWithRig } from "./runtime_v227/zackMocapEngine";
++
++/**
++ * Zack Cinema Master v2.2.7 — Cross-Genre World Generalization Proof (`CrossGenreWorldsV227.tsx`)
++ *
++ * Proves the shared v2.2.7 procedural world, PBR surface lab, character rig, and quality/budget
++ * runtime generalize cleanly beyond the industrial workshop:
++ *   f0..f2: Natural Forest & Canopy Clearing (establishing, action, hero detail)
++ *   f3..f5: Rural Railway Transport Corridor (establishing, action, hero detail)
++ */
++
++function buildFieldSensorPost(mapsMetal: ProceduralSurfaceMaps, mapsConcrete: ProceduralSurfaceMaps): THREE.Group {
++  const g = new THREE.Group();
++  g.name = "HeroFieldSensorBeacon";
++  const steelMat = createProceduralPbrMaterial("brushed-steel", mapsMetal, { color: "#8c969e", roughness: 0.34, metalness: 0.88 });
++  const housingMat = createProceduralPbrMaterial("painted-metal", mapsMetal, { color: "#d68c16", roughness: 0.42, metalness: 0.35 });
++  const darkMat = createProceduralPbrMaterial("rubber", mapsConcrete, { color: "#23282e", roughness: 0.86 });
++  const plinthMat = createProceduralPbrMaterial("concrete", mapsConcrete, { color: "#767b77", roughness: 0.92 });
++  const solarMat = new THREE.MeshPhysicalMaterial({ color: "#142644", roughness: 0.14, metalness: 0.45, clearcoat: 0.8 });
++
++  const plinth = new THREE.Mesh(new THREE.CylinderGeometry(0.20, 0.24, 0.16, 12), plinthMat);
++  plinth.position.y = 0.08; plinth.castShadow = true; plinth.receiveShadow = true;
++  const flange = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.025, 16), steelMat);
++  flange.position.y = 0.17;
++  for (let i = 0; i < 4; i++) {
++    const a = (i / 4) * Math.PI * 2 + Math.PI / 4;
++    const bolt = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.028, 6), steelMat);
++    bolt.position.set(Math.cos(a) * 0.075, 0.185, Math.sin(a) * 0.075);
++    g.add(bolt);
++  }
++  const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.038, 1.32, 16), steelMat);
++  mast.position.y = 0.82; mast.castShadow = true;
++  const enclosure = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.30, 0.16), housingMat);
++  enclosure.position.set(0, 1.05, 0.09); enclosure.castShadow = true;
++  const bezel = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.11, 0.018), darkMat);
++  bezel.position.set(0, 1.11, 0.172);
++  const led = new THREE.Mesh(new THREE.SphereGeometry(0.014, 10, 10), new THREE.MeshBasicMaterial({ color: "#22ff88" }));
++  led.position.set(0.06, 1.11, 0.182);
++  const solarBracket = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.06, 0.08), darkMat);
++  solarBracket.position.set(0, 1.48, 0);
++  const solarPanel = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.024, 0.28), solarMat);
++  solarPanel.position.set(0, 1.54, 0.02); solarPanel.rotation.x = 0.42; solarPanel.castShadow = true;
++  const antenna = new THREE.Mesh(new THREE.CylinderGeometry(0.005, 0.009, 0.38, 8), steelMat);
++  antenna.position.set(0.09, 1.66, -0.05);
++  g.add(plinth, flange, mast, enclosure, bezel, led, solarBracket, solarPanel, antenna);
++  return g;
++}
++
++function buildRailwaySignalGantry(mapsMetal: ProceduralSurfaceMaps, mapsConcrete: ProceduralSurfaceMaps): THREE.Group {
++  const g = new THREE.Group();
++  g.name = "HeroRailwaySignalMast";
++  const steelMat = createProceduralPbrMaterial("painted-metal", mapsMetal, { color: "#3d464f", roughness: 0.48, metalness: 0.72 });
++  const darkMat = createProceduralPbrMaterial("rubber", mapsConcrete, { color: "#1c2026", roughness: 0.84 });
++  const concreteMat = createProceduralPbrMaterial("concrete", mapsConcrete, { color: "#7f827f", roughness: 0.94 });
++
++  const base = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.42, 0.62), concreteMat);
++  base.position.y = 0.21; base.castShadow = true; base.receiveShadow = true;
++  const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.105, 4.6, 16), steelMat);
++  pole.position.y = 2.6; pole.castShadow = true;
++  const ladderL = new THREE.Mesh(new THREE.BoxGeometry(0.022, 4.1, 0.022), steelMat);
++  ladderL.position.set(-0.18, 2.4, -0.14);
++  const ladderR = ladderL.clone(); ladderR.position.x = -0.04;
++  g.add(base, pole, ladderL, ladderR);
++  for (let r = 0; r < 12; r++) {
++    const rung = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.16, 6), steelMat);
++    rung.rotation.z = Math.PI / 2;
++    rung.position.set(-0.11, 0.65 + r * 0.33, -0.14);
++    g.add(rung);
++  }
++  const head = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.82, 0.24), darkMat);
++  head.position.set(0.18, 4.15, 0.08); head.castShadow = true;
++  const colors = ["#ef4444", "#f59e0b", "#22c55e"];
++  colors.forEach((hex, idx) => {
++    const hood = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.095, 0.16, 16, 1, true, 0, Math.PI), darkMat);
++    hood.rotation.x = Math.PI / 2;
++    hood.position.set(0.18, 4.38 - idx * 0.23, 0.24);
++    const lens = new THREE.Mesh(
++      new THREE.CircleGeometry(0.072, 16),
++      new THREE.MeshBasicMaterial({ color: idx === 1 ? hex : "#22262b" })
++    );
++    lens.position.set(0.18, 4.38 - idx * 0.23, 0.205);
++    g.add(hood, lens);
++  });
++  const relayBox = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.92, 0.42), steelMat);
++  relayBox.position.set(0.65, 0.62, 0); relayBox.castShadow = true; relayBox.receiveShadow = true;
++  const relayPlinth = new THREE.Mesh(new THREE.BoxGeometry(0.64, 0.18, 0.50), concreteMat);
++  relayPlinth.position.set(0.65, 0.09, 0);
++  g.add(head, relayBox, relayPlinth);
++  return g;
++}
++
++interface WorldRig {
++  renderer: THREE.WebGLRenderer;
++  camera: THREE.PerspectiveCamera;
++  forestScene: THREE.Scene;
++  railwayScene: THREE.Scene;
++  forestHandles: ForestWorldHandles;
++  mapsToDispose: ProceduralSurfaceMaps[];
++}
++
++export const CrossGenreWorldsV227: React.FC = () => {
++  const frame = useCurrentFrame();
++  const { width, height } = useVideoConfig();
++  const canvasRef = useRef<HTMLCanvasElement | null>(null);
++  const rigRef = useRef<WorldRig | null>(null);
++  const [ready, setReady] = useState(false);
++  const [delayHandle] = useState(() => delayRender("Loading CrossGenreWorldsV227 (Forest + Railway)"));
++
++  useEffect(() => {
++    let cancelled = false;
++    (async () => {
++      const canvas = canvasRef.current;
++      if (!canvas) return;
++
++      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
++      renderer.setSize(width, height, false);
++      renderer.setPixelRatio(1);
++      const camera = new THREE.PerspectiveCamera(42, width / height, 0.08, 260);
++
++      const mapsMetal = createProceduralSurfaceMaps({ size: 512, seed: 701, baseColor: "#78828a", roughness: 0.36, variation: 0.16, repeat: [2, 2] });
++      const mapsConcrete = createProceduralSurfaceMaps({ size: 512, seed: 709, baseColor: "#7b7f7c", roughness: 0.92, variation: 0.20, repeat: [3, 3] });
++      const mapsWood = createProceduralSurfaceMaps({ size: 512, seed: 719, baseColor: "#5b4836", roughness: 0.88, variation: 0.22, repeat: [2, 2] });
++      const mapsRock = createProceduralSurfaceMaps({ size: 512, seed: 733, baseColor: "#61665e", roughness: 0.94, variation: 0.24, repeat: [2, 2] });
++
++      const [mocap, forestGlb, railGlb] = await Promise.all([
++        loadMocapPackWithRig(staticFile("assets/mocap/zack_mocap_pack.glb")),
++        loadCharacterGLB(staticFile("assets/cast/variants/tech_repair_esd_v227.glb")),
++        loadCharacterGLB(staticFile("assets/cast/variants/shop_mentor_ppe_v227.glb")),
++      ]);
++      if (cancelled) return;
++
++      // ================== WORLD B: NATURAL FOREST & CANOPY CLEARING ==================
++      const forestScene = new THREE.Scene();
++      forestScene.name = "ForestCanopyWorldScene";
++      forestScene.background = new THREE.Color("#9ab7cf");
++      forestScene.fog = new THREE.FogExp2("#9eb7c7", 0.0145);
++
++      await applyZackHDRILighting(renderer, forestScene, {
++        preset: "dramatic_explainer",
++        hdriUrl: staticFile("assets/hdri/outdoor_puresky_1k.hdr"),
++        envIntensity: 0.65,
++        keyIntensity: 2.8,
++        rimIntensity: 0.9,
++        keyPosition: [26, 32, 18],
++        rimPosition: [-22, 18, -24],
++        shadowBoundsM: 28,
++      });
++
++      const forest = createProceduralForestWorld({
++        seed: 26017, width: 150, depth: 150, treeCount: 220, heroTreeCount: 12, grassCount: 3600, includeClearing: true,
++      });
++      forestScene.add(forest.group);
++
++      const forestTerrainOpts = {
++        width: 150, depth: 150, segmentsX: 180, segmentsZ: 180, seed: 26017, baseHeight: -0.8,
++        amplitude: 7.5, frequency: 0.022, octaves: 6, ridgeMix: 0.28,
++        heightMask: (x: number) => 0.72 + 0.28 * Math.min(1, Math.abs(x) / 75),
++      };
++      const forestY = (x: number, z: number) => sampleProceduralTerrainHeight(x, z, forestTerrainOpts);
++
++      // Hero set dressing in clearing: mossy fallen log, granite boulders, field weather/seismic beacon + inspector!
++      const rockMat = createProceduralPbrMaterial("concrete", mapsRock, { color: "#686e63", roughness: 0.95 });
++      const logMat = createProceduralPbrMaterial("bark", mapsWood, { color: "#4e3e2d", roughness: 0.94 });
++      const boulderPositions: Array<[number, number, number]> = [[-2.4, -1.8, 0.85], [1.9, -2.6, 1.15], [3.1, 0.8, 0.65], [-1.3, 2.2, 0.55]];
++      boulderPositions.forEach(([bx, bz, sc], idx) => {
++        const b = new THREE.Mesh(new THREE.DodecahedronGeometry(sc, 2), rockMat);
++        b.scale.set(1.2, 0.72, 0.95);
++        b.rotation.set(idx * 0.5, idx * 1.1, idx * 0.3);
++        b.position.set(bx, forestY(bx, bz) + sc * 0.28, bz);
++        b.castShadow = true; b.receiveShadow = true;
++        forestScene.add(b);
++      });
++      const fallenLog = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.31, 4.6, 14), logMat);
++      fallenLog.rotation.set(0.08, 0.42, Math.PI / 2 - 0.04);
++      fallenLog.position.set(-1.6, forestY(-1.6, -3.2) + 0.16, -3.2);
++      fallenLog.castShadow = true; fallenLog.receiveShadow = true;
++      forestScene.add(fallenLog);
++
++      const sensorPost = buildFieldSensorPost(mapsMetal, mapsConcrete);
++      const sx = 0.65, sz = -0.85;
++      sensorPost.position.set(sx, forestY(sx, sz) - 0.03, sz);
++      sensorPost.rotation.y = -0.35;
++      forestScene.add(sensorPost);
++
++      const forestActor = createMocapActor(forestGlb, mocap.clips, { id: "forest_inspector", heightScale: 0.96, applyPhysicalLookdev: true });
++      const ax = -0.35, az = -0.55;
++      forestActor.applyFrame({
++        pos: [ax, forestY(ax, az), az],
++        yawRad: 1.18,
++        clip: "Interact",
++        frame: 36,
++        fps: 30,
++        expression: "focused",
++        lookAtWorld: [sx, forestY(sx, sz) + 1.1, sz],
++        floorY: forestY(ax, az),
++        floorMode: "stick-support",
++      });
++      forestScene.add(forestActor.root);
++
++      const forestBudget = auditSceneRenderBudget(forestScene, { maxMeshes: 400, maxTriangles: 1500000, maxTextureMemoryMB: 96, maxShadowLights: 3 });
++      const forestWorldEv = auditWorldLayerEvidence([{
++        id: "forest_canopy_clearing",
++        unitScale: "metres",
++        foregroundAssetIds: ["InstancedGroundCover", "GraniteBoulderCluster"],
++        midgroundAssetIds: ["HeroFieldSensorBeacon", "FallenTimberLog", "ProceduralTree"],
++        backgroundAssetIds: ["InstancedLayeredCanopyMasses", "ForestMacroTerrain"],
++        continuityLandmarks: ["HeroFieldSensorBeacon", "FallenTimberLog", "ClearingEastBoulder"],
++        motivatedLightIds: ["SunDirectionalKey", "OutdoorPureSkyHDRI"],
++        practicalLightIds: ["SensorStatusLED"],
++        cameraPreviewIds: ["forest_establishing", "forest_action", "forest_detail"],
++      }]);
++      const forestAssetEv = auditAssetQualityEvidence([{
++        id: "hero_field_sensor_beacon",
++        tier: "hero",
++        sourceKind: "original-procedural",
++        dimensionsM: [0.48, 1.85, 0.42],
++        heroViews: ["establishing", "action", "detail"],
++        geometryFeatures: ["concrete_plinth", "bolted_flange", "steel_mast", "weatherproof_enclosure", "tilted_solar_array", "whip_antenna"],
++        materialChannels: ["baseColor", "roughness", "normal"],
++        semanticParts: ["plinth", "mast", "enclosure", "solar_panel"],
++        interactive: true,
++        contactAnchors: ["enclosure_panel_front"],
++      }]);
++      console.log("[V227][ForestQA]", JSON.stringify({ budget: forestBudget, worldEvidence: forestWorldEv, assetEvidence: forestAssetEv }));
++
++      // ================== WORLD C: RURAL RAILWAY TRANSPORT CORRIDOR ==================
++      const railwayScene = new THREE.Scene();
++      railwayScene.name = "RuralRailwayCorridorScene";
++      railwayScene.background = new THREE.Color("#a8bed2");
++      railwayScene.fog = new THREE.FogExp2("#aebfcf", 0.011);
++
++      await applyZackHDRILighting(renderer, railwayScene, {
++        preset: "dramatic_explainer",
++        hdriUrl: staticFile("assets/hdri/outdoor_puresky_1k.hdr"),
++        envIntensity: 0.58,
++        keyIntensity: 2.95,
++        rimIntensity: 1.0,
++        keyPosition: [24, 26, 22],
++        rimPosition: [-24, 16, -22],
++        shadowBoundsM: 28,
++      });
++
++      const railTerrainOpts = {
++        width: 140, depth: 140, segmentsX: 120, segmentsZ: 120, seed: 8821, baseHeight: -0.28,
++        amplitude: 5.2, frequency: 0.025, octaves: 5, ridgeMix: 0.22,
++        // Carve a flat corridor embankment along the curving railway centerline!
++        heightMask: (x: number, z: number) => {
++          const trackX = Math.sin(z * 0.045) * 4.5;
++          const dist = Math.abs(x - trackX);
++          return THREE.MathUtils.smoothstep(dist, 2.8, 12.0);
++        },
++      };
++      const railTerrainGeo = createProceduralTerrainGeometry(railTerrainOpts);
++      const railGroundMaps = createProceduralSurfaceMaps({ size: 512, seed: 8825, baseColor: "#5e6246", roughness: 0.96, variation: 0.22, repeat: [14, 14] });
++      const railGroundMat = createProceduralPbrMaterial("soil", railGroundMaps, { color: "#62664a", roughness: 0.97 });
++      const railTerrain = new THREE.Mesh(railTerrainGeo, railGroundMat);
++      railTerrain.receiveShadow = true;
++      railwayScene.add(railTerrain);
++
++      // Sweeping S-curve rail path along Z (-48m to +36m)
++      const railPts: THREE.Vector3[] = [];
++      for (let z = -48; z <= 36; z += 6) {
++        railPts.push(new THREE.Vector3(Math.sin(z * 0.045) * 4.5, 0, z));
++      }
++      const corridor = createProceduralRailwayCorridor({
++        points: railPts, gauge: 1.435, sleeperSpacing: 0.60, railRadius: 0.042, includeBallast: true,
++      });
++      // Upgrade corridor materials with procedural PBR wood/steel/ballast maps!
++      corridor.group.traverse((obj) => {
++        if ((obj as THREE.Mesh).isMesh) {
++          const m = obj as THREE.Mesh;
++          if (m.name === "RailwaySleepers") m.material = createProceduralPbrMaterial("weathered-wood", mapsWood, { color: "#4d3e30", roughness: 0.92 });
++          if (m.name.startsWith("Rail")) m.material = createProceduralPbrMaterial("brushed-steel", mapsMetal, { color: "#9ba6ad", roughness: 0.24, metalness: 0.94 });
++          if (m.name === "SweptTrapezoidRailwayBallastBed") m.material = createProceduralPbrMaterial("concrete", mapsRock, { color: "#5e5b53", roughness: 0.98 });
++        }
++      });
++      railwayScene.add(corridor.group);
++
++      // Detailed hero tie-plates & Pandrol rail clips on the foreground/detail sleepers (`z in [-6..+6]`)
++      const clipMat = createProceduralPbrMaterial("brushed-steel", mapsMetal, { color: "#5b6268", roughness: 0.44, metalness: 0.85 });
++      for (let i = 0; i < 20; i++) {
++        const z = -6.0 + i * 0.60;
++        const x = Math.sin(z * 0.045) * 4.5;
++        for (const sign of [-1, 1]) {
++          const plate = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.022, 0.19), clipMat);
++          plate.position.set(x + sign * 0.718, 0.165, z);
++          plate.castShadow = true;
++          railwayScene.add(plate);
++        }
++      }
++
++      // Hero cantilever railway signal gantry + trackside relay cabinet at (x=2.35, z=-4.2)
++      const signalGantry = buildRailwaySignalGantry(mapsMetal, mapsConcrete);
++      signalGantry.position.set(2.35, -0.05, -4.2);
++      signalGantry.rotation.y = -0.18;
++      railwayScene.add(signalGantry);
++
++      // Wooden telegraph/catenary poles receding along the right embankment
++      const poleMat = createProceduralPbrMaterial("weathered-wood", mapsWood, { color: "#4e3f32", roughness: 0.93 });
++      for (const pz of [-34, -20, -6, 8, 22]) {
++        const px = Math.sin(pz * 0.045) * 4.5 - 3.8;
++        const py = sampleProceduralTerrainHeight(px, pz, railTerrainOpts);
++        const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.13, 6.2, 10), poleMat);
++        pole.position.set(px, py + 3.0, pz); pole.castShadow = true;
++        const cross = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.09, 0.09), poleMat);
++        cross.position.set(px, py + 5.6, pz);
++        railwayScene.add(pole, cross);
++      }
++
++      // Scattered embankment trees flanking the railway corridor (zero trees inside track clearance!)
++      const railTrees = generatePoissonScatter({
++        bounds: { minX: -52, maxX: 52, minZ: -52, maxZ: 28 },
++        count: 42, minDistance: 6.5, seed: 8899,
++        density: (x, z) => Math.abs(x - Math.sin(z * 0.045) * 4.5) > 7.5 ? 1 : 0,
++        heightAt: (x, z) => sampleProceduralTerrainHeight(x, z, railTerrainOpts),
++        scaleRange: [0.85, 1.35],
++      });
++      railTrees.slice(0, 14).forEach((pt, idx) => {
++        const t = createProceduralTree({ seed: 9100 + idx * 53, height: 6.8 * pt.scale, trunkRadius: 0.24 * pt.scale, leafCount: 320, foliageRadius: 1.9 * pt.scale });
++        t.position.set(pt.x, pt.y, pt.z); t.rotation.y = pt.yaw;
++        railwayScene.add(t);
++      });
++      // Also scatter background rocks along ballast shoulders
++      const rockPts = generatePoissonScatter({
++        bounds: { minX: -24, maxX: 24, minZ: -36, maxZ: 18 },
++        count: 90, minDistance: 1.8, seed: 8911,
++        density: (x, z) => { const d = Math.abs(x - Math.sin(z * 0.045) * 4.5); return d > 1.8 && d < 6.5 ? 1 : 0; },
++        heightAt: (x, z) => sampleProceduralTerrainHeight(x, z, railTerrainOpts) + 0.04,
++        scaleRange: [0.14, 0.34],
++      });
++      const rockInst = createInstancedScatterMesh(new THREE.DodecahedronGeometry(0.45, 1), rockMat, rockPts, { name: "EmbankmentRocks", seed: 8912, castShadow: true, receiveShadow: true });
++      railwayScene.add(rockInst);
++
++      // Trackside inspector in PPE inspecting the relay cabinet
++      const railActor = createMocapActor(railGlb, mocap.clips, { id: "rail_inspector", heightScale: 0.99, applyPhysicalLookdev: true });
++      railActor.applyFrame({
++        pos: [2.25, -0.05, -2.95],
++        yawRad: Math.PI - 0.35,
++        clip: "Interact",
++        frame: 44,
++        fps: 30,
++        expression: "focused",
++        lookAtWorld: [3.0, 0.85, -4.2],
++        floorY: -0.05,
++        floorMode: "stick-support",
++      });
++      railwayScene.add(railActor.root);
++
++      const railBudget = auditSceneRenderBudget(railwayScene, { maxMeshes: 400, maxTriangles: 1500000, maxTextureMemoryMB: 96, maxShadowLights: 3 });
++      const railWorldEv = auditWorldLayerEvidence([{
++        id: "rural_railway_corridor",
++        unitScale: "metres",
++        foregroundAssetIds: ["SweptTrapezoidRailwayBallastBed", "RailwaySleepers", "RailLeft", "RailRight"],
++        midgroundAssetIds: ["HeroRailwaySignalMast", "EmbankmentRocks"],
++        backgroundAssetIds: ["ProceduralTree", "TelegraphPoleLine"],
++        continuityLandmarks: ["HeroRailwaySignalMast", "SCurveTrackCenterline", "WestTelegraphPoleLine"],
++        motivatedLightIds: ["SunDirectionalKey", "OutdoorPureSkyHDRI"],
++        practicalLightIds: ["SignalAmberAspect"],
++        cameraPreviewIds: ["railway_establishing", "railway_action", "railway_detail"],
++      }]);
++      const railAssetEv = auditAssetQualityEvidence([{
++        id: "hero_railway_signal_mast",
++        tier: "hero",
++        sourceKind: "original-procedural",
++        dimensionsM: [1.3, 4.9, 0.7],
++        heroViews: ["establishing", "action", "detail"],
++        geometryFeatures: ["concrete_foundation", "tubular_mast", "service_ladder", "3_aspect_signal_head", "trackside_relay_cabinet"],
++        materialChannels: ["baseColor", "roughness", "normal"],
++        semanticParts: ["foundation", "mast", "signal_head", "relay_cabinet"],
++        interactive: true,
++        contactAnchors: ["relay_cabinet_front"],
++      }]);
++      console.log("[V227][RailwayQA]", JSON.stringify({ budget: railBudget, worldEvidence: railWorldEv, assetEvidence: railAssetEv }));
++
++      rigRef.current = {
++        renderer, camera, forestScene, railwayScene, forestHandles: forest,
++        mapsToDispose: [mapsMetal, mapsConcrete, mapsWood, mapsRock, railGroundMaps],
++      };
++      setReady(true);
++      continueRender(delayHandle);
++    })().catch((err) => {
++      console.error("[CrossGenreWorldsV227] Error:", err);
++      cancelRender(err);
++    });
++    return () => { cancelled = true; };
++  }, [width, height, delayHandle]);
++
++  useEffect(() => {
++    const rig = rigRef.current;
++    if (!ready || !rig) return;
++    const { renderer, camera, forestScene, railwayScene } = rig;
++
++    const forestTerrainOpts = {
++      width: 150, depth: 150, segmentsX: 180, segmentsZ: 180, seed: 26017, baseHeight: -0.8,
++      amplitude: 7.5, frequency: 0.022, octaves: 6, ridgeMix: 0.28,
++      heightMask: (x: number) => 0.72 + 0.28 * Math.min(1, Math.abs(x) / 75),
++    };
++    const fy = (x: number, z: number) => sampleProceduralTerrainHeight(x, z, forestTerrainOpts);
++
++    if (frame <= 2) {
++      if (frame === 0) {
++        // Forest Establishing: sweeping sunlit clearing & layered canopy
++        camera.fov = 44;
++        camera.position.set(1.2, fy(1.2, 8.8) + 2.8, 8.8);
++        camera.lookAt(0.0, fy(0, -4) + 2.2, -4.0);
++      } else if (frame === 1) {
++        // Forest Action: inspector examining field sensor beacon
++        camera.fov = 36;
++        camera.position.set(2.4, fy(2.4, 2.2) + 1.55, 2.2);
++        camera.lookAt(0.15, fy(0.15, -0.7) + 1.15, -0.7);
++      } else {
++        // Forest Hero Detail: close-up on bolted solar sensor beacon & mossy rock
++        camera.fov = 30;
++        camera.position.set(1.45, fy(0.65, -0.85) + 1.48, 0.35);
++        camera.lookAt(0.65, fy(0.65, -0.85) + 1.12, -0.85);
++      }
++      camera.updateProjectionMatrix();
++      renderer.render(forestScene, camera);
++    } else {
++      if (frame === 3) {
++        // Railway Establishing: sweeping S-curve gauge track, signal gantry, embankment
++        camera.fov = 42;
++        camera.position.set(0.95, 1.85, 9.2);
++        camera.lookAt(0.6, 1.35, -7.5);
++      } else if (frame === 4) {
++        // Railway Action: PPE supervisor inspecting trackside relay box beside rails
++        camera.fov = 36;
++        camera.position.set(0.35, 1.48, 1.15);
++        camera.lookAt(2.35, 1.12, -3.4);
++      } else {
++        // Railway Hero Detail: macro on brushed steel rails, tie plates, timber sleepers & ballast
++        camera.fov = 30;
++        camera.position.set(1.28, 0.62, 1.85);
++        camera.lookAt(0.35, 0.16, -0.65);
++      }
++      camera.updateProjectionMatrix();
++      renderer.render(railwayScene, camera);
++    }
++  }, [frame, ready]);
++
++  const labels = [
++    "FOREST WORLD · ESTABLISHING (TERRAIN + HERO TREES + INSTANCED CANOPY)",
++    "FOREST WORLD · ACTION (PPE INSPECTOR + FIELD SENSOR BEACON)",
++    "FOREST WORLD · HERO DETAIL (BOLTED SOLAR SENSOR POST + PBR)",
++    "RAILWAY CORRIDOR · ESTABLISHING (1.435m GAUGE + SIGNAL GANTRY)",
++    "RAILWAY CORRIDOR · ACTION (SUPERVISOR PPE + RELAY INSPECTION)",
++    "RAILWAY CORRIDOR · HERO DETAIL (BRUSHED RAILS + TIE PLATES + BALLAST)",
++  ];
++
++  return (
++    <div style={{ width, height, position: "relative", backgroundColor: "#14181e", overflow: "hidden" }}>
++      <canvas ref={canvasRef} style={{ width: "100%", height: "100%", display: "block" }} />
++      <div
++        style={{
++          position: "absolute", left: 28, top: 28, padding: "10px 16px", borderRadius: 8,
++          background: "rgba(10, 14, 20, 0.78)", border: "1.5px solid rgba(255,255,255,0.22)",
++          color: "#f4f7fb", fontFamily: "Arial, Helvetica, sans-serif", fontWeight: 700, fontSize: 20,
++        }}
++      >
++        {labels[frame] ?? ""}
++      </div>
++    </div>
++  );
++};
+--- a/src/Root.tsx (pre-v2.2.7)
++++ b/src/Root.tsx
+@@ -0,0 +1,75 @@
++import React from "react";
++import { Composition } from "remotion";
++import { BankVaultShort } from "./BankVaultShort";
++import { CastShowcase } from "./CastShowcase";
++import { MasterProofV2 } from "./MasterProofV2";
++import { InvisibleSteamLeakShort } from "./InvisibleSteamLeakShort";
++import { LithiumBatteryProofV22 } from "./LithiumBatteryProofV22";
++import { LithiumBatteryProofV227 } from "./LithiumBatteryProofV227";
++import { CrossGenreWorldsV227 } from "./CrossGenreWorldsV227";
++import rawManifest from "./story_manifest.json";
++import steamVoMeta from "./steam_vo_beats.json";
++import batteryVoMeta from "./battery_proof_beats.json";
++
++export const RemotionRoot: React.FC = () => {
++  return (
++    <>
++      <Composition
++        id="lithium-battery-proof-v227"
++        component={LithiumBatteryProofV227}
++        durationInFrames={batteryVoMeta.durationFrames}
++        fps={batteryVoMeta.fps}
++        width={1080}
++        height={1920}
++      />
++      <Composition
++        id="cross-genre-worlds-v227"
++        component={CrossGenreWorldsV227}
++        durationInFrames={6}
++        fps={30}
++        width={1080}
++        height={1920}
++      />
++      <Composition
++        id="lithium-battery-proof-v22"
++        component={LithiumBatteryProofV22}
++        durationInFrames={batteryVoMeta.durationFrames}
++        fps={batteryVoMeta.fps}
++        width={1080}
++        height={1920}
++      />
++      <Composition
++        id="invisible-steam-leak"
++        component={InvisibleSteamLeakShort}
++        durationInFrames={steamVoMeta.durationFrames}
++        fps={steamVoMeta.fps}
++        width={1080}
++        height={1920}
++      />
++      <Composition
++        id="bank-vault-oxygen-trap"
++        component={BankVaultShort}
++        durationInFrames={rawManifest.project.durationFrames}
++        fps={rawManifest.project.fps}
++        width={rawManifest.project.width}
++        height={rawManifest.project.height}
++      />
++      <Composition
++        id="cast-showcase"
++        component={CastShowcase}
++        durationInFrames={16}
++        fps={30}
++        width={1080}
++        height={1920}
++      />
++      <Composition
++        id="master-proof-v2"
++        component={MasterProofV2}
++        durationInFrames={300}
++        fps={30}
++        width={1080}
++        height={1920}
++      />
++    </>
++  );
++};

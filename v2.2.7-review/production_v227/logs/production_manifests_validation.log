@@ -1,0 +1,6 @@
+=== validate_production_blueprint.py (rc=0) ===
+OK: production-blueprint.json — 1 world(s), 2 assets, 2 beats, 4 shots, 1 references; all references, frames, IDs and quality evidence are coherent.
+
+=== validate_story_manifest.py (rc=0) ===
+OK: C:\Users\Ali\Desktop\3D_Models\Ai Animation 2\zack d films\vault-short\production_v227\story-manifest.json — 2 beats, 2 shots, 240 frames @ 30 fps
+

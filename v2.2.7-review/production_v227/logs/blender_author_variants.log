@@ -1,0 +1,29 @@
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+addon_utils.disable: bl_ext.api_portal_polyhammer_com.character_dna not enabled
+00:52:58 | INFO: Data are loaded, start creating Blender stuff
+00:52:58 | INFO: Blender create Mesh node base
+00:52:59 | INFO: Blender create Mesh node eyebrow003
+00:52:59 | INFO: Blender create Mesh node high-poly
+00:52:59 | INFO: Blender create Mesh node male_casualsuit03
+00:52:59 | INFO: Blender create Mesh node shoes01
+00:52:59 | INFO: Blender create Mesh node short01
+00:52:59 | INFO: Blender create Mesh node teeth_base
+00:52:59 | INFO: glTF import finished in 0.27s
+Info: Saved as "tech_repair_esd_v227.blend"
+SAVED_BLEND: C:\Users\Ali\Desktop\3D_Models\Ai Animation 2\zack d films\vault-short\production_v227\characters\variants\tech_repair_esd_v227.blend | objects=['Human.rig', 'Human', 'Human.eyebrow003', 'Human.high-poly', 'Human.short01', 'Human.teeth_base', 'ESD_WorkCoat', 'ESD_ChestBadge', 'ESD_WorkTrousers', 'PPE_SafetyBoots', 'PPE_SafetyGlasses', 'ESD_NitrileGloves']
+00:53:00 | INFO: Data are loaded, start creating Blender stuff
+00:53:00 | INFO: Blender create Mesh node base
+00:53:00 | INFO: Blender create Mesh node eyebrow006
+00:53:00 | INFO: Blender create Mesh node high-poly
+00:53:00 | INFO: Blender create Mesh node male_casualsuit05
+00:53:00 | INFO: Blender create Mesh node shoes03
+00:53:00 | INFO: Blender create Mesh node short01
+00:53:00 | INFO: Blender create Mesh node teeth_base
+00:53:00 | INFO: glTF import finished in 0.33s
+Info: Saved as "shop_mentor_ppe_v227.blend"
+SAVED_BLEND: C:\Users\Ali\Desktop\3D_Models\Ai Animation 2\zack d films\vault-short\production_v227\characters\variants\shop_mentor_ppe_v227.blend | objects=['Human.rig', 'Human', 'Human.eyebrow006', 'Human.high-poly', 'Human.short01', 'Human.teeth_base', 'Plant_SupervisorJacket', 'Supervisor_IDBadge', 'Plant_WorkTrousers', 'PPE_SafetyBoots', 'PPE_SafetyGlasses']
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
